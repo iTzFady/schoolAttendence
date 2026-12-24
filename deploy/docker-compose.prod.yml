@@ -66,13 +66,13 @@ services:
       Email__Password: ${Email__Password:-}
       Email__UseStartTls: ${Email__UseStartTls:-true}
       App__ResetPasswordUrl: ${App__ResetPasswordUrl:-iftiqad://reset-password?token={token}}
+      App__InviteUrl: ${App__InviteUrl:-iftiqad://accept-invite?token={token}}
       Database__MigrateOnStartup: ${Database__MigrateOnStartup:-true}
       Cors__Origins__0: ${Cors__Origins__0:-http://localhost:8081}
       Cors__Origins__1: ${Cors__Origins__1:-}
       RateLimits__AuthPerMinute: ${RateLimits__AuthPerMinute:-20}
       RateLimits__SyncPerMinute: ${RateLimits__SyncPerMinute:-120}
       Observability__OtlpEndpoint: ${Observability__OtlpEndpoint:-}
-      Observability__SentryDsn: ${Observability__SentryDsn:-}
       Seed__AdminEmail: ${Seed__AdminEmail:-}
       Seed__AdminPassword: ${Seed__AdminPassword:-}
       Seed__AdminSchoolName: ${Seed__AdminSchoolName:-}

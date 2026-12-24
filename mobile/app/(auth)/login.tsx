@@ -2,6 +2,7 @@ import React, { useMemo, useState } from "react";
 import {
   KeyboardAvoidingView,
   Platform,
+  Pressable,
   ScrollView,
   StyleSheet,
   Text,
@@ -84,7 +85,7 @@ export default function LoginScreen() {
 
   return (
     <SafeAreaView
-      style={styles.safe}
+      style={[styles.safe, { backgroundColor: colors.background }]}
       edges={["top", "bottom", "left", "right"]}
     >
       <KeyboardAvoidingView
@@ -114,8 +115,10 @@ export default function LoginScreen() {
                 <Text
                   style={[
                     txt.caption,
-                    styles.wordmarkSecondary,
                     {
+                      color: colors.primary,
+                      fontSize: 15,
+                      lineHeight: 22,
                       textAlign: d.textAlign,
                       writingDirection: d.writingDirection,
                       letterSpacing: d.rtl ? 4 : 0,
@@ -208,9 +211,15 @@ export default function LoginScreen() {
                   { justifyContent: d.rtl ? "flex-start" : "flex-end" },
                 ]}
               >
-                <Text style={[txt.caption, { color: colors.primary }]}>
-                  {t("auth.forgotPassword")}
-                </Text>
+                <Pressable
+                  onPress={() => router.push("/(auth)/forgot-password")}
+                  accessibilityRole="button"
+                  hitSlop={10}
+                >
+                  <Text style={[txt.caption, { color: colors.primary }]}>
+                    {t("auth.forgotPassword")}
+                  </Text>
+                </Pressable>
               </View>
             </Card>
           </View>

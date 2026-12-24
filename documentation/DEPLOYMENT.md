@@ -11,7 +11,7 @@
 | API + jobs | `Dockerfile` image, ASP.NET Core 10 + Hangfire in-process | One small service, stateless HTTP |
 | Blobs | Local Docker volume (default) or **Cloudflare R2 / MinIO** | Private photos; R2 recommended once you have multiple replicas or want off-site durability |
 | Backups | Nightly `pg_dump` + volume backup + off-site copy | Fast restore, ransomware resilience |
-| Monitoring | `/health` checks, container logs, optional Uptime Kuma / Grafana Cloud OTLP/Sentry | Catch failures early |
+| Monitoring | `/health` checks, container logs, optional Uptime Kuma / Grafana Cloud OTLP | Catch failures early |
 
 > Do **not** port-forward 5432/8080 to the internet. Cloudflare Tunnel is the only public path.
 
@@ -55,10 +55,10 @@ Email__Password=<smtp-password>
 Email__From=no-reply@yourdomain.com
 Email__FromName=Iftiqad — الافتقاد
 App__ResetPasswordUrl=iftiqad://reset-password?token={token}
+App__InviteUrl=iftiqad://accept-invite?token={token}
 Cors__Origins__0=https://app.yourdomain.com
 Push__Enabled=true
 Observability__OtlpEndpoint=
-Observability__SentryDsn=
 POSTGRES_USER=iftiqad
 POSTGRES_PASSWORD=<same strong-db-password>
 POSTGRES_DB=iftiqad
@@ -153,7 +153,7 @@ A single modest server (4 vCPU / 8 GB RAM) comfortably serves a school or severa
    - Run Hangfire server only on one replica (`Jobs:Server=false` on others, add config support) or split a worker container.
    - Rate limiting becomes per-replica; Cloudflare WAF handles global abuse limits.
 5. **Put static web export on Cloudflare Pages** instead of the home server.
-6. **Monitor p95 latency and error rate** via Cloudflare analytics + OTLP/Sentry; scale before the box swaps.
+6. **Monitor p95 latency and error rate** via Cloudflare analytics + OTLP; scale before the box swaps.
 7. **Home uplink**: Cloudflare caches static assets; API traffic is tiny. For photo-heavy use, R2 direct presigned URLs offload traffic entirely.
 
 ## 9. Release / upgrade runbook

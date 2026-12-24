@@ -56,6 +56,8 @@ export default function RootLayout() {
 
   const token = useAuth((s) => s.accessToken);
   const schoolId = useAuth((s) => s.selectedSchoolId);
+  const onboardingDone = usePreferences((s) => s.onboardingDone);
+  const dark = usePreferences((s) => s.dark);
   const router = useRouter();
   const segments = useSegments();
 
@@ -81,14 +83,20 @@ export default function RootLayout() {
     const seg = segments as string[];
     const inAuth = seg[0] === "(auth)";
     const onChoose = inAuth && seg[1] === "choose-school";
-    if (!token && !inAuth) {
+    const onOnboarding = seg[0] === "onboarding";
+    if (!onboardingDone && !onOnboarding) {
+      router.replace("/onboarding");
+    } else if (onOnboarding) {
+      // Onboarding is shown first on launch and can be replayed from settings.
+      return;
+    } else if (!token && !inAuth) {
       router.replace("/(auth)/login");
     } else if (token && !schoolId) {
       if (!onChoose) router.replace("/(auth)/choose-school");
     } else if (token && schoolId && inAuth) {
       router.replace("/(tabs)");
     }
-  }, [ready, token, schoolId, segments, router]);
+  }, [ready, token, schoolId, onboardingDone, segments, router]);
 
   // Start sync triggers only while a school session is active; they stop on sign-out.
   useEffect(() => {
@@ -105,7 +113,7 @@ export default function RootLayout() {
 
   if (!ready) {
     return (
-      <View style={styles.boot}>
+      <View style={[styles.boot, { backgroundColor: colors.background }]}>
         <ActivityIndicator size="large" color={colors.primary} />
       </View>
     );
@@ -115,14 +123,19 @@ export default function RootLayout() {
     <GestureHandlerRootView style={styles.flex}>
       <SafeAreaProvider>
         <QueryClientProvider client={queryClient}>
-          <StatusBar style="dark" />
+          <StatusBar style={dark ? "light" : "dark"} />
           <Stack
             screenOptions={{
               headerShown: false,
               contentStyle: { backgroundColor: colors.background },
               animation: "slide_from_right",
             }}
-          />
+          >
+            <Stack.Screen
+              name="onboarding"
+              options={{ animation: "fade", gestureEnabled: false }}
+            />
+          </Stack>
           <ToastHost />
         </QueryClientProvider>
       </SafeAreaProvider>

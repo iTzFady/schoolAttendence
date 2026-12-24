@@ -247,7 +247,13 @@ export default function BuildingScreen() {
               }
               accessibilityRole="button"
               accessibilityLabel={t("building.addPhoto")}
-              style={styles.addPhoto}
+              style={[
+                styles.addPhoto,
+                {
+                  borderColor: colors.primary,
+                  backgroundColor: colors.primarySoft,
+                },
+              ]}
             >
               <Ionicons
                 name="camera-outline"
@@ -361,12 +367,16 @@ function PhotoThumb({ photo }: { photo: LocationPhotoModel }) {
       {uri ? (
         <RNImage
           source={{ uri }}
-          style={styles.photo}
+          style={[styles.photo, { backgroundColor: colors.surfaceSubtle }]}
           resizeMode="cover"
           accessibilityLabel={photo.caption || t("building.photos")}
         />
       ) : (
-        <View style={[styles.photo, styles.photoPlaceholder]}>
+        <View style={[
+            styles.photo,
+            styles.photoPlaceholder,
+            { backgroundColor: colors.surfaceSubtle },
+          ]}>
           <Ionicons name="image-outline" size={26} color={colors.slate} />
         </View>
       )}
@@ -386,7 +396,7 @@ function PhotoThumb({ photo }: { photo: LocationPhotoModel }) {
       {photo.pending ? (
         <View style={styles.pendingBadge}>
           <Ionicons name="cloud-upload-outline" size={12} color={colors.navy} />
-          <Text style={styles.pendingText}>{t("common.pending")}</Text>
+          <Text style={[styles.pendingText, { color: colors.onAmber }]}>{t("common.pending")}</Text>
         </View>
       ) : null}
       <Text

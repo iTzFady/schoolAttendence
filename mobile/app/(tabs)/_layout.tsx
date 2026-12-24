@@ -8,6 +8,7 @@ import { colors, fonts } from "../../src/theme/tokens";
 export default function TabsLayout() {
   const { t } = useTranslation();
   const language = usePreferences((s) => s.language);
+  const dark = usePreferences((s) => s.dark);
   const rtl = language === "ar";
   return (
     <Tabs
@@ -29,6 +30,7 @@ export default function TabsLayout() {
         },
         tabBarHideOnKeyboard: true,
         sceneStyle: { backgroundColor: colors.background },
+        tabBarActiveBackgroundColor: dark ? colors.primarySoft : "transparent",
       }}
     >
       <Tabs.Screen

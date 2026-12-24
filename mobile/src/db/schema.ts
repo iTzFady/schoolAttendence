@@ -1,4 +1,22 @@
 import { appSchema, tableSchema } from "@nozbe/watermelondb";
+import { createTable, schemaMigrations } from "@nozbe/watermelondb/Schema/migrations";
+
+const seasonColumns = [
+  { name: "name", type: "string" as const },
+  { name: "class_id", type: "string" as const, isOptional: true, isIndexed: true },
+  { name: "start_date", type: "string" as const },
+  { name: "end_date", type: "string" as const },
+  { name: "is_closed", type: "boolean" as const },
+  { name: "closed_at", type: "number" as const, isOptional: true },
+];
+
+const seasonVisitColumns = [
+  { name: "season_id", type: "string" as const, isIndexed: true },
+  { name: "child_id", type: "string" as const, isIndexed: true },
+  { name: "visit_id", type: "string" as const, isOptional: true },
+  { name: "marked_by_user_id", type: "string" as const },
+  { name: "marked_at", type: "number" as const },
+];
 
 /**
  * Local mirror of everything the API returns from /sync/pull (see SyncService.cs for the server rows),
@@ -6,7 +24,7 @@ import { appSchema, tableSchema } from "@nozbe/watermelondb";
  * as WatermelonDB expects; screens never touch the outbox directly.
  */
 export const schema = appSchema({
-  version: 1,
+  version: 2,
   tables: [
     tableSchema({
       name: "classes",
@@ -163,6 +181,8 @@ export const schema = appSchema({
         { name: "status", type: "string" },
       ],
     }),
+    tableSchema({ name: "iftiqad_seasons", columns: seasonColumns }),
+    tableSchema({ name: "iftiqad_season_visits", columns: seasonVisitColumns }),
     // ----- local-only tables -------------------------------------------------
     tableSchema({
       name: "pending_ops",
@@ -204,6 +224,19 @@ export const schema = appSchema({
   ],
 });
 
+/** Native/web schema upgrade from version 1 (no seasons tables) to version 2. */
+export const migrations = schemaMigrations({
+  migrations: [
+    {
+      toVersion: 2,
+      steps: [
+        createTable({ name: "iftiqad_seasons", columns: seasonColumns }),
+        createTable({ name: "iftiqad_season_visits", columns: seasonVisitColumns }),
+      ],
+    },
+  ],
+});
+
 /** Tables that are fully owned by the server and wiped on reset / logout. Local-only tables are preserved on reset. */
 export const syncedTables = [
   "classes",
@@ -220,6 +253,8 @@ export const syncedTables = [
   "location_photos",
   "child_stats",
   "family_suggestions",
+  "iftiqad_seasons",
+  "iftiqad_season_visits",
 ] as const;
 
 export type SyncedTable = (typeof syncedTables)[number];
@@ -240,4 +275,6 @@ export const wireTableToLocal: Record<string, SyncedTable> = {
   location_photos: "location_photos",
   child_stats: "child_stats",
   family_suggestions: "family_suggestions",
+  iftiqad_seasons: "iftiqad_seasons",
+  iftiqad_season_visits: "iftiqad_season_visits",
 };

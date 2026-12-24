@@ -210,7 +210,7 @@ Season DTO example:
 | Method | Path | Description |
 | --- | --- | --- |
 | `GET` | `/sync/pull?since=` | Incremental pull (school-scoped, access-filtered). Includes classes, children, households, buildings, enrollments, relationships, attendance, visits, photos, suggestions, contacts, plans, assignments, notifications, iftiqad seasons and season visits. |
-| `POST` | `/sync/push` | Batch mutations with client UUIDs/row versions; returns per-item results + cursor. Rate limit `sync`. |
+| `POST` | `/sync/push` | Batch mutations with client UUIDs/row versions (sessions, attendance, visits, visit edits/deletes, pins, contacts, relationships); returns per-item accepted/conflict/rejected results. Rate limit `sync`. |
 
 ## Auth flow summary
 

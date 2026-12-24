@@ -31,6 +31,7 @@ public static class ChildrenEndpoints
             s.ChildAttendanceAsync(id, from, to, ct));
         g.MapGet("/children/{id:guid}/attendance/summary", (Guid id, AttendanceService s, CancellationToken ct) =>
             s.ChildSummaryAsync(id, ct));
+        g.MapGet("/children/{id:guid}/timeline", (Guid id, ChildService s, CancellationToken ct) => s.TimelineAsync(id, ct));
         g.MapGet("/children/{id:guid}/contacts", (Guid id, int? page, int? pageSize, VisitService s, CancellationToken ct) =>
             s.ListContactsAsync(id, page ?? 1, pageSize ?? 50, ct));
         g.MapPost("/children/{id:guid}/contacts", async (Guid id, ContactBody b, VisitService s, CancellationToken ct) =>

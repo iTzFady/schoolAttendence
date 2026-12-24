@@ -26,7 +26,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { Image } from "expo-image";
 import { useTranslation } from "react-i18next";
 import { usePreferences } from "../preferences/store";
-import { colors, fonts, minTap, radius, spacing, type } from "../theme/tokens";
+import { colors, fonts, isThemeDark, minTap, radius, spacing, txt } from "../theme/tokens";
 import { formatRelative, initials } from "../format";
 import { useSignedUrl } from "../media";
 import { syncNow, useSyncStore } from "../sync/store";
@@ -47,6 +47,8 @@ export interface Direction {
 
 export function useDir(): Direction {
   const language = usePreferences((s) => s.language);
+  // Subscribe to theme changes so every screen using useDir re-renders with the live palette.
+  usePreferences((s) => s.dark);
   return useMemo(() => {
     const rtl = language === "ar";
     return {
@@ -59,19 +61,7 @@ export function useDir(): Direction {
   }, [language]);
 }
 
-/** Shared text styles used directly by screens alongside useDir().textAlign. */
-export const txt = StyleSheet.create({
-  display: { ...type.display, color: colors.onBackground },
-  h1: { ...type.h1, color: colors.onBackground },
-  h2: { ...type.h2, color: colors.onBackground },
-  title: { ...type.title, color: colors.onBackground },
-  body: { ...type.body, color: colors.onBackground },
-  bodyStrong: { ...type.bodyStrong, color: colors.onBackground },
-  label: { ...type.label, color: colors.onBackground },
-  caption: { ...type.caption, color: colors.slate },
-  muted: { ...type.body, color: colors.slate },
-  white: { ...type.body, color: colors.white },
-});
+export { txt };
 
 export const layout = StyleSheet.create({
   flex: { flex: 1 },
@@ -135,7 +125,10 @@ export function Screen({
     </View>
   );
   return (
-    <SafeAreaView edges={edges} style={styles.safe}>
+    <SafeAreaView
+      edges={edges}
+      style={[styles.safe, { backgroundColor: colors.background }]}
+    >
       {body}
     </SafeAreaView>
   );
@@ -223,19 +216,38 @@ export function Card({
         accessibilityLabel={accessibilityLabel}
         style={({ pressed }) => [
           styles.card,
+          { backgroundColor: colors.surface, borderColor: colors.border },
           style,
-          pressed && styles.cardPressed,
+          pressed && { backgroundColor: colors.surfaceSubtle },
         ]}
       >
         {children}
       </Pressable>
     );
   }
-  return <View style={[styles.card, style]}>{children}</View>;
+  return (
+    <View
+      style={[
+        styles.card,
+        { backgroundColor: colors.surface, borderColor: colors.border },
+        style,
+      ]}
+    >
+      {children}
+    </View>
+  );
 }
 
 export function Divider({ style }: { style?: StyleProp<ViewStyle> }) {
-  return <View style={[styles.divider, style]} />;
+  return (
+    <View
+      style={[
+        styles.divider,
+        { backgroundColor: colors.border },
+        style,
+      ]}
+    />
+  );
 }
 
 export function SectionTitle({
@@ -301,9 +313,13 @@ export function StatCard({
       fg: colors.onPrimarySoft,
       icon: colors.primary,
     },
-    amber: { bg: colors.amberSoft, fg: colors.navy, icon: colors.amber },
-    red: { bg: colors.absentSoft, fg: "#7F1D1D", icon: colors.absent },
-    navy: { bg: "#E2E8F0", fg: colors.navy, icon: colors.navy },
+    amber: { bg: colors.amberSoft, fg: colors.onBackground, icon: colors.amber },
+    red: {
+      bg: colors.absentSoft,
+      fg: isThemeDark() ? "#FEE2E2" : "#7F1D1D",
+      icon: colors.absent,
+    },
+    navy: { bg: colors.surfaceSubtle, fg: colors.navy, icon: colors.navy },
   }[tone];
   return (
     <Card onPress={onPress} style={styles.statCard}>
@@ -534,8 +550,10 @@ export function Segmented<T extends string>({
     <View
       style={[
         styles.segmented,
-        { flexDirection: d.row },
-        dark && { backgroundColor: colors.radarSurface },
+        {
+          flexDirection: d.row,
+          backgroundColor: dark ? colors.radarSurface : colors.surfaceSubtle,
+        },
       ]}
     >
       {options.map((opt) => {
@@ -633,8 +651,11 @@ export function Field({
       <View
         style={[
           styles.inputWrap,
-          { flexDirection: d.row },
-          error ? { borderColor: colors.absent } : null,
+          {
+            flexDirection: d.row,
+            backgroundColor: colors.surface,
+            borderColor: error ? colors.absent : colors.outline,
+          },
           multiline && { alignItems: "flex-start" },
         ]}
       >
@@ -646,7 +667,11 @@ export function Field({
           selectionColor={colors.primary}
           style={[
             styles.input,
-            { textAlign: d.textAlign, writingDirection: d.writingDirection },
+            {
+              color: colors.onSurface,
+              textAlign: d.textAlign,
+              writingDirection: d.writingDirection,
+            },
             multiline && {
               minHeight: 104,
               paddingTop: 12,
@@ -700,7 +725,16 @@ export function SearchBar({
 }) {
   const d = useDir();
   return (
-    <View style={[styles.searchBar, { flexDirection: d.row }]}>
+    <View
+      style={[
+        styles.searchBar,
+        {
+          flexDirection: d.row,
+          backgroundColor: colors.surface,
+          borderColor: colors.border,
+        },
+      ]}
+    >
       <Ionicons name="search" size={20} color={colors.slate} />
       <TextInput
         value={value}
@@ -709,7 +743,11 @@ export function SearchBar({
         placeholderTextColor={colors.slate}
         style={[
           styles.searchInput,
-          { textAlign: d.textAlign, writingDirection: d.writingDirection },
+          {
+            color: colors.onSurface,
+            textAlign: d.textAlign,
+            writingDirection: d.writingDirection,
+          },
         ]}
         selectionColor={colors.primary}
         returnKeyType="search"
@@ -741,12 +779,13 @@ export function Pill({
   tone?: Tone;
   icon?: IconName;
 }) {
+  const dark = isThemeDark();
   const palette: Record<Tone, { bg: string; fg: string }> = {
     teal: { bg: colors.primarySoft, fg: colors.onPrimarySoft },
-    green: { bg: colors.presentSoft, fg: "#14532D" },
-    red: { bg: colors.absentSoft, fg: "#7F1D1D" },
-    amber: { bg: colors.amberSoft, fg: "#78350F" },
-    navy: { bg: "#E2E8F0", fg: colors.navy },
+    green: { bg: colors.presentSoft, fg: dark ? "#DCFCE7" : "#14532D" },
+    red: { bg: colors.absentSoft, fg: dark ? "#FEE2E2" : "#7F1D1D" },
+    amber: { bg: colors.amberSoft, fg: dark ? "#FEF3C7" : "#78350F" },
+    navy: { bg: colors.surfaceSubtle, fg: colors.navy },
     slate: { bg: colors.surfaceSubtle, fg: colors.slate },
   };
   const p = palette[tone];
@@ -927,7 +966,9 @@ export function EmptyState({
   const d = useDir();
   return (
     <View style={styles.empty}>
-      <View style={styles.emptyIcon}>
+      <View
+        style={[styles.emptyIcon, { backgroundColor: colors.primarySoft }]}
+      >
         <Ionicons name={icon} size={36} color={colors.primary} />
       </View>
       <Text
@@ -979,14 +1020,19 @@ export function ErrorNotice({
   const d = useDir();
   const { t } = useTranslation();
   return (
-    <View style={[styles.errorNotice, { flexDirection: d.row }]}>
+    <View
+      style={[
+        styles.errorNotice,
+        { flexDirection: d.row, backgroundColor: colors.absentSoft },
+      ]}
+    >
       <Ionicons name="alert-circle" size={22} color={colors.absent} />
       <View style={styles.flex}>
         <Text
           style={[
             txt.body,
             {
-              color: "#7F1D1D",
+              color: isThemeDark() ? "#FEE2E2" : "#7F1D1D",
               textAlign: d.textAlign,
               writingDirection: d.writingDirection,
             },
@@ -1033,19 +1079,19 @@ export function Callout({
     },
     warn: {
       bg: colors.amberSoft,
-      fg: "#78350F",
-      icon: "#B45309",
+      fg: isThemeDark() ? "#FEF3C7" : "#78350F",
+      icon: colors.amber,
       defaultIcon: "warning" as IconName,
     },
     danger: {
       bg: colors.absentSoft,
-      fg: "#7F1D1D",
+      fg: isThemeDark() ? "#FEE2E2" : "#7F1D1D",
       icon: colors.absent,
       defaultIcon: "alert-circle" as IconName,
     },
     success: {
       bg: colors.presentSoft,
-      fg: "#14532D",
+      fg: isThemeDark() ? "#DCFCE7" : "#14532D",
       icon: colors.present,
       defaultIcon: "checkmark-circle" as IconName,
     },
@@ -1235,7 +1281,7 @@ export function ToastHost() {
                 item.tone === "error"
                   ? colors.absent
                   : item.tone === "success"
-                    ? "#14532D"
+                    ? "#166534"
                     : colors.navy,
               flexDirection: d.row,
             },
@@ -1302,8 +1348,13 @@ export function ConfirmModal({
       animationType="fade"
       onRequestClose={onCancel}
     >
-      <View style={styles.modalOverlay}>
-        <View style={styles.modalCard}>
+      <View style={[styles.modalOverlay, { backgroundColor: colors.overlay }]}>
+        <View
+          style={[
+            styles.modalCard,
+            { backgroundColor: colors.surface, borderColor: colors.border },
+          ]}
+        >
           <Text
             style={[
               txt.h2,
@@ -1375,7 +1426,19 @@ export function FormScaffold({
       >
         {children}
       </ScrollView>
-      {footer ? <View style={styles.formFooter}>{footer}</View> : null}
+      {footer ? (
+        <View
+          style={[
+            styles.formFooter,
+            {
+              backgroundColor: colors.background,
+              borderTopColor: colors.border,
+            },
+          ]}
+        >
+          {footer}
+        </View>
+      ) : null}
     </KeyboardAvoidingView>
   );
 }

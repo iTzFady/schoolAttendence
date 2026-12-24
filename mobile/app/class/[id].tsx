@@ -398,13 +398,13 @@ export default function ClassDetailScreen() {
               <Card style={{ paddingVertical: spacing.xs, gap: 0 }}>
                 {data.sessions.map((s, index) => (
                   <View key={s.id}>
-                    {index > 0 ? <View style={styles.divider} /> : null}
+                    {index > 0 ? <View style={[styles.divider, { backgroundColor: colors.border }]} /> : null}
                     <Pressable
                       onPress={() => nav.attendance(s.id)}
                       accessibilityRole="button"
                       style={[styles.sessionRow, { flexDirection: d.row }]}
                     >
-                      <View style={styles.sessionIcon}>
+                      <View style={[styles.sessionIcon, { backgroundColor: colors.primarySoft }]}>
                         <Ionicons
                           name="calendar-outline"
                           size={18}
@@ -445,7 +445,7 @@ export default function ClassDetailScreen() {
         </ScrollView>
 
         {editingNow ? (
-          <View style={styles.footer}>
+          <View style={[styles.footer, { backgroundColor: colors.background, borderTopColor: colors.border }]}>
             <Button
               label={t("classes.saveAttendance")}
               icon="checkmark-done"
@@ -475,7 +475,7 @@ function SummaryCell({
     slate: colors.slate,
   }[tone];
   return (
-    <View style={styles.summaryCell}>
+    <View style={[styles.summaryCell, { backgroundColor: colors.surfaceSubtle }]}>
       <Text style={[styles.summaryValue, { color: palette }]}>{value}</Text>
       <Text style={[txt.caption, { textAlign: "center" }]} numberOfLines={1}>
         {label}

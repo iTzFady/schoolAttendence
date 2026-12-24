@@ -10,7 +10,7 @@ public record CreateClassDto(Guid? Id, Guid AcademicYearId, string Name, string?
 public record UpdateClassDto(Guid AcademicYearId, string Name, string? GradeLevel, int SortOrder, bool IsActive);
 public record StaffAssignment(Guid UserId, ClassStaffRole Role);
 public record ClassStaffDto(Guid UserId, string FullName, string Email, string? Phone, ClassStaffRole Role);
-public record InviteStaffDto(string Email, string FullName, string? Phone, string? TempPassword, Role Role);
+public record InviteStaffDto(string Email, string FullName, string? Phone, string? TempPassword, Role Role, string? PreferredLanguage = null);
 public record UpdateStaffDto(Role Role, bool IsActive);
 public record StaffDto(Guid UserId, string FullName, string Email, string? Phone, Role Role, bool IsActive, List<ClassStaffDto>? Classes = null);
 public record InviteResult(Guid UserId, string? InviteToken, bool Created);
@@ -243,6 +243,7 @@ public class AdminService(IAppDbContext db, ICurrentUser user, ChildAccess acces
                 Email = email,
                 FullName = dto.FullName.Trim(),
                 Phone = dto.Phone,
+                PreferredLanguage = ServerText.Normalize(dto.PreferredLanguage),
                 PasswordHash = passwords.Hash(string.IsNullOrEmpty(dto.TempPassword) ? Guid.NewGuid().ToString("N") + "!Aa1" : dto.TempPassword)
             };
             if (!string.IsNullOrEmpty(dto.TempPassword) && dto.TempPassword.Length < 8) throw AppException.Invalid("Password must be at least 8 characters");

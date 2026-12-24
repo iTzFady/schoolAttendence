@@ -26,12 +26,8 @@ public static class AuthEndpoints
             {
                 var template = config["App:ResetPasswordUrl"] ?? "iftiqad://reset-password?token={token}";
                 var link = template.Replace("{token}", Uri.EscapeDataString(f.Token));
-                var name = WebUtility.HtmlEncode(f.FullName);
-                var html = $"<div dir=\"rtl\" style=\"font-family:Arial,sans-serif\"><p>مرحبًا {name}،</p>" +
-                           $"<p>وصلنا طلب لإعادة تعيين كلمة المرور الخاصة بك على تطبيق الافتقاد. الرابط صالح لمدة ساعة واحدة:</p>" +
-                           $"<p><a href=\"{WebUtility.HtmlEncode(link)}\">{WebUtility.HtmlEncode(link)}</a></p>" +
-                           "<p>إذا لم تطلب ذلك، تجاهل هذه الرسالة.</p></div>";
-                try { await email.SendAsync((r.Email ?? "").Trim().ToLowerInvariant(), "إعادة تعيين كلمة المرور - الافتقاد", html, ct); }
+                var (subject, html) = ServerText.ResetPasswordEmail(f.PreferredLanguage, f.FullName, link);
+                try { await email.SendAsync((r.Email ?? "").Trim().ToLowerInvariant(), subject, html, ct); }
                 catch (Exception ex) { log.LogWarning(ex, "Could not send the password reset email"); }
             }
             // Same answer whether or not the email exists, so the endpoint cannot be used to discover accounts.
@@ -44,6 +40,8 @@ public static class AuthEndpoints
 
         api.MapGet("/me", (ICurrentUser user, AuthService s, CancellationToken ct) => s.MeAsync(user.UserId, ct));
         api.MapPatch("/me", (UpdateMeDto d, ICurrentUser user, AuthService s, CancellationToken ct) => s.UpdateMeAsync(user.UserId, d, ct));
+        api.MapPost("/auth/change-password", async (ChangePasswordRequest r, ICurrentUser user, AuthService s, CancellationToken ct) =>
+        { await s.ChangePasswordAsync(user.UserId, r, ct); return Results.NoContent(); });
         api.MapPost("/me/devices", async (DeviceDto d, ICurrentUser user, AuthService s, CancellationToken ct) =>
         {
             var id = await s.RegisterDeviceAsync(user.UserId, d, ct);

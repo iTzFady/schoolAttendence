@@ -20,6 +20,11 @@ export const nav = {
       pathname: "/visit/new",
       params: childId ? { householdId, childId } : { householdId },
     }),
+  visitEdit: (id: string, childId?: string) =>
+    router.push({
+      pathname: "/visit/edit",
+      params: childId ? { id, childId } : { id },
+    }),
   pin: (buildingId: string) =>
     router.push({ pathname: "/pin/[buildingId]", params: { buildingId } }),
   pinConfirm: (params: {
@@ -43,6 +48,15 @@ export const nav = {
   followUp: () => router.push("/follow-up"),
   notifications: () => router.push("/notifications"),
   settings: () => router.push("/settings"),
+  seasons: () => router.push("/seasons"),
+  season: (id: string) =>
+    router.push({ pathname: "/seasons/[id]", params: { id } }),
+  seasonNew: () => router.push("/seasons/edit"),
+  seasonEdit: (id: string) =>
+    router.push({ pathname: "/seasons/edit", params: { id } }),
+  changePassword: () => router.push("/change-password"),
+  replayOnboarding: () =>
+    router.push({ pathname: "/onboarding", params: { replay: "1" } }),
   replaceBuilding: (id: string) =>
     router.replace({ pathname: "/building/[id]", params: { id } }),
   back: () => {

@@ -227,6 +227,111 @@ export async function recordVisitOffline(
   return visitId;
 }
 
+export interface EditVisitInput {
+  outcome: VisitOutcome;
+  notes?: string | null;
+}
+
+/**
+ * Edits a visit locally. A still-queued visit keeps its create payload updated (so it uploads once
+ * with the latest values), while a synced visit queues a coalesced `visit_update` op.
+ */
+export async function editVisitOffline(
+  visitId: string,
+  input: EditVisitInput,
+  db: Database = database,
+): Promise<void> {
+  await db.write(async () => {
+    const visits = db.get<VisitModel>("visits");
+    let visit: VisitModel;
+    try {
+      visit = await visits.find(visitId);
+    } catch {
+      throw new Error("visit_not_found");
+    }
+    const notes = input.notes ?? null;
+    const entityOps = await db
+      .get<PendingOpModel>("pending_ops")
+      .query(Q.where("entity_id", visitId))
+      .fetch();
+    const createOp = entityOps.find((op) => op.kind === "visit");
+    const updateOp = entityOps.find(
+      (op) => op.kind === "visit_update" && op.status === "pending",
+    );
+    if (createOp) {
+      const payload = JSON.parse(createOp.payload) as Record<string, unknown>;
+      payload.outcome = input.outcome;
+      payload.notes = notes;
+      await createOp.update((rec) => {
+        rec.payload = JSON.stringify(payload);
+        if (rec.status !== "pending") {
+          rec.status = "pending";
+          rec.error = "";
+        }
+      });
+    } else if (updateOp) {
+      const payload = JSON.parse(updateOp.payload) as Record<string, unknown>;
+      payload.outcome = input.outcome;
+      payload.notes = notes;
+      await updateOp.update((rec) => {
+        rec.payload = JSON.stringify(payload);
+      });
+    } else {
+      await enqueueOp(db, "visit_update", visitId, {
+        id: visitId,
+        outcome: input.outcome,
+        notes,
+        visitedAt: new Date(visit.visitedAt).toISOString(),
+      });
+    }
+    await visit.update((rec) => {
+      rec.outcome = input.outcome;
+      rec.notes = notes ?? "";
+    });
+  });
+}
+
+/**
+ * Deletes a visit locally and queues the server delete. If the visit was never uploaded, its pending
+ * create op is simply cancelled. Any queued update for the visit is dropped as well.
+ */
+export async function deleteVisitOffline(
+  visitId: string,
+  db: Database = database,
+): Promise<void> {
+  await db.write(async () => {
+    const visits = db.get<VisitModel>("visits");
+    let visit: VisitModel | null = null;
+    try {
+      visit = await visits.find(visitId);
+    } catch {
+      visit = null;
+    }
+    if (!visit) return;
+    const entityOps = await db
+      .get<PendingOpModel>("pending_ops")
+      .query(Q.where("entity_id", visitId))
+      .fetch();
+    const visitOps = entityOps.filter((op) =>
+      ["visit", "visit_update", "visit_delete"].includes(op.kind),
+    );
+    const pendingCreate = visitOps.some((op) => op.kind === "visit");
+    const links = await db
+      .get<VisitChildModel>("visit_children")
+      .query(Q.where("visit_id", visitId))
+      .fetch();
+    const batch: unknown[] = [
+      ...links.map((l) => l.prepareDestroyPermanently()),
+      visit.prepareDestroyPermanently(),
+      ...visitOps.map((op) => op.prepareDestroyPermanently()),
+    ];
+    if (!pendingCreate) {
+      await enqueueOp(db, "visit_delete", visitId, { id: visitId });
+    }
+    await db.batch(...(batch as never[]));
+  });
+}
+
 // ----- pins -------------------------------------------------------------------
 
 export interface PinInput {

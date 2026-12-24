@@ -74,6 +74,20 @@ function mockClient(
         status: "accepted",
         message: null,
       });
+    for (const v of body.visitUpdates ?? [])
+      results.push({
+        kind: "visit_update",
+        id: v.id,
+        status: "accepted",
+        message: null,
+      });
+    for (const id of body.visitDeletes ?? [])
+      results.push({
+        kind: "visit_delete",
+        id,
+        status: "accepted",
+        message: null,
+      });
     for (const p of body.pins ?? [])
       results.push({
         kind: "pin",
@@ -365,7 +379,7 @@ describe("local-first writes + sync engine", () => {
     expect((await readQueueCounts(db)).pendingOps).toBe(0);
 
     const visitRow = await db.get<VisitModel>("visits").find(visitId);
-    expect(visitRow.pending).toBe(true);
+    expect(visitRow.pending).toBe(false);
   });
 
   it("pushes contacts and relationships and maps results by contact id / childId", async () => {

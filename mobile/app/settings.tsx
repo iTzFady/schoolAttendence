@@ -9,7 +9,7 @@ import { retryPhotoQueue } from "../src/db/writes";
 import { readQueueCounts, retryFailedOps, setMeta } from "../src/db/sync";
 import { useLocalQuery } from "../src/db/hooks";
 import { clearMediaCache } from "../src/media";
-import { usePreferences } from "../src/preferences/store";
+import { usePreferences, type ThemeMode } from "../src/preferences/store";
 import type { Language } from "../src/i18n";
 import { syncNow, useSyncStore } from "../src/sync/store";
 import { useAuth } from "../src/auth/store";
@@ -38,6 +38,8 @@ export default function SettingsScreen() {
   const router = useRouter();
   const language = usePreferences((s) => s.language);
   const setLanguage = usePreferences((s) => s.setLanguage);
+  const themeMode = usePreferences((s) => s.themeMode);
+  const setThemeMode = usePreferences((s) => s.setThemeMode);
   const status = useSyncStore((s) => s.status);
   const online = useSyncStore((s) => s.online);
   const lastError = useSyncStore((s) => s.lastError);
@@ -164,6 +166,37 @@ export default function SettingsScreen() {
           void setLanguage(next);
         }}
       />
+
+      <SectionTitle title={t("more.appearance")} />
+      <Segmented<ThemeMode>
+        options={[
+          { key: "system", label: t("more.themeSystem"), icon: "phone-portrait-outline" },
+          { key: "light", label: t("more.themeLight"), icon: "sunny-outline" },
+          { key: "dark", label: t("more.themeDark"), icon: "moon-outline" },
+        ]}
+        value={themeMode}
+        onChange={(next) => {
+          void setThemeMode(next);
+        }}
+      />
+
+      <SectionTitle title={t("more.account")} />
+      <Card style={{ paddingVertical: spacing.xs, gap: 0 }}>
+        <ListRow
+          icon="key-outline"
+          iconBackground={colors.primarySoft}
+          title={t("more.changePassword")}
+          onPress={() => nav.changePassword()}
+        />
+        <Divider />
+        <ListRow
+          icon="school-outline"
+          iconBackground={colors.surfaceSubtle}
+          iconColor={colors.navy}
+          title={t("more.replayOnboarding")}
+          onPress={() => nav.replayOnboarding()}
+        />
+      </Card>
 
       <SectionTitle title={t("more.syncStatus")} />
       <Card style={{ paddingVertical: spacing.xs, gap: 0 }}>
@@ -344,7 +377,9 @@ export default function SettingsScreen() {
 }
 
 function Divider() {
-  return <View style={styles.divider} />;
+  return (
+    <View style={[styles.divider, { backgroundColor: colors.border }]} />
+  );
 }
 
 const styles = StyleSheet.create({

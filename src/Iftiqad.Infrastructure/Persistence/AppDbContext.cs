@@ -43,6 +43,8 @@ public class AppDbContext(DbContextOptions<AppDbContext> options, ITenantContext
     public DbSet<VisitPlan> VisitPlans => Set<VisitPlan>();
     public DbSet<VisitPlanStop> VisitPlanStops => Set<VisitPlanStop>();
     public DbSet<ImportJob> ImportJobs => Set<ImportJob>();
+    public DbSet<IftiqadSeason> IftiqadSeasons => Set<IftiqadSeason>();
+    public DbSet<IftiqadSeasonVisit> IftiqadSeasonVisits => Set<IftiqadSeasonVisit>();
 
     public IQueryable<T> IncludingDeleted<T>() where T : TenantEntity =>
         Set<T>().IgnoreQueryFilters().Where(x => x.SchoolId == CurrentSchoolId);
@@ -187,6 +189,14 @@ public class AppDbContext(DbContextOptions<AppDbContext> options, ITenantContext
         Fk<VisitPlanStop, Building>(mb, x => x.BuildingId);
         mb.Entity<VisitPlanStop>().HasIndex(x => new { x.PlanId, x.BuildingId }).IsUnique().HasFilter("\"DeletedAt\" IS NULL");
         Fk<ImportJob, User>(mb, x => x.UserId);
+
+        // ----- iftiqad seasons -----
+        Fk<IftiqadSeason, SchoolClass>(mb, x => x.ClassId);
+        mb.Entity<IftiqadSeason>().HasIndex(x => new { x.SchoolId, x.ClassId, x.StartDate, x.EndDate });
+        Fk<IftiqadSeasonVisit, IftiqadSeason>(mb, x => x.SeasonId);
+        Fk<IftiqadSeasonVisit, Child>(mb, x => x.ChildId);
+        mb.Entity<IftiqadSeasonVisit>().HasIndex(x => new { x.SeasonId, x.ChildId }).IsUnique().HasFilter("\"DeletedAt\" IS NULL");
+        mb.Entity<IftiqadSeasonVisit>().HasIndex(x => new { x.SeasonId, x.MarkedAt });
     }
 
     public override Task<int> SaveChangesAsync(CancellationToken ct = default)

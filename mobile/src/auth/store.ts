@@ -36,6 +36,11 @@ export interface AuthState {
     email: string,
     password: string,
   ) => Promise<"choose-school" | "done">;
+  acceptInvite: (
+    token: string,
+    newPassword: string,
+    fullName?: string,
+  ) => Promise<"choose-school" | "done">;
   selectSchool: (schoolId: string) => Promise<void>;
   /** Clears the active school so the choose-school screen can be shown again (memberships stay signed in). */
   switchSchool: () => void;
@@ -112,6 +117,26 @@ export const useAuth = create<AuthState>((set, get) => ({
       email.trim().toLowerCase(),
       password,
       await deviceId(),
+    );
+    const memberships = membershipsOf(res.user);
+    const selectedSchoolId =
+      memberships.length === 1 ? memberships[0].schoolId : null;
+    set({
+      accessToken: res.accessToken,
+      refreshToken: res.refreshToken,
+      user: res.user,
+      memberships,
+      selectedSchoolId,
+    });
+    persist(get());
+    return memberships.length > 1 ? "choose-school" : "done";
+  },
+
+  acceptInvite: async (token, newPassword, fullName) => {
+    const res: AuthResponse = await api.acceptInvite(
+      token,
+      newPassword,
+      fullName?.trim() || undefined,
     );
     const memberships = membershipsOf(res.user);
     const selectedSchoolId =

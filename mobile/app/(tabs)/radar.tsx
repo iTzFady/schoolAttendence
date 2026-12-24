@@ -80,7 +80,7 @@ export default function RadarScreen() {
     return {
       all,
       pinned: all.filter((b) => b.hasLocation),
-      unpinned: all.filter((b) => !b.hasLocation),
+      unpinned: all.filter((b) => !b.hasLocation && b.childrenCount > 0),
     };
   }, [...TABLES.radar]);
 

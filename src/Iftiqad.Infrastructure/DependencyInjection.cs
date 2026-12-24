@@ -43,6 +43,7 @@ public static class DependencyInjection
         services.AddScoped<StatsUpdater>();
         services.AddScoped<SuggestionJob>();
         services.AddScoped<DevSeeder>();
+        services.AddScoped<ProductionSeeder>();
 
         if (string.Equals(jobsMode, "Inline", StringComparison.OrdinalIgnoreCase))
         {
@@ -56,7 +57,7 @@ public static class DependencyInjection
                 .UseSimpleAssemblyNameTypeSerializer()
                 .UseRecommendedSerializerSettings()
                 .UsePostgreSqlStorage(o => o.UseNpgsqlConnection(connection)));
-            services.AddHangfireServer();
+            if (config.GetValue("Jobs:Server", true)) services.AddHangfireServer();
         }
         return services;
     }

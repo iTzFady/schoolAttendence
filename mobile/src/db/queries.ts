@@ -11,12 +11,15 @@ import {
   FamilySuggestionModel,
   GuardianModel,
   HouseholdModel,
+  IftiqadSeasonModel,
+  IftiqadSeasonVisitModel,
   LocationPhotoModel,
   RelationshipModel,
   VisitChildModel,
   VisitModel,
 } from "./models";
 import { isValidLatLng } from "../geo";
+import { localDateString } from "../ids";
 
 /**
  * Local-only read helpers. Every screen renders from these queries; nothing here touches the network.
@@ -356,6 +359,17 @@ export async function getChildVisits(
     .sort((a, b) => (b.visit.visitedAt ?? 0) - (a.visit.visitedAt ?? 0));
 }
 
+export async function getVisitLocal(
+  id: string,
+  db?: Database,
+): Promise<VisitModel | null> {
+  try {
+    return await dbOr(db).get<VisitModel>("visits").find(id);
+  } catch {
+    return null;
+  }
+}
+
 export interface AttendanceRow {
   record: AttendanceRecordModel;
   session?: AttendanceSessionModel;
@@ -517,6 +531,187 @@ export async function getSessionBundle(
   return { session, entries, summary };
 }
 
+// ----- Iftiqad seasons local mirror ------------------------------------------
+
+export async function listSeasons(
+  includeClosed = true,
+  db?: Database,
+): Promise<IftiqadSeasonModel[]> {
+  const rows = await dbOr(db).get<IftiqadSeasonModel>("iftiqad_seasons").query().fetch();
+  return rows
+    .filter((s) => includeClosed || !s.isClosed)
+    .sort((a, b) => b.startDate.localeCompare(a.startDate) || b.name.localeCompare(a.name, "ar"));
+}
+
+export function utcDateString(date: Date = new Date()): string {
+  return date.toISOString().slice(0, 10);
+}
+
+export function isSeasonActive(season: { startDate: string; endDate: string; isClosed: boolean }, today = utcDateString()): boolean {
+  return !season.isClosed && season.startDate <= today && season.endDate >= today;
+}
+
+/** Children hidden from radar/map/remaining lists because they were visited with outcome "Visited" in an active season. */
+export async function getActiveSeasonVisitedChildIds(db?: Database): Promise<Set<string>> {
+  const d = dbOr(db);
+  const today = utcDateString();
+  const [seasons, visits, enrollments] = await Promise.all([
+    d.get<IftiqadSeasonModel>("iftiqad_seasons").query().fetch(),
+    d.get<IftiqadSeasonVisitModel>("iftiqad_season_visits").query().fetch(),
+    d.get<EnrollmentModel>("enrollments").query(Q.where("is_active", true)).fetch(),
+  ]);
+  const active = seasons.filter((s) => isSeasonActive(s, today));
+  if (active.length === 0) return new Set();
+  const schoolWide = new Set(active.filter((s) => !s.classId).map((s) => s.id));
+  const classBySeason = new Map(active.filter((s) => !!s.classId).map((s) => [s.id, s.classId as string]));
+  const classesByChild = new Map<string, Set<string>>();
+  for (const e of enrollments) {
+    const set = classesByChild.get(e.childId) ?? new Set<string>();
+    set.add(e.classId);
+    classesByChild.set(e.childId, set);
+  }
+  const result = new Set<string>();
+  for (const v of visits) {
+    if (schoolWide.has(v.seasonId)) {
+      result.add(v.childId);
+      continue;
+    }
+    const classId = classBySeason.get(v.seasonId);
+    if (classId && classesByChild.get(v.childId)?.has(classId)) result.add(v.childId);
+  }
+  return result;
+}
+
+export interface SeasonProgress {
+  season: IftiqadSeasonModel;
+  total: number;
+  visited: number;
+  remaining: number;
+}
+
+export async function listSeasonsWithProgress(
+  includeClosed = true,
+  db?: Database,
+): Promise<SeasonProgress[]> {
+  const d = dbOr(db);
+  const [seasons, visits, children, enrollments] = await Promise.all([
+    listSeasons(includeClosed, d),
+    d.get<IftiqadSeasonVisitModel>("iftiqad_season_visits").query().fetch(),
+    d.get<ChildModel>("children").query().fetch(),
+    d.get<EnrollmentModel>("enrollments").query(Q.where("is_active", true)).fetch(),
+  ]);
+  return seasons.map((season) => {
+    const inScope = children.filter(
+      (c) =>
+        !season.classId ||
+        enrollments.some((e) => e.childId === c.id && e.classId === season.classId),
+    );
+    const scopeIds = new Set(inScope.map((c) => c.id));
+    const visited = new Set(
+      visits.filter((v) => v.seasonId === season.id && scopeIds.has(v.childId)).map((v) => v.childId),
+    ).size;
+    return { season, total: inScope.length, visited, remaining: Math.max(0, inScope.length - visited) };
+  });
+}
+
+export type SeasonStatus = "active" | "upcoming" | "closed" | "ended";
+
+export function seasonStatus(
+  season: { startDate: string; endDate: string; isClosed: boolean },
+  today = utcDateString(),
+): SeasonStatus {
+  if (season.isClosed) return "closed";
+  if (season.startDate <= today && season.endDate >= today) return "active";
+  if (season.startDate > today) return "upcoming";
+  return "ended";
+}
+
+export interface LocalSeasonChildRow {
+  childId: string;
+  fullName: string;
+  classId?: string | null;
+  className?: string | null;
+  visited: boolean;
+  visitedAt?: number | null;
+  visitId?: string | null;
+}
+
+export interface LocalSeasonDetail {
+  season: IftiqadSeasonModel;
+  status: SeasonStatus;
+  children: LocalSeasonChildRow[];
+  total: number;
+  visitedCount: number;
+  remainingCount: number;
+}
+
+export async function getSeasonLocal(
+  id: string,
+  db?: Database,
+): Promise<IftiqadSeasonModel | null> {
+  try {
+    return await dbOr(db).get<IftiqadSeasonModel>("iftiqad_seasons").find(id);
+  } catch {
+    return null;
+  }
+}
+
+/** Local mirror of GET /iftiqad-seasons/{id}: scope children plus their visited marking for this season. */
+export async function getSeasonLocalDetail(
+  id: string,
+  db?: Database,
+): Promise<LocalSeasonDetail | null> {
+  const d = dbOr(db);
+  const season = await getSeasonLocal(id, d);
+  if (!season) return null;
+  const [children, classes, enrollments, visits] = await Promise.all([
+    d.get<ChildModel>("children").query().fetch(),
+    d.get<ClassModel>("classes").query().fetch(),
+    d.get<EnrollmentModel>("enrollments").query(Q.where("is_active", true)).fetch(),
+    d.get<IftiqadSeasonVisitModel>("iftiqad_season_visits").query(Q.where("season_id", id)).fetch(),
+  ]);
+  const classById = new Map(classes.map((c) => [c.id, c.name]));
+  const visitByChild = new Map<string, IftiqadSeasonVisitModel>();
+  for (const v of visits) {
+    const prev = visitByChild.get(v.childId);
+    if (!prev || v.markedAt > prev.markedAt) visitByChild.set(v.childId, v);
+  }
+  const inScope = children.filter(
+    (child) =>
+      !season.classId ||
+      enrollments.some((e) => e.childId === child.id && e.classId === season.classId),
+  );
+  const rows: LocalSeasonChildRow[] = inScope
+    .map((child) => {
+      const enrollment = enrollments.find(
+        (e) => e.childId === child.id && (!season.classId || e.classId === season.classId),
+      );
+      const visit = visitByChild.get(child.id);
+      return {
+        childId: child.id,
+        fullName: child.fullName,
+        classId: enrollment?.classId ?? season.classId ?? null,
+        className:
+          (enrollment?.classId && classById.get(enrollment.classId)) ||
+          (season.classId && classById.get(season.classId)) ||
+          null,
+        visited: !!visit,
+        visitedAt: visit?.markedAt ?? null,
+        visitId: visit?.visitId ?? null,
+      };
+    })
+    .sort((a, b) => Number(a.visited) - Number(b.visited) || a.fullName.localeCompare(b.fullName, "ar"));
+  const visitedCount = rows.filter((r) => r.visited).length;
+  return {
+    season,
+    status: seasonStatus(season),
+    children: rows,
+    total: rows.length,
+    visitedCount,
+    remainingCount: Math.max(0, rows.length - visitedCount),
+  };
+}
+
 // ----- buildings & radar ------------------------------------------------------
 
 export interface HouseholdWithChildren {
@@ -568,14 +763,30 @@ export interface BuildingRadarEntry {
   hasLocation: boolean;
 }
 
+/**
+ * Radar/map building rows with active-season visited children removed. Buildings stay visible with zero
+ * remaining children when `includeEmpty` is true (the chosen "hide visited child only" behavior).
+ */
 export async function getRadarBuildings(
   db?: Database,
+  opts: { includeEmpty?: boolean } = {},
 ): Promise<BuildingRadarEntry[]> {
   const d = dbOr(db);
-  const buildings = await d.get<BuildingModel>("buildings").query().fetch();
+  const includeEmpty = opts.includeEmpty ?? true;
+  const [buildings, visited] = await Promise.all([
+    d.get<BuildingModel>("buildings").query().fetch(),
+    getActiveSeasonVisitedChildIds(d),
+  ]);
   const entries = await Promise.all(
     buildings.map(async (building) => {
-      const households = await listHouseholdsByBuilding(building.id, d);
+      const rawHouseholds = await listHouseholdsByBuilding(building.id, d);
+      if (rawHouseholds.length === 0) return null;
+      const households = rawHouseholds
+        .map((h) => ({
+          ...h,
+          children: h.children.filter((c) => !visited.has(c.child.id)),
+        }))
+        .filter((h) => h.children.length > 0);
       const children = households.flatMap((h) => h.children);
       return {
         building,
@@ -589,17 +800,20 @@ export async function getRadarBuildings(
           lat: building.lat ?? NaN,
           lng: building.lng ?? NaN,
         }),
-      };
+      } satisfies BuildingRadarEntry;
     }),
   );
-  return entries.filter((e) => e.childrenCount > 0);
+  return entries.filter(
+    (e): e is BuildingRadarEntry =>
+      e !== null && (includeEmpty || e.childrenCount > 0),
+  );
 }
 
-/** Buildings without a valid pin — these drive the "needs pinning" list (same rule as the server: Location == null). */
+/** Buildings without a valid pin that still have remaining (non-season-visited) children. */
 export async function listUnpinnedBuildings(
   db?: Database,
 ): Promise<BuildingRadarEntry[]> {
-  const all = await getRadarBuildings(db);
+  const all = await getRadarBuildings(db, { includeEmpty: false });
   return all.filter((e) => !e.hasLocation);
 }
 

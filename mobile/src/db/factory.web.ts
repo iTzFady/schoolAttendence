@@ -1,5 +1,5 @@
 import { Database } from "@nozbe/watermelondb";
-import { schema } from "./schema";
+import { migrations, schema } from "./schema";
 import { models } from "./models";
 
 export type AdapterKind = "sqlite" | "loki";
@@ -17,6 +17,7 @@ export function createDatabase(
   const LokiJSAdapter = require("@nozbe/watermelondb/adapters/lokijs").default;
   const adapter = new LokiJSAdapter({
     schema,
+    migrations,
     useWebWorker: false,
     useIncrementalIndexedDB: false,
     dbName,

@@ -4,7 +4,13 @@ import { api, type PullResponse, type PushRequest } from "../api/endpoints";
 import type { components } from "../api/schema";
 import { clearSyncedTables, database } from "./index";
 import { syncedTables, type SyncedTable } from "./schema";
-import { AppMetaModel, PendingOpModel, PhotoQueueModel } from "./models";
+import {
+  AppMetaModel,
+  AttendanceSessionModel,
+  PendingOpModel,
+  PhotoQueueModel,
+  VisitModel,
+} from "./models";
 
 type S = components["schemas"];
 type ItemResult = S["ItemResult"];
@@ -152,6 +158,21 @@ const mappers: Record<SyncedTable, (r: WireRow) => LocalValues> = {
     suggested_child_id: r.suggestedChildId as string,
     reason: (r.reason as string) ?? "",
     status: (r.status as string) ?? "Pending",
+  }),
+  iftiqad_seasons: (r) => ({
+    name: (r.name as string) ?? "",
+    class_id: (r.classId as string | null) ?? null,
+    start_date: (r.startDate as string) ?? "",
+    end_date: (r.endDate as string) ?? "",
+    is_closed: !!r.isClosed,
+    closed_at: isoToMs(r.closedAt),
+  }),
+  iftiqad_season_visits: (r) => ({
+    season_id: r.seasonId as string,
+    child_id: r.childId as string,
+    visit_id: (r.visitId as string | null) ?? null,
+    marked_by_user_id: (r.markedByUserId as string) ?? "",
+    marked_at: isoToMs(r.markedAt) ?? 0,
   }),
 };
 
@@ -312,6 +333,8 @@ export function buildPush(rows: PendingRow[]): {
   const sessions: NonNullable<PushRequest["sessions"]> = [];
   const attendanceRecords: NonNullable<PushRequest["attendanceRecords"]> = [];
   const visits: NonNullable<PushRequest["visits"]> = [];
+  const visitUpdates: NonNullable<PushRequest["visitUpdates"]> = [];
+  const visitDeletes: NonNullable<PushRequest["visitDeletes"]> = [];
   const pins: NonNullable<PushRequest["pins"]> = [];
   const contacts: NonNullable<PushRequest["contacts"]> = [];
   const relationships: NonNullable<PushRequest["relationships"]> = [];
@@ -337,6 +360,14 @@ export function buildPush(rows: PendingRow[]): {
       case "visit":
         visits.push(p as unknown as NonNullable<PushRequest["visits"]>[number]);
         break;
+      case "visit_update":
+        visitUpdates.push(
+          p as unknown as NonNullable<PushRequest["visitUpdates"]>[number],
+        );
+        break;
+      case "visit_delete":
+        visitDeletes.push(row.op.entityId);
+        break;
       case "pin":
         pins.push(p as unknown as NonNullable<PushRequest["pins"]>[number]);
         break;
@@ -359,6 +390,8 @@ export function buildPush(rows: PendingRow[]): {
       sessions,
       attendanceRecords,
       visits,
+      visitUpdates: visitUpdates.length > 0 ? visitUpdates : undefined,
+      visitDeletes: visitDeletes.length > 0 ? visitDeletes : undefined,
       pins,
       contacts,
       relationships,
@@ -405,6 +438,8 @@ async function pushPending(
     error: string;
   }> = [];
   const handled = new Set<string>();
+  const clearedVisits = new Set<string>();
+  const clearedSessions = new Set<string>();
   let accepted = 0;
   let conflicts = 0;
   let rejected = 0;
@@ -424,6 +459,7 @@ async function pushPending(
         } else if (res.status === "accepted") {
           accepted += group.length;
           opsToDelete.push(...group.map((g) => g.op));
+          clearedSessions.add(sessionId);
         } else {
           if (res.status === "conflict") conflicts += 1;
           else rejected += 1;
@@ -451,6 +487,9 @@ async function pushPending(
       } else if (res.status === "accepted") {
         accepted += 1;
         opsToDelete.push(op);
+        if (op.kind === "visit" || op.kind === "visit_update")
+          clearedVisits.add(op.entityId);
+        else if (op.kind === "session") clearedSessions.add(op.entityId);
       } else {
         if (res.status === "conflict") conflicts += 1;
         else rejected += 1;
@@ -463,6 +502,32 @@ async function pushPending(
     }
 
     const batched: unknown[] = [];
+    for (const id of clearedVisits) {
+      try {
+        const visit = await db.get<VisitModel>("visits").find(id);
+        batched.push(
+          visit.prepareUpdate((rec) => {
+            rec.pending = false;
+          }),
+        );
+      } catch {
+        /* deleted locally or never stored */
+      }
+    }
+    for (const id of clearedSessions) {
+      try {
+        const session = await db
+          .get<AttendanceSessionModel>("attendance_sessions")
+          .find(id);
+        batched.push(
+          session.prepareUpdate((rec) => {
+            rec.pending = false;
+          }),
+        );
+      } catch {
+        /* deleted locally or never stored */
+      }
+    }
     for (const op of opsToDelete) batched.push(op.prepareDestroyPermanently());
     for (const { op, status, error } of opUpdates) {
       batched.push(

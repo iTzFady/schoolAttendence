@@ -15,6 +15,7 @@ public record UpdateMeDto(string FullName, string? Phone, string PreferredLangua
 public record ForgotPasswordRequest(string Email);
 public record ResetPasswordRequest(string Token, string NewPassword);
 public record AcceptInviteRequest(string Token, string NewPassword, string? FullName);
+public record ChangePasswordRequest(string CurrentPassword, string NewPassword);
 
 public class AuthService(IAppDbContext db, IPasswordService passwords, ITokenService tokens)
 {
@@ -75,14 +76,27 @@ public class AuthService(IAppDbContext db, IPasswordService passwords, ITokenSer
     }
 
     /// <summary>Returns a reset token for an existing active user, or null. Callers must not reveal which case happened.</summary>
-    public async Task<(string Token, string FullName)?> ForgotPasswordAsync(string email, CancellationToken ct)
+    public async Task<(string Token, string FullName, string PreferredLanguage)?> ForgotPasswordAsync(string email, CancellationToken ct)
     {
         var normalized = (email ?? "").Trim().ToLowerInvariant();
         if (normalized.Length == 0) return null;
         var account = await db.Set<User>().FirstOrDefaultAsync(x => x.Email == normalized && x.IsActive, ct);
         if (account is null) return null;
         var raw = await CreateTokenAsync(account.Id, TokenPurpose.PasswordReset, ResetTtl, ct);
-        return (raw, account.FullName);
+        return (raw, account.FullName, account.PreferredLanguage);
+    }
+
+    public async Task ChangePasswordAsync(Guid userId, ChangePasswordRequest request, CancellationToken ct)
+    {
+        var account = await db.Set<User>().FirstOrDefaultAsync(x => x.Id == userId, ct) ?? throw AppException.NotFound("User");
+        if (!passwords.Verify(account.PasswordHash, request.CurrentPassword ?? ""))
+            throw AppException.Invalid("Current password is incorrect");
+        EnsurePassword(request.NewPassword);
+        account.PasswordHash = passwords.Hash(request.NewPassword);
+        // Rotate sessions: revoke every refresh token so a stolen session cannot keep using the old credentials.
+        foreach (var token in await db.Set<RefreshToken>().Where(x => x.UserId == userId && x.RevokedAt == null).ToListAsync(ct))
+            token.RevokedAt = DateTime.UtcNow;
+        await db.SaveChangesAsync(ct);
     }
 
     public async Task ResetPasswordAsync(string token, string newPassword, CancellationToken ct)
@@ -117,7 +131,10 @@ public class AuthService(IAppDbContext db, IPasswordService passwords, ITokenSer
 
     private static void EnsurePassword(string password)
     {
-        if (string.IsNullOrEmpty(password) || password.Length < 8) throw AppException.Invalid("Password must be at least 8 characters");
+        if (string.IsNullOrEmpty(password) || password.Length < 8)
+            throw new AppException(400, "weak_password", "Password must be at least 8 characters");
+        if (!password.Any(char.IsLetter) || !password.Any(char.IsDigit))
+            throw new AppException(400, "weak_password", "Password must contain at least one letter and one digit");
     }
 
     public async Task<UserDto> MeAsync(Guid userId, CancellationToken ct) =>

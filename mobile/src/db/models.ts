@@ -144,6 +144,25 @@ export class FamilySuggestionModel extends Model {
   @text("status") status: string;
 }
 
+export class IftiqadSeasonModel extends Model {
+  static table = "iftiqad_seasons";
+  @text("name") name: string;
+  @text("class_id") classId?: string;
+  @text("start_date") startDate: string;
+  @text("end_date") endDate: string;
+  @field("is_closed") isClosed: boolean;
+  @field("closed_at") closedAt?: number;
+}
+
+export class IftiqadSeasonVisitModel extends Model {
+  static table = "iftiqad_season_visits";
+  @text("season_id") seasonId: string;
+  @text("child_id") childId: string;
+  @text("visit_id") visitId?: string;
+  @text("marked_by_user_id") markedByUserId: string;
+  @field("marked_at") markedAt: number;
+}
+
 // ----- local-only tables -------------------------------------------------------
 
 export class PendingOpModel extends Model {
@@ -195,6 +214,8 @@ export const models = [
   LocationPhotoModel,
   ChildStatsModel,
   FamilySuggestionModel,
+  IftiqadSeasonModel,
+  IftiqadSeasonVisitModel,
   PendingOpModel,
   PhotoQueueModel,
   AppMetaModel,

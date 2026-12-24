@@ -19,7 +19,7 @@ import {
   txt,
   useDir,
 } from "../src/ui";
-import { colors, spacing } from "../src/theme/tokens";
+import { colors, isThemeDark, spacing } from "../src/theme/tokens";
 
 const iconForType = (
   type: string,
@@ -157,10 +157,19 @@ export default function NotificationsScreen() {
               <Card
                 key={item.id}
                 onPress={() => void markRead(item)}
-                style={!item.readAt ? styles.unreadCard : undefined}
+                style={
+                  !item.readAt
+                    ? {
+                        borderColor: colors.primary,
+                        backgroundColor: isThemeDark()
+                          ? colors.primarySoft
+                          : "#F0FDFA",
+                      }
+                    : undefined
+                }
               >
                 <View style={[styles.row, { flexDirection: d.row }]}>
-                  <View style={styles.iconWrap}>
+                  <View style={[styles.iconWrap, { backgroundColor: colors.primarySoft }]}>
                     <Ionicons
                       name={iconForType(item.type)}
                       size={20}
@@ -177,7 +186,7 @@ export default function NotificationsScreen() {
                       >
                         {item.title}
                       </Text>
-                      {!item.readAt ? <View style={styles.dot} /> : null}
+                      {!item.readAt ? <View style={[styles.dot, { backgroundColor: colors.primary }]} /> : null}
                     </View>
                     <Text
                       style={[

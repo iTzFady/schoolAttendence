@@ -87,6 +87,53 @@ public class SyncTests(AppFixture app)
     }
 
     [Fact]
+    public async Task Push_applies_offline_visit_edits_and_deletes()
+    {
+        var teacher = await app.TeacherAsync();
+        var (child, _, _) = await app.CreateTestChildAsync("طفل تعديل الزيارة");
+        var householdId = child.GetProperty("household").GetProperty("id").GetGuid();
+        var childId = child.GetProperty("id").GetGuid();
+
+        var visit = await app.PostAsync("/visits", teacher.Token, teacher.SchoolId, new
+        {
+            id = Guid.NewGuid(),
+            householdId,
+            childIds = new[] { childId },
+            outcome = "Visited",
+            notes = "أولية",
+            visitedAt = Iso(DateTime.UtcNow)
+        });
+        Assert.Equal(HttpStatusCode.OK, visit.Status);
+        var vid = visit.Json.GetProperty("id").GetGuid();
+
+        var edit = await app.PostAsync("/sync/push", teacher.Token, teacher.SchoolId, new
+        {
+            visitUpdates = new[] { new { id = vid, outcome = "Phoned", notes = "تعديل أوفلاين", visitedAt = Iso(DateTime.UtcNow) } }
+        });
+        Assert.Equal(HttpStatusCode.OK, edit.Status);
+        var editResult = edit.Json.GetProperty("results").EnumerateArray().Single();
+        Assert.Equal("visit_update", editResult.Str("kind"));
+        Assert.Equal("accepted", editResult.Str("status"));
+
+        var afterEdit = await app.GetAsync($"/visits/{vid}", teacher.Token, teacher.SchoolId);
+        Assert.Equal(HttpStatusCode.OK, afterEdit.Status);
+        Assert.Equal("Phoned", afterEdit.Json.GetProperty("outcome").GetString());
+        Assert.Equal("تعديل أوفلاين", afterEdit.Json.GetProperty("notes").GetString());
+
+        var delete = await app.PostAsync("/sync/push", teacher.Token, teacher.SchoolId, new
+        {
+            visitDeletes = new[] { vid }
+        });
+        Assert.Equal(HttpStatusCode.OK, delete.Status);
+        var deleteResult = delete.Json.GetProperty("results").EnumerateArray().Single();
+        Assert.Equal("visit_delete", deleteResult.Str("kind"));
+        Assert.Equal("accepted", deleteResult.Str("status"));
+
+        var afterDelete = await app.GetAsync($"/visits/{vid}", teacher.Token, teacher.SchoolId);
+        Assert.Equal(HttpStatusCode.NotFound, afterDelete.Status);
+    }
+
+    [Fact]
     public async Task Pull_resets_when_a_visit_grants_visibility_to_a_new_child()
     {
         var admin = await app.AdminAsync();

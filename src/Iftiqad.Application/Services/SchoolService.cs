@@ -151,8 +151,8 @@ public class SchoolService(IAppDbContext db, ICurrentUser user, ChildAccess acce
     }
 }
 
-public class ReportsService(IAppDbContext db, ICurrentUser user, ChildAccess access, AttendanceService attendance,
-    FamilyService family, VisitService visits, AdminService admin, ChildService children, IFileStorage storage)
+public class ReportsService(IAppDbContext db, ChildAccess access, AttendanceService attendance,
+    FamilyService family, VisitService visits, AdminService admin, ChildService children)
 {
     private static string Pct(double value) => value.ToString("0.0%", CultureInfo.InvariantCulture);
     private static string Date(DateOnly? value) => value?.ToString("yyyy-MM-dd") ?? "-";
@@ -176,7 +176,7 @@ public class ReportsService(IAppDbContext db, ICurrentUser user, ChildAccess acc
             ["الاسم", "حضور", "غياب", "تأخر", "بعذر", "نسبة الحضور"],
             docRows,
             [new("عدد الأطفال", rows.Count.ToString()), new("عدد الاجتماعات", totalSessions.ToString())],
-            "Attendance", true, "أُعد بواسطة تطبيق اتفاق");
+            "Attendance", true, "أُعد بواسطة تطبيق الافتقاد");
         return ($"attendance-{klass.Name}-{from:yyyyMMdd}-{to:yyyyMMdd}", doc);
     }
 
@@ -187,7 +187,7 @@ public class ReportsService(IAppDbContext db, ICurrentUser user, ChildAccess acc
         var roster = await admin.RosterAsync(classId, ct);
         var rows = roster.Select((r, i) => (IReadOnlyList<string>)[(i + 1).ToString(), r.FullName]).ToList();
         var doc = new ReportDocument("كشف أسماء الأطفال", $"{klass.Name} • {DateTime.UtcNow:yyyy-MM-dd}", ["م", "الاسم"], rows,
-            [new("عدد الأطفال", roster.Count.ToString())], "Roster", true, "أُعد بواسطة تطبيق اتفاق");
+            [new("عدد الأطفال", roster.Count.ToString())], "Roster", true, "أُعد بواسطة تطبيق الافتقاد");
         return ($"roster-{klass.Name}", doc);
     }
 
@@ -220,7 +220,7 @@ public class ReportsService(IAppDbContext db, ICurrentUser user, ChildAccess acc
         var doc = new ReportDocument("تقرير المتابعة", $"أسر تحتاج متابعة • {DateTime.UtcNow:yyyy-MM-dd}",
             ["الاسم", "الفصل", "الأسرة", "الوحدة", "العنوان مثبّت", "غياب متتالي", "نسبة الحضور", "آخر زيارة", "درجة الأولوية"],
             docRows, [new("عدد الأطفال", rows.Count.ToString()), new("بحاجة لتثبيت عنوان", rows.Count(r => !r.Pinned).ToString())],
-            "FollowUp", true, "أُعد بواسطة تطبيق اتفاق");
+            "FollowUp", true, "أُعد بواسطة تطبيق الافتقاد");
         return ($"follow-up-{DateTime.UtcNow:yyyyMMdd}", doc);
     }
 
@@ -238,7 +238,7 @@ public class ReportsService(IAppDbContext db, ICurrentUser user, ChildAccess acc
             [new("نسبة الحضور", Pct(summary.Rate)), new("غياب متتالي", summary.ConsecutiveAbsences.ToString()),
              new("مرات الحضور", summary.Present.ToString()), new("مرات الغياب", summary.Absent.ToString()),
              new("الأقارب", relatives.Count.ToString()), new("الزيارات", visitList.Total.ToString())],
-            "Child", true, "أُعد بواسطة تطبيق اتفاق");
+            "Child", true, "أُعد بواسطة تطبيق الافتقاد");
         return ($"child-{child.FullName}", doc);
     }
 }

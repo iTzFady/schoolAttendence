@@ -19,6 +19,57 @@ export type RelationType = S["RelationType"];
 export type SuggestionDto = S["SuggestionDto"];
 export type SchoolDto = S["SchoolDto"];
 
+export interface SeasonDto {
+  id: string;
+  name: string;
+  classId?: string | null;
+  className?: string | null;
+  scope: string;
+  startDate: string;
+  endDate: string;
+  isActive: boolean;
+  isClosed: boolean;
+  closedAt?: string | null;
+  createdByUserId: string;
+  createdByName?: string | null;
+  totalChildren: number;
+  visitedCount: number;
+  remainingCount: number;
+  createdAt: string;
+}
+
+export interface SeasonChildDto {
+  childId: string;
+  fullName: string;
+  classId?: string | null;
+  className?: string | null;
+  visited: boolean;
+  visitedAt?: string | null;
+  visitId?: string | null;
+}
+
+export interface SeasonDetailDto {
+  season: SeasonDto;
+  children: SeasonChildDto[];
+}
+
+export interface TimelineItemDto {
+  id: string;
+  kind: string;
+  at: string;
+  title: string;
+  detail?: string | null;
+  actorName?: string | null;
+  refId?: string | null;
+}
+
+export interface SeasonInput {
+  name: string;
+  classId?: string | null;
+  startDate: string;
+  endDate: string;
+}
+
 export const api = {
   // ----- session (auth endpoints are anonymous) -----
   login: (email: string, password: string, deviceId: string) =>
@@ -42,6 +93,52 @@ export const api = {
       method: "POST",
       body: { platform, pushToken },
     }),
+  forgotPassword: (email: string) =>
+    request<{ sent: boolean }>("/auth/forgot-password", {
+      method: "POST",
+      body: { email },
+      auth: false,
+    }),
+  resetPassword: (token: string, newPassword: string) =>
+    request<void>("/auth/reset-password", {
+      method: "POST",
+      body: { token, newPassword },
+      auth: false,
+    }),
+  acceptInvite: (token: string, newPassword: string, fullName?: string) =>
+    request<AuthResponse>("/auth/accept-invite", {
+      method: "POST",
+      body: { token, newPassword, fullName },
+      auth: false,
+    }),
+  changePassword: (currentPassword: string, newPassword: string) =>
+    request<void>("/auth/change-password", {
+      method: "POST",
+      body: { currentPassword, newPassword },
+    }),
+  // ----- Iftiqad seasons -----
+  seasons: (opts: { classId?: string; includeEnded?: boolean; activeOnly?: boolean } = {}) => {
+    const q = new URLSearchParams();
+    if (opts.classId) q.set("classId", opts.classId);
+    if (opts.includeEnded) q.set("includeEnded", "true");
+    if (opts.activeOnly) q.set("activeOnly", "true");
+    const qs = q.toString();
+    return request<SeasonDto[]>(`/iftiqad-seasons${qs ? `?${qs}` : ""}`);
+  },
+  season: (id: string) =>
+    request<SeasonDetailDto>(`/iftiqad-seasons/${id}`),
+  createSeason: (body: SeasonInput) =>
+    request<SeasonDto>("/iftiqad-seasons", { method: "POST", body }),
+  updateSeason: (id: string, body: SeasonInput) =>
+    request<SeasonDto>(`/iftiqad-seasons/${id}`, { method: "PUT", body }),
+  closeSeason: (id: string) =>
+    request<SeasonDto>(`/iftiqad-seasons/${id}/close`, { method: "POST" }),
+  reopenSeason: (id: string) =>
+    request<SeasonDto>(`/iftiqad-seasons/${id}/reopen`, { method: "POST" }),
+  unmarkSeasonChild: (id: string, childId: string) =>
+    request<void>(`/iftiqad-seasons/${id}/children/${childId}/visited`, {
+      method: "DELETE",
+    }),
 
   // ----- offline sync (ONLY called from src/db/sync.ts) -----
   syncPull: (sinceMs: number) =>
@@ -54,6 +151,8 @@ export const api = {
   // ----- online-only detail reads -----
   family: (childId: string) =>
     request<RelativeCard[]>(`/children/${childId}/family`),
+  timeline: (childId: string) =>
+    request<TimelineItemDto[]>(`/children/${childId}/timeline`),
   suggestions: (childId: string) =>
     request<SuggestionDto[]>(`/children/${childId}/suggestions`),
   acceptSuggestion: (id: string) =>

@@ -102,7 +102,16 @@ export const TABLES = {
     "enrollments",
     "child_stats",
   ],
-  radar: ["buildings", "households", "children", "child_stats"],
+  radar: [
+    "buildings",
+    "households",
+    "children",
+    "child_stats",
+    "enrollments",
+    "iftiqad_seasons",
+    "iftiqad_season_visits",
+  ],
+  seasons: ["iftiqad_seasons", "iftiqad_season_visits", "children", "enrollments", "classes"],
   photos: ["location_photos"],
   followUp: [
     "children",

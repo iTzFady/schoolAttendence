@@ -2,9 +2,13 @@
  * Riyada design tokens (from design/stitch/DESIGN.md).
  * Arabic-first, 16px minimum readable text, 48px tap targets, 20px page margins,
  * crisp bordered cards instead of heavy shadows.
+ *
+ * `colors` is a live palette proxied to the active light/dark theme so shared components and
+ * text styles update as soon as the theme changes; `txt` uses getters for the same reason.
  */
+import { StyleSheet, type TextStyle } from "react-native";
 
-export const colors = {
+export const lightColors = {
   primary: "#0F766E",
   onPrimary: "#FFFFFF",
   primarySoft: "#E8F3F0",
@@ -40,6 +44,61 @@ export const colors = {
   black: "#000000",
   overlay: "rgba(11, 42, 74, 0.45)",
 } as const;
+
+export type ThemeColors = { [K in keyof typeof lightColors]: string };
+
+export const darkColors: ThemeColors = {
+  primary: "#2DD4BF",
+  onPrimary: "#042F2E",
+  primarySoft: "#123B38",
+  onPrimarySoft: "#CCFBF1",
+  primaryTint: "#134E4A",
+  primaryMuted: "#5EEAD4",
+  navy: "#E2E8F0",
+  onNavy: "#0B1220",
+  amber: "#FBBF24",
+  onAmber: "#0B2A4A",
+  amberSoft: "#3B2F16",
+  present: "#4ADE80",
+  presentSoft: "#123B24",
+  absent: "#F87171",
+  onAbsent: "#450A0A",
+  absentSoft: "#451A1A",
+  slate: "#94A3B8",
+  background: "#08111F",
+  onBackground: "#F1F5F9",
+  surface: "#101C2C",
+  onSurface: "#F1F5F9",
+  surfaceSubtle: "#17263A",
+  border: "#23364D",
+  outline: "#354B66",
+  radarBg: "#050B13",
+  radarSurface: "#0E1A2B",
+  radarRing: "#1E293B",
+  radarCyan: "#22D3EE",
+  radarLime: "#A3E635",
+  radarText: "#F8FAFC",
+  radarMuted: "#94A3B8",
+  white: "#FFFFFF",
+  black: "#000000",
+  overlay: "rgba(0, 0, 0, 0.65)",
+};
+
+let darkActive = false;
+
+/** Called by the preferences store before React re-renders on a theme change. */
+export function setThemeDark(dark: boolean): void {
+  darkActive = dark;
+}
+
+export function isThemeDark(): boolean {
+  return darkActive;
+}
+
+export const colors: ThemeColors = new Proxy({} as ThemeColors, {
+  get: (_target, prop: string) =>
+    (darkActive ? darkColors : lightColors)[prop as keyof ThemeColors],
+});
 
 export const spacing = {
   xs: 4,
@@ -87,3 +146,56 @@ export const shadow = {
 } as const;
 
 export const minTap = 48;
+
+/**
+ * Shared text styles used directly by screens alongside useDir().textAlign.
+ * Getter properties are evaluated on every render so dark mode swaps the colours immediately.
+ */
+export const txt: Record<
+  "display" | "h1" | "h2" | "title" | "body" | "bodyStrong" | "label" | "caption" | "muted" | "white",
+  TextStyle
+> = {
+  get display() {
+    return { ...type.display, color: colors.onBackground };
+  },
+  get h1() {
+    return { ...type.h1, color: colors.onBackground };
+  },
+  get h2() {
+    return { ...type.h2, color: colors.onBackground };
+  },
+  get title() {
+    return { ...type.title, color: colors.onBackground };
+  },
+  get body() {
+    return { ...type.body, color: colors.onBackground };
+  },
+  get bodyStrong() {
+    return { ...type.bodyStrong, color: colors.onBackground };
+  },
+  get label() {
+    return { ...type.label, color: colors.onBackground };
+  },
+  get caption() {
+    return { ...type.caption, color: colors.slate };
+  },
+  get muted() {
+    return { ...type.body, color: colors.slate };
+  },
+  get white() {
+    return { ...type.body, color: colors.white };
+  },
+};
+
+export const layout = StyleSheet.create({
+  flex: { flex: 1 },
+  rowBetween: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+  },
+  gapSm: { gap: spacing.sm },
+  gapMd: { gap: spacing.md },
+  gapLg: { gap: spacing.lg },
+  pagePad: { paddingHorizontal: spacing.page },
+});

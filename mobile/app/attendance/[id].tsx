@@ -167,7 +167,7 @@ export default function AttendanceSheetScreen() {
             const rec = entry.record;
             return (
               <View key={entry.child.id}>
-                {index > 0 ? <View style={styles.divider} /> : null}
+                {index > 0 ? <View style={[styles.divider, { backgroundColor: colors.border }]} /> : null}
                 <View style={[styles.childRow, { flexDirection: d.row }]}>
                   <Avatar
                     name={entry.child.fullName}
@@ -219,7 +219,7 @@ function SummaryCell({
   color: string;
 }) {
   return (
-    <View style={styles.summaryCell}>
+    <View style={[styles.summaryCell, { backgroundColor: colors.surfaceSubtle }]}>
       <Text style={[styles.summaryValue, { color }]}>{value}</Text>
       <Text style={[txt.caption, { textAlign: "center" }]} numberOfLines={1}>
         {label}

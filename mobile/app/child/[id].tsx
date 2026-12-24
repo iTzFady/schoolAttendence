@@ -1,11 +1,11 @@
-import React, { useMemo, useState } from "react";
+import React, { useCallback, useMemo, useState } from "react";
 import { Linking, Pressable, StyleSheet, Text, View } from "react-native";
-import { useLocalSearchParams } from "expo-router";
+import { useFocusEffect, useLocalSearchParams } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { Ionicons } from "@expo/vector-icons";
 import { ApiError } from "../../src/api/client";
-import { api, type RelativeCard } from "../../src/api/endpoints";
-import { canWrite, currentRole } from "../../src/auth/store";
+import { api, type RelativeCard, type TimelineItemDto } from "../../src/api/endpoints";
+import { canWrite, currentRole, useAuth } from "../../src/auth/store";
 import { useLocalQuery, TABLES } from "../../src/db/hooks";
 import {
   getChildAttendance,
@@ -56,8 +56,17 @@ export default function ChildProfileScreen() {
   const params = useLocalSearchParams<{ id: string }>();
   const childId = String(params.id);
   const writable = canWrite(currentRole());
+  const user = useAuth((s) => s.user);
+  const memberships = useAuth((s) => s.memberships);
+  const selectedSchoolId = useAuth((s) => s.selectedSchoolId);
+  const role =
+    memberships.find((m) => m.schoolId === selectedSchoolId)?.role ?? null;
+  const isAdmin = role === "SchoolAdmin" || role === "OrgAdmin";
 
   const [tab, setTab] = useState<Tab>("data");
+  const [timeline, setTimeline] = useState<TimelineItemDto[] | null>(null);
+  const [timelineLoading, setTimelineLoading] = useState(false);
+  const [timelineError, setTimelineError] = useState<string | null>(null);
   const [limited, setLimited] = useState<RelativeCard[] | null>(null);
   const [loadingFamily, setLoadingFamily] = useState(false);
   const [familyError, setFamilyError] = useState<string | null>(null);
@@ -93,6 +102,56 @@ export default function ChildProfileScreen() {
     ...TABLES.attendance,
     "family_suggestions",
   ]);
+
+  const loadTimeline = useCallback(async () => {
+    setTimelineLoading(true);
+    setTimelineError(null);
+    try {
+      setTimeline(await api.timeline(childId));
+    } catch (error) {
+      setTimelineError(
+        error instanceof ApiError && error.isNetwork
+          ? t("errors.network")
+          : t("errors.generic"),
+      );
+    } finally {
+      setTimelineLoading(false);
+    }
+  }, [childId, t]);
+
+  useFocusEffect(
+    useCallback(() => {
+      if (tab === "visits") void loadTimeline();
+    }, [tab, loadTimeline]),
+  );
+
+  const timelineIcon = (kind: string): {
+    icon: React.ComponentProps<typeof Ionicons>["name"];
+    label: string;
+  } => {
+    switch (kind) {
+      case "visit":
+        return { icon: "walk-outline", label: t("visit.timelineVisit") };
+      case "season_visited":
+        return { icon: "flag-outline", label: t("visit.timelineSeason") };
+      case "contact":
+        return { icon: "call-outline", label: t("visit.timelineContact") };
+      case "attendance":
+        return { icon: "calendar-outline", label: t("visit.timelineAttendance") };
+      default:
+        return { icon: "ellipse-outline", label: kind };
+    }
+  };
+
+  const timelineTitle = (item: TimelineItemDto): string => {
+    if (item.kind === "visit") return outcomeLabel(item.title);
+    if (item.kind === "attendance") return statusLabel(item.title);
+    if (item.kind === "contact") {
+      if (item.title === "Call") return t("child.call");
+      if (item.title === "WhatsApp") return t("child.whatsapp");
+    }
+    return item.title;
+  };
 
   const relationLabel = useMemo(() => {
     const map: Record<string, string> = {
@@ -411,9 +470,9 @@ export default function ChildProfileScreen() {
             ) : (
               guardians.map((g, index) => (
                 <View key={g.id}>
-                  {index > 0 ? <View style={styles.divider} /> : null}
+                  {index > 0 ? <View style={[styles.divider, { backgroundColor: colors.border }]} /> : null}
                   <View style={[styles.guardianRow, { flexDirection: d.row }]}>
-                    <View style={styles.guardianIcon}>
+                    <View style={[styles.guardianIcon, { backgroundColor: colors.primarySoft }]}>
                       <Ionicons
                         name="person-outline"
                         size={18}
@@ -614,7 +673,7 @@ export default function ChildProfileScreen() {
             ) : (
               relatives.map((rel, index) => (
                 <View key={rel.child.id}>
-                  {index > 0 ? <View style={styles.divider} /> : null}
+                  {index > 0 ? <View style={[styles.divider, { backgroundColor: colors.border }]} /> : null}
                   <Pressable
                     onPress={() => nav.child(rel.child.id)}
                     accessibilityRole="button"
@@ -765,10 +824,135 @@ export default function ChildProfileScreen() {
                       {visit.notes}
                     </Text>
                   ) : null}
+                  {writable &&
+                  (isAdmin || visit.visitedBy === user?.id) ? (
+                    <View
+                      style={[
+                        styles.visitActions,
+                        { flexDirection: d.row },
+                      ]}
+                    >
+                      <Button
+                        label={t("visit.edit")}
+                        icon="create-outline"
+                        variant="ghost"
+                        compact
+                        onPress={() => nav.visitEdit(visit.id, childId)}
+                      />
+                    </View>
+                  ) : null}
                 </Card>
               ))}
             </View>
           )}
+
+          <Card>
+            <View style={[styles.rowBetween, { flexDirection: d.row }]}>
+              <View style={{ flex: 1, gap: 2 }}>
+                <Text style={[txt.title, { textAlign: d.textAlign }]}>
+                  {t("visit.timeline")}
+                </Text>
+                <Text style={[txt.caption, { textAlign: d.textAlign }]}>
+                  {t("visit.timelineHint")}
+                </Text>
+              </View>
+              <Button
+                label={t("common.refresh")}
+                icon="refresh-outline"
+                variant="ghost"
+                compact
+                loading={timelineLoading}
+                onPress={() => void loadTimeline()}
+              />
+            </View>
+            {timelineError ? (
+              <ErrorNotice
+                message={timelineError}
+                onRetry={() => void loadTimeline()}
+              />
+            ) : timeline === null ? (
+              timelineLoading ? (
+                <Text
+                  style={[txt.caption, { textAlign: d.textAlign }]}
+                >
+                  {t("common.loading")}
+                </Text>
+              ) : (
+                <Button
+                  label={t("visit.timelineLoad")}
+                  variant="secondary"
+                  icon="time-outline"
+                  loading={timelineLoading}
+                  onPress={() => void loadTimeline()}
+                />
+              )
+            ) : timeline.length === 0 ? (
+              <Text style={[txt.caption, { textAlign: d.textAlign }]}>
+                {t("visit.timelineEmpty")}
+              </Text>
+            ) : (
+              timeline.map((item, index) => {
+                const meta = timelineIcon(item.kind);
+                return (
+                  <View key={`${item.kind}-${item.id}`}>
+                    {index > 0 ? (
+                      <View
+                        style={[
+                          styles.divider,
+                          { backgroundColor: colors.border },
+                        ]}
+                      />
+                    ) : null}
+                    <View
+                      style={[styles.timelineRow, { flexDirection: d.row }]}
+                    >
+                      <View
+                        style={[
+                          styles.timelineIcon,
+                          { backgroundColor: colors.primarySoft },
+                        ]}
+                      >
+                        <Ionicons
+                          name={meta.icon}
+                          size={18}
+                          color={colors.primary}
+                        />
+                      </View>
+                      <View style={{ flex: 1, gap: 2 }}>
+                        <Text
+                          style={[
+                            txt.bodyStrong,
+                            {
+                              textAlign: d.textAlign,
+                              writingDirection: d.writingDirection,
+                            },
+                          ]}
+                        >
+                          {meta.label} · {timelineTitle(item)}
+                        </Text>
+                        {item.detail ? (
+                          <Text
+                            style={[txt.caption, { textAlign: d.textAlign }]}
+                          >
+                            {item.detail}
+                          </Text>
+                        ) : null}
+                        <Text
+                          style={[txt.caption, { textAlign: d.textAlign }]}
+                        >
+                          {formatDate(item.at, d.language)}
+                          {item.kind !== "attendance"
+                            ? ` · ${formatTime(item.at, d.language)}`
+                            : ""}
+                          {item.actorName ? ` · ${item.actorName}` : ""}
+                        </Text>
+                      </View>
+                    </View>
+                  </View>
+                );
+              })
+            )}
+          </Card>
         </>
       ) : null}
 
@@ -818,7 +1002,7 @@ export default function ChildProfileScreen() {
                 .slice(0, 30)
                 .map(({ record, session }, index) => (
                   <View key={record.id}>
-                    {index > 0 ? <View style={styles.divider} /> : null}
+                    {index > 0 ? <View style={[styles.divider, { backgroundColor: colors.border }]} /> : null}
                     <View
                       style={[styles.attendanceRow, { flexDirection: d.row }]}
                     >
@@ -866,7 +1050,7 @@ function MiniStat({
 }) {
   const d = useDir();
   return (
-    <View style={styles.miniStat}>
+    <View style={[styles.miniStat, { backgroundColor: colors.surfaceSubtle }]}>
       <Text
         style={[styles.miniValue, { color: tone ?? colors.onBackground }]}
         numberOfLines={1}
@@ -920,4 +1104,13 @@ const styles = StyleSheet.create({
   },
   suggestionRow: { alignItems: "center", gap: spacing.xs, paddingVertical: 8 },
   attendanceRow: { alignItems: "center", gap: spacing.sm, paddingVertical: 10 },
+  visitActions: { justifyContent: "flex-end", marginTop: 4 },
+  timelineRow: { alignItems: "flex-start", gap: spacing.sm, paddingVertical: 8 },
+  timelineIcon: {
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    alignItems: "center",
+    justifyContent: "center",
+  },
 });

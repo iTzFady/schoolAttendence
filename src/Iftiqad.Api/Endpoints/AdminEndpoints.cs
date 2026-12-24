@@ -1,4 +1,5 @@
 using Iftiqad.Application;
+using Iftiqad.Infrastructure.Services;
 using Microsoft.EntityFrameworkCore;
 
 namespace Iftiqad.Api.Endpoints;
@@ -33,7 +34,21 @@ public static class AdminEndpoints
         // ----- staff -----
         g.MapGet("/staff", (string? q, int? page, int? pageSize, AdminService s, CancellationToken ct) =>
             s.StaffAsync(q, page ?? 1, pageSize ?? 50, ct));
-        g.MapPost("/staff", (InviteStaffDto d, AdminService s, CancellationToken ct) => s.InviteStaffAsync(d, ct));
+        g.MapPost("/staff", async (InviteStaffDto d, AdminService s, IEmailSender email, ICurrentUser cu, IAppDbContext db, IConfiguration config,
+            ILoggerFactory logs, CancellationToken ct) =>
+        {
+            var result = await s.InviteStaffAsync(d, ct);
+            if (result.InviteToken is { } token && !string.IsNullOrWhiteSpace(d.Email))
+            {
+                var template = config["App:InviteUrl"] ?? "iftiqad://accept-invite?token={token}";
+                var link = template.Replace("{token}", Uri.EscapeDataString(token));
+                var schoolName = await db.Set<Iftiqad.Domain.School>().Where(x => x.Id == cu.SchoolId).Select(x => x.Name).FirstOrDefaultAsync(ct) ?? "Iftiqad";
+                var (subject, html) = ServerText.InviteEmail(d.PreferredLanguage ?? "ar", d.FullName ?? d.Email, schoolName, link);
+                try { await email.SendAsync(d.Email.Trim().ToLowerInvariant(), subject, html, ct); }
+                catch (Exception ex) { logs.CreateLogger("AdminEndpoints").LogWarning(ex, "Could not send the staff invite email"); }
+            }
+            return result;
+        });
         g.MapPut("/staff/{userId:guid}", (Guid userId, UpdateStaffDto d, AdminService s, CancellationToken ct) => s.UpdateStaffAsync(userId, d, ct));
         g.MapDelete("/staff/{userId:guid}", async (Guid userId, AdminService s, CancellationToken ct) =>
         { await s.DeactivateStaffAsync(userId, ct); return Results.NoContent(); });

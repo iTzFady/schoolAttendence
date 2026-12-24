@@ -221,6 +221,61 @@ public class ChildService(IAppDbContext db, ICurrentUser user, ChildAccess acces
         await db.SaveChangesAsync(ct);
     }
 
+    /// <summary>Unified timeline for a child: visits, season markings, contacts, attendance and notes.</summary>
+    public async Task<List<TimelineItem>> TimelineAsync(Guid childId, CancellationToken ct)
+    {
+        await access.EnsureChildAccessAsync(childId, ct);
+        var items = new List<TimelineItem>();
+        var userIds = new HashSet<Guid>();
+
+        var visitRows = await (from vc in db.Set<VisitChild>().Where(x => x.ChildId == childId)
+                               join v in db.Set<Visit>() on vc.VisitId equals v.Id
+                               select new { v.Id, v.VisitedAt, v.Outcome, v.Notes, v.VisitedBy }).ToListAsync(ct);
+        foreach (var v in visitRows)
+        {
+            userIds.Add(v.VisitedBy);
+            items.Add(new TimelineItem(v.Id, "visit", v.VisitedAt, v.Outcome.ToString(), v.Notes, null, v.Id));
+        }
+
+        var seasonRows = await (from sv in db.Set<IftiqadSeasonVisit>().Where(x => x.ChildId == childId)
+                                join s in db.Set<IftiqadSeason>() on sv.SeasonId equals s.Id
+                                select new { sv.Id, sv.MarkedAt, sv.VisitId, sv.MarkedByUserId, SeasonName = s.Name, s.StartDate, s.EndDate }).ToListAsync(ct);
+        foreach (var s in seasonRows)
+        {
+            userIds.Add(s.MarkedByUserId);
+            items.Add(new TimelineItem(s.Id, "season_visited", s.MarkedAt, s.SeasonName, $"{s.StartDate:yyyy-MM-dd} → {s.EndDate:yyyy-MM-dd}", null, s.VisitId));
+        }
+
+        var contacts = await db.Set<ContactLog>().Where(x => x.ChildId == childId).ToListAsync(ct);
+        foreach (var c in contacts)
+        {
+            userIds.Add(c.UserId);
+            items.Add(new TimelineItem(c.Id, "contact", c.OccurredAt, c.Channel.ToString(), c.Note, null, c.Id));
+        }
+
+        var records = await (from r in db.Set<AttendanceRecord>().Where(x => x.ChildId == childId)
+                             join s in db.Set<AttendanceSession>() on r.SessionId equals s.Id
+                             orderby s.SessionDate descending
+                             select new { r.Id, s.SessionDate, r.Status, r.Reason, r.Note, r.MarkedBy }).Take(60).ToListAsync(ct);
+        foreach (var r in records)
+        {
+            userIds.Add(r.MarkedBy);
+            var detail = string.Join(" · ", new[] { r.Reason, r.Note }.Where(x => !string.IsNullOrWhiteSpace(x)));
+            items.Add(new TimelineItem(r.Id, "attendance", r.SessionDate.ToDateTime(TimeOnly.MinValue, DateTimeKind.Utc), r.Status.ToString(), string.IsNullOrEmpty(detail) ? null : detail, null, r.Id));
+        }
+
+        var names = await db.Set<User>().AsNoTracking().Where(u => userIds.Contains(u.Id)).ToDictionaryAsync(u => u.Id, u => u.FullName, ct);
+        return items.Select(i => i.Kind switch
+            {
+                "visit" => i with { ActorName = names.GetValueOrDefault(visitRows.First(v => v.Id == i.Id).VisitedBy) },
+                "season_visited" => i with { ActorName = names.GetValueOrDefault(seasonRows.First(s => s.Id == i.Id).MarkedByUserId) },
+                "contact" => i with { ActorName = names.GetValueOrDefault(contacts.First(c => c.Id == i.Id).UserId) },
+                "attendance" => i with { ActorName = names.GetValueOrDefault(records.First(r => r.Id == i.Id).MarkedBy) },
+                _ => i
+            })
+            .OrderByDescending(i => i.At).ToList();
+    }
+
     public async Task<PhotoUploadUrl> PhotoUploadUrlAsync(Guid id, string contentType, CancellationToken ct)
     {
         access.RequireWriter();

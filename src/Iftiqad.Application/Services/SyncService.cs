@@ -19,6 +19,9 @@ public record VisitChildRow(Guid Id, Guid VisitId, Guid ChildId, bool AddedDurin
 public record PhotoRow(Guid Id, Guid BuildingId, Guid? HouseholdId, string PhotoKey, PhotoKind Kind, string? Caption, DateTime TakenAt, int SortOrder);
 public record StatsRow(Guid Id, Guid ChildId, int ConsecutiveAbsences, double AttendanceRate90d, DateTime? LastVisitAt, DateTime? LastContactAt, double PriorityScore, bool HighRisk);
 public record SuggestionRow(Guid Id, Guid ChildId, Guid SuggestedChildId, SuggestionReason Reason, SuggestionStatus Status);
+public record SeasonRow(Guid Id, string Name, Guid? ClassId, DateOnly StartDate, DateOnly EndDate, bool IsClosed, DateTime? ClosedAt);
+public record SeasonVisitRow(Guid Id, Guid SeasonId, Guid ChildId, Guid? VisitId, Guid MarkedByUserId, DateTime MarkedAt);
+public record TimelineItem(Guid Id, string Kind, DateTime At, string Title, string? Detail, string? ActorName, Guid? RefId);
 
 public record TableChanges(IReadOnlyList<object> Created, IReadOnlyList<object> Updated, IReadOnlyList<Guid> Deleted);
 /// <summary>Shape follows WatermelonDB's sync protocol. Reset = true means: clear local tables, then apply everything.</summary>
@@ -27,8 +30,10 @@ public record PullResponse(bool Reset, long Timestamp, Dictionary<string, TableC
 public record PushRecord(Guid SessionId, RecordDto Record);
 public record PinDto(Guid BuildingId, double Lat, double Lng, double? AccuracyM, DateTime CapturedAt);
 public record RelationshipPush(Guid ChildId, Guid RelatedChildId, RelationType Type);
+public record VisitUpdatePush(Guid Id, VisitOutcome Outcome, string? Notes, DateTime VisitedAt);
 public record PushRequest(List<SessionDto>? Sessions, List<PushRecord>? AttendanceRecords, List<CreateVisitDto>? Visits,
-    List<PinDto>? Pins, List<ContactLogDto>? Contacts, List<RelationshipPush>? Relationships);
+    List<PinDto>? Pins, List<ContactLogDto>? Contacts, List<RelationshipPush>? Relationships,
+    List<VisitUpdatePush>? VisitUpdates = null, List<Guid>? VisitDeletes = null);
 public record ItemResult(string Kind, Guid Id, string Status, string? Message);
 public record PushResponse(List<ItemResult> Results);
 
@@ -92,7 +97,12 @@ public class SyncService(IAppDbContext db, ICurrentUser user, ChildAccess access
             ["child_stats"] = await ChangesAsync(db.IncludingDeleted<ChildStats>().Where(x => kidIds.Contains(x.ChildId)), since,
                 x => new StatsRow(x.Id, x.ChildId, x.ConsecutiveAbsences, x.AttendanceRate90d, x.LastVisitAt, x.LastContactAt, x.PriorityScore, x.HighRisk), ct),
             ["family_suggestions"] = await ChangesAsync(db.IncludingDeleted<FamilyLinkSuggestion>().Where(x => kidIds.Contains(x.ChildId)), since,
-                x => new SuggestionRow(x.Id, x.ChildId, x.SuggestedChildId, x.Reason, x.Status), ct)
+                x => new SuggestionRow(x.Id, x.ChildId, x.SuggestedChildId, x.Reason, x.Status), ct),
+            ["iftiqad_seasons"] = await ChangesAsync(db.IncludingDeleted<IftiqadSeason>()
+                .Where(x => admin || x.ClassId == null || (x.ClassId != null && myClasses.Contains(x.ClassId.Value))), since,
+                x => new SeasonRow(x.Id, x.Name, x.ClassId, x.StartDate, x.EndDate, x.IsClosed, x.ClosedAt), ct),
+            ["iftiqad_season_visits"] = await ChangesAsync(db.IncludingDeleted<IftiqadSeasonVisit>().Where(x => kidIds.Contains(x.ChildId)), since,
+                x => new SeasonVisitRow(x.Id, x.SeasonId, x.ChildId, x.VisitId, x.MarkedByUserId, x.MarkedAt), ct)
         };
         return new PullResponse(reset, new DateTimeOffset(cursor).ToUnixTimeMilliseconds(), changes);
     }
@@ -148,6 +158,8 @@ public class SyncService(IAppDbContext db, ICurrentUser user, ChildAccess access
         foreach (var p in req.Pins ?? []) await Run("pin", p.BuildingId, () => buildings.PinAsync(p.BuildingId, p.Lat, p.Lng, p.AccuracyM, p.CapturedAt, false, ct));
         foreach (var c in req.Contacts ?? []) await Run("contact", c.Id, () => visits.LogContactAsync(c, ct));
         foreach (var l in req.Relationships ?? []) await Run("relationship", l.ChildId, () => family.LinkAsync(l.ChildId, l.RelatedChildId, l.Type, LinkSource.Manual, ct));
+        foreach (var u in req.VisitUpdates ?? []) await Run("visit_update", u.Id, () => visits.UpdateAsync(u.Id, new UpdateVisitDto(u.Outcome, u.Notes, u.VisitedAt, null), ct));
+        foreach (var id in req.VisitDeletes ?? []) await Run("visit_delete", id, () => visits.DeleteAsync(id, ct));
         return new PushResponse(results);
     }
 }

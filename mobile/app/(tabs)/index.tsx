@@ -8,6 +8,7 @@ import {
   getClassRoster,
   listAllChildren,
   listClasses,
+  listSeasonsWithProgress,
   listUnpinnedBuildings,
 } from "../../src/db/queries";
 import { localDateString } from "../../src/ids";
@@ -20,6 +21,7 @@ import {
   ListRow,
   LoadingState,
   Pill,
+  ProgressBar,
   Screen,
   SectionTitle,
   StatCard,
@@ -60,12 +62,18 @@ export default function HomeScreen() {
       (c) => (c.stats?.consecutiveAbsences ?? 0) > 0,
     ).length;
     const unpinned = await listUnpinnedBuildings();
+    const now = new Date().toISOString().slice(0, 10);
+    const activeSeason =
+      (await listSeasonsWithProgress(false)).find(
+        (s) => s.season.startDate <= now && s.season.endDate >= now,
+      ) ?? null;
     return {
       classData,
       totalChildren: all.length,
       highRisk,
       absences,
       unpinnedCount: unpinned.length,
+      activeSeason,
     };
   }, [
     ...TABLES.classes,
@@ -73,6 +81,8 @@ export default function HomeScreen() {
     "buildings",
     "households",
     "child_stats",
+    "iftiqad_seasons",
+    "iftiqad_season_visits",
   ]);
 
   const hour = new Date().getHours();
@@ -131,6 +141,47 @@ export default function HomeScreen() {
             />
           </View>
 
+          {data.activeSeason ? (
+            <Card
+              onPress={() => nav.season(data.activeSeason!.season.id)}
+              accessibilityLabel={data.activeSeason.season.name}
+            >
+              <View style={[styles.row, { flexDirection: d.row }]}>
+                <View style={{ flex: 1, gap: 4 }}>
+                  <Text style={[txt.caption, { textAlign: d.textAlign }]}>
+                    {t("seasons.currentSeason")}
+                  </Text>
+                  <Text
+                    style={[
+                      txt.title,
+                      {
+                        textAlign: d.textAlign,
+                        writingDirection: d.writingDirection,
+                      },
+                    ]}
+                    numberOfLines={2}
+                  >
+                    {data.activeSeason.season.name}
+                  </Text>
+                </View>
+                <Pill
+                  label={t("seasons.seasonProgress", {
+                    visited: data.activeSeason.visited,
+                    total: data.activeSeason.total,
+                  })}
+                  tone="teal"
+                />
+              </View>
+              <ProgressBar
+                value={
+                  data.activeSeason.total > 0
+                    ? data.activeSeason.visited / data.activeSeason.total
+                    : 0
+                }
+              />
+            </Card>
+          ) : null}
+
           <SectionTitle
             title={t("home.needsFollowUp")}
             actionLabel={t("common.viewAll")}
@@ -142,7 +193,14 @@ export default function HomeScreen() {
             <Card style={{ gap: 0, paddingVertical: spacing.xs }}>
               {data.highRisk.slice(0, 3).map((row, index) => (
                 <View key={row.child.id}>
-                  {index > 0 ? <View style={styles.innerDivider} /> : null}
+                  {index > 0 ? (
+                    <View
+                      style={[
+                        styles.innerDivider,
+                        { backgroundColor: colors.border },
+                      ]}
+                    />
+                  ) : null}
                   <ListRow
                     leading={
                       <Avatar

@@ -126,7 +126,12 @@ export default function PhotoReviewScreen() {
           <Header title={t("visit.reviewPhoto")} onBack={() => nav.back()} />
 
           {uri ? (
-            <View style={styles.previewWrap}>
+            <View
+            style={[
+              styles.previewWrap,
+              { borderColor: colors.border, backgroundColor: colors.surfaceSubtle },
+            ]}
+          >
               <Image
                 source={{ uri }}
                 style={styles.preview}

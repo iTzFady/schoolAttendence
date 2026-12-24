@@ -4,5547 +4,6036 @@
  */
 
 export interface paths {
-  "/api/v1/blob/{key}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: {
-      parameters: {
-        query: {
-          op: string;
-          exp: number | string;
-          sig: string;
-        };
-        header?: never;
-        path: {
-          key: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    put: {
-      parameters: {
-        query: {
-          op: string;
-          exp: number | string;
-          sig: string;
-        };
-        header?: never;
-        path: {
-          key: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/health": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/auth/login": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["LoginRequest"];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["AuthResponse"];
-          };
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/auth/refresh": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["RefreshRequest"];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["AuthResponse"];
-          };
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/auth/logout": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["RefreshRequest"];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/auth/forgot-password": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["ForgotPasswordRequest"];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/auth/reset-password": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["ResetPasswordRequest"];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/auth/accept-invite": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["AcceptInviteRequest"];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["AuthResponse"];
-          };
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/me": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["UserDto"];
-          };
-        };
-      };
-    };
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["UpdateMeDto"];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["UserDto"];
-          };
-        };
-      };
-    };
-    trace?: never;
-  };
-  "/api/v1/me/devices": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["DeviceDto"];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    delete: {
-      parameters: {
-        query?: {
-          pushToken?: string;
-        };
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/me/devices/{idOrToken}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    delete: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          idOrToken: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/academic-years": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["YearDto"][];
-          };
-        };
-      };
-    };
-    put?: never;
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["YearDto"];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["YearDto"];
-          };
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/academic-years/{id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["YearDto"];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["YearDto"];
-          };
-        };
-      };
-    };
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/academic-years/{id}/current": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["YearDto"];
-          };
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/classes": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["ClassDto"][];
-          };
-        };
-      };
-    };
-    put?: never;
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["CreateClassDto"];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["ClassDto"];
-          };
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/classes/{id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["ClassDto"];
-          };
-        };
-      };
-    };
-    put: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["UpdateClassDto"];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["ClassDto"];
-          };
-        };
-      };
-    };
-    post?: never;
-    delete: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/classes/{id}/children": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["RosterChild"][];
-          };
-        };
-      };
-    };
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/classes/{id}/staff": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["ClassStaffDto"][];
-          };
-        };
-      };
-    };
-    put: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["StaffAssignment"][];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/classes/{id}/promote": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["PromoteDto"];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["PromoteResult"];
-          };
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/staff": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: {
-      parameters: {
-        query?: {
-          q?: string;
-          page?: number | string;
-          pageSize?: number | string;
-        };
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["PagedOfStaffDto"];
-          };
-        };
-      };
-    };
-    put?: never;
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["InviteStaffDto"];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["InviteResult"];
-          };
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/staff/{userId}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          userId: string;
-        };
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["UpdateStaffDto"];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["StaffDto"];
-          };
-        };
-      };
-    };
-    post?: never;
-    delete: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          userId: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/custom-fields": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["CustomFieldDto"][];
-          };
-        };
-      };
-    };
-    put?: never;
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["SaveCustomFieldDto"];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["CustomFieldDto"];
-          };
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/custom-fields/{id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["SaveCustomFieldDto"];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["CustomFieldDto"];
-          };
-        };
-      };
-    };
-    post?: never;
-    delete: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/audit-logs": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: {
-      parameters: {
-        query?: {
-          userId?: string;
-          entityType?: string;
-          entityId?: string;
-          action?: string;
-          from?: string;
-          to?: string;
-          page?: number | string;
-          pageSize?: number | string;
-        };
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["AuditLogPage"];
-          };
-        };
-      };
-    };
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/children": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: {
-      parameters: {
-        query?: {
-          classId?: string;
-          status?: components["schemas"]["ChildStatus"];
-          q?: string;
-          needsPinning?: boolean;
-          hasLocation?: boolean;
-          needsVisit?: boolean;
-          page?: number | string;
-          pageSize?: number | string;
-        };
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["PagedOfChildListItem"];
-          };
-        };
-      };
-    };
-    put?: never;
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["CreateChildDto"];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["ChildDetail"];
-          };
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/children/lookup": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: {
-      parameters: {
-        query: {
-          q: string;
-        };
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["ChildLookupItem"][];
-          };
-        };
-      };
-    };
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/children/{id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["ChildDetail"];
-          };
-        };
-      };
-    };
-    put: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["UpdateChildDto"];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["ChildDetail"];
-          };
-        };
-      };
-    };
-    post?: never;
-    delete: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/children/{id}/photo": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: {
-      parameters: {
-        query?: {
-          contentType?: string;
-        };
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["PhotoUploadUrl"];
-          };
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/children/{id}/enrollment": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["ChangeClassBody"];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/children/{id}/move-household": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["MoveHouseholdBody"];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/children/{id}/attendance": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: {
-      parameters: {
-        query?: {
-          from?: string;
-          to?: string;
-        };
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["ChildAttendanceRow"][];
-          };
-        };
-      };
-    };
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/children/{id}/attendance/summary": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["ChildAttendanceSummary"];
-          };
-        };
-      };
-    };
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/children/{id}/contacts": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: {
-      parameters: {
-        query?: {
-          page?: number | string;
-          pageSize?: number | string;
-        };
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["PagedOfContactLogRow"];
-          };
-        };
-      };
-    };
-    put?: never;
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["ContactBody"];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["ContactLogDto"];
-          };
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/households/{id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["HouseholdDto"];
-          };
-        };
-      };
-    };
-    put: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["UpdateHouseholdDto"];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["HouseholdDto"];
-          };
-        };
-      };
-    };
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/households/{id}/merge": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["MergeHouseholdBody"];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["MergeHouseholdsResult"];
-          };
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/households/{id}/children": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["AddChildToHouseholdDto"];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["ChildDetail"];
-          };
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/households/{id}/building": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["MoveBuildingBody"];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/households/{id}/guardians": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["GuardianDto"][];
-          };
-        };
-      };
-    };
-    put?: never;
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["GuardianInput"];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["GuardianDto"];
-          };
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/guardians/{id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["GuardianInput"];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["GuardianDto"];
-          };
-        };
-      };
-    };
-    post?: never;
-    delete: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/buildings": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: {
-      parameters: {
-        query?: {
-          lat?: number | string;
-          lng?: number | string;
-          radiusM?: number | string;
-          q?: string;
-        };
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["BuildingDto"][];
-          };
-        };
-      };
-    };
-    put?: never;
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["CreateBuildingDto"];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["BuildingDto"];
-          };
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/buildings/{id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["BuildingDetail"];
-          };
-        };
-      };
-    };
-    put: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["UpdateBuildingDto"];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["BuildingDto"];
-          };
-        };
-      };
-    };
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/buildings/{id}/merge": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["MergeBuildingBody"];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["MergeResult"];
-          };
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/buildings/{id}/location": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["PinBody"];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["PinResult"];
-          };
-        };
-      };
-    };
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/buildings/{id}/photos": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["PhotoDto"][];
-          };
-        };
-      };
-    };
-    put?: never;
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["PhotoBody"];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["PhotoUploadInfo"];
-          };
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/buildings/{id}/photos/order": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["PhotoOrderBody"];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/photos/{id}/confirm": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/photos/{id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["UpdatePhotoDto"];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["PhotoDto"];
-          };
-        };
-      };
-    };
-    post?: never;
-    delete: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/children/{id}/family": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["RelativeCard"][];
-          };
-        };
-      };
-    };
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/children/{id}/relationships": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["LinkBody"];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["LinkResult"];
-          };
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/children/{id}/relationships/{relId}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    delete: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          id: string;
-          relId: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/children/{id}/suggestions": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["SuggestionDto"][];
-          };
-        };
-      };
-    };
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/suggestions/{id}/accept": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["LinkResult"];
-          };
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/suggestions/{id}/dismiss": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/links/recent": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: {
-      parameters: {
-        query?: {
-          from?: string;
-          to?: string;
-          createdBy?: string;
-          page?: number | string;
-          pageSize?: number | string;
-        };
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["PagedOfRecentLinkDto"];
-          };
-        };
-      };
-    };
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/classes/{classId}/attendance/sessions": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: {
-      parameters: {
-        query?: {
-          from?: string;
-          to?: string;
-          page?: number | string;
-          pageSize?: number | string;
-        };
-        header?: never;
-        path: {
-          classId: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["PagedOfSessionSummary"];
-          };
-        };
-      };
-    };
-    put?: never;
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          classId: string;
-        };
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["CreateSessionBody"];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["SessionCreated"];
-          };
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/attendance/sessions/{id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["SessionDetail"];
-          };
-        };
-      };
-    };
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/attendance/sessions/{id}/records": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["RecordDto"][];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["UpsertResult"];
-          };
-        };
-      };
-    };
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/attendance/sessions/{id}/close": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/classes/{classId}/attendance/summary": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: {
-      parameters: {
-        query: {
-          from: string;
-          to: string;
-        };
-        header?: never;
-        path: {
-          classId: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["AttendanceSummaryRow"][];
-          };
-        };
-      };
-    };
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/classes/{classId}/attendance/quick": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          classId: string;
-        };
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["QuickAttendanceBody"];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["AnonymousTypeOfGuidAndintAndintAndListOfGuidAndSessionDetail"];
-          };
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/radar": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: {
-      parameters: {
-        query: {
-          lat: number | string;
-          lng: number | string;
-          radiusM?: number | string;
-          classId?: string;
-          sort?: string;
-          onlyMine?: boolean;
-        };
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["RadarBuilding"][];
-          };
-        };
-      };
-    };
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/radar/needs-pinning": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["NeedsPinningBuilding"][];
-          };
-        };
-      };
-    };
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/visits": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: {
-      parameters: {
-        query?: {
-          childId?: string;
-          householdId?: string;
-          visitedBy?: string;
-          from?: string;
-          to?: string;
-          page?: number | string;
-          pageSize?: number | string;
-        };
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["PagedOfVisitDto"];
-          };
-        };
-      };
-    };
-    put?: never;
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["CreateVisitDto"];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["VisitDto"];
-          };
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/visits/{id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["VisitDto"];
-          };
-        };
-      };
-    };
-    put: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["UpdateVisitDto"];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["VisitDto"];
-          };
-        };
-      };
-    };
-    post?: never;
-    delete: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/visits/{id}/children": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["SiblingBody"];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["VisitDto"];
-          };
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/visits/{id}/photo": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: {
-      parameters: {
-        query?: {
-          contentType?: string;
-        };
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["VisitPhotoUpload"];
-          };
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/contacts": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["ContactLogDto"];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["ContactLogDto"];
-          };
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/assignments": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: {
-      parameters: {
-        query?: {
-          mineOnly?: boolean;
-          status?: components["schemas"]["AssignmentStatus"];
-          page?: number | string;
-          pageSize?: number | string;
-        };
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["PagedOfAssignmentDto"];
-          };
-        };
-      };
-    };
-    put?: never;
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["SaveAssignmentDto"];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["AssignmentDto"];
-          };
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/assignments/{id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["UpdateAssignmentDto"];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["AssignmentDto"];
-          };
-        };
-      };
-    };
-    post?: never;
-    delete: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/plans/day": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: {
-      parameters: {
-        query?: {
-          date?: string;
-        };
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["PlanDto"];
-          };
-        };
-      };
-    };
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/plans/{planId}/stops": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          planId: string;
-        };
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["AddPlanStopDto"];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["PlanStopDto"];
-          };
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/plan-stops/{stopId}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          stopId: string;
-        };
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["PlanStopStatusBody"];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["PlanStopDto"];
-          };
-        };
-      };
-    };
-    post?: never;
-    delete: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          stopId: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/plans/{planId}/optimize": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: {
-      parameters: {
-        query?: {
-          lat?: number | string;
-          lng?: number | string;
-        };
-        header?: never;
-        path: {
-          planId: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["PlanDto"];
-          };
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/dashboard": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["DashboardDto"];
-          };
-        };
-      };
-    };
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/school": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["SchoolDto"];
-          };
-        };
-      };
-    };
-    put: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["UpdateSchoolDto"];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["SchoolDto"];
-          };
-        };
-      };
-    };
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/school/export": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/reports/attendance": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: {
-      parameters: {
-        query: {
-          classId: string;
-          from: string;
-          to: string;
-          format?: string;
-        };
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/reports/roster": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: {
-      parameters: {
-        query: {
-          classId: string;
-          format?: string;
-        };
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/reports/follow-up": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: {
-      parameters: {
-        query?: {
-          format?: string;
-        };
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/reports/child/{id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: {
-      parameters: {
-        query?: {
-          format?: string;
-        };
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/imports/children": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/imports": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: {
-      parameters: {
-        query?: {
-          page?: number | string;
-          pageSize?: number | string;
-        };
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["PagedOfImportJobDto"];
-          };
-        };
-      };
-    };
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/imports/{id}": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["ImportJobDto"];
-          };
-        };
-      };
-    };
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/imports/{id}/map": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["ImportMappingDto"];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["ImportJobDto"];
-          };
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/sync/pull": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: {
-      parameters: {
-        query?: {
-          since?: number | string;
-        };
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["PullResponse"];
-          };
-        };
-      };
-    };
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/sync/push": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          "application/json": components["schemas"]["PushRequest"];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["PushResponse"];
-          };
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/notifications": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: {
-      parameters: {
-        query?: {
-          unread?: boolean;
-        };
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["NotificationDto"][];
-          };
-        };
-      };
-    };
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/notifications/unread-count": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            "application/json": components["schemas"]["AnonymousTypeOfint"];
-          };
-        };
-      };
-    };
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/notifications/read-all": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/notifications/{id}/read": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          id: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/v1/media/sign": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: {
-      parameters: {
-        query: {
-          key: string;
-        };
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-      };
-    };
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
+    "/api/v1/blob/{key}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query: {
+                    op: string;
+                    exp: number | string;
+                    sig: string;
+                };
+                header?: never;
+                path: {
+                    key: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put: {
+            parameters: {
+                query: {
+                    op: string;
+                    exp: number | string;
+                    sig: string;
+                };
+                header?: never;
+                path: {
+                    key: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/health": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/health/ready": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/health/live": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/login": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["LoginRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AuthResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/refresh": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["RefreshRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AuthResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/logout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["RefreshRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/forgot-password": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ForgotPasswordRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/reset-password": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ResetPasswordRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/accept-invite": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["AcceptInviteRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AuthResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["UserDto"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["UpdateMeDto"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["UserDto"];
+                    };
+                };
+            };
+        };
+        trace?: never;
+    };
+    "/api/v1/auth/change-password": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ChangePasswordRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/devices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["DeviceDto"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete: {
+            parameters: {
+                query?: {
+                    pushToken?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/devices/{idOrToken}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    idOrToken: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/academic-years": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["YearDto"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["YearDto"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["YearDto"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/academic-years/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["YearDto"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["YearDto"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/academic-years/{id}/current": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["YearDto"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/classes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ClassDto"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["CreateClassDto"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ClassDto"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/classes/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ClassDto"];
+                    };
+                };
+            };
+        };
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["UpdateClassDto"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ClassDto"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/classes/{id}/children": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["RosterChild"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/classes/{id}/staff": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ClassStaffDto"][];
+                    };
+                };
+            };
+        };
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["StaffAssignment"][];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/classes/{id}/promote": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["PromoteDto"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PromoteResult"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    q?: string;
+                    page?: number | string;
+                    pageSize?: number | string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PagedOfStaffDto"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["InviteStaffDto"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["InviteResult"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/staff/{userId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    userId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["UpdateStaffDto"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["StaffDto"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    userId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/custom-fields": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["CustomFieldDto"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["SaveCustomFieldDto"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["CustomFieldDto"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/custom-fields/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["SaveCustomFieldDto"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["CustomFieldDto"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/audit-logs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    userId?: string;
+                    entityType?: string;
+                    entityId?: string;
+                    action?: string;
+                    from?: string;
+                    to?: string;
+                    page?: number | string;
+                    pageSize?: number | string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AuditLogPage"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/children": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    classId?: string;
+                    status?: components["schemas"]["ChildStatus"];
+                    q?: string;
+                    needsPinning?: boolean;
+                    hasLocation?: boolean;
+                    needsVisit?: boolean;
+                    page?: number | string;
+                    pageSize?: number | string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PagedOfChildListItem"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["CreateChildDto"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ChildDetail"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/children/lookup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query: {
+                    q: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ChildLookupItem"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/children/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ChildDetail"];
+                    };
+                };
+            };
+        };
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["UpdateChildDto"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ChildDetail"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/children/{id}/photo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: {
+                    contentType?: string;
+                };
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PhotoUploadUrl"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/children/{id}/enrollment": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ChangeClassBody"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/children/{id}/move-household": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["MoveHouseholdBody"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/children/{id}/attendance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    from?: string;
+                    to?: string;
+                };
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ChildAttendanceRow"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/children/{id}/attendance/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ChildAttendanceSummary"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/children/{id}/timeline": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["TimelineItem"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/children/{id}/contacts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    page?: number | string;
+                    pageSize?: number | string;
+                };
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PagedOfContactLogRow"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ContactBody"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ContactLogDto"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/households/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["HouseholdDto"];
+                    };
+                };
+            };
+        };
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["UpdateHouseholdDto"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["HouseholdDto"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/households/{id}/merge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["MergeHouseholdBody"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["MergeHouseholdsResult"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/households/{id}/children": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["AddChildToHouseholdDto"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ChildDetail"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/households/{id}/building": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["MoveBuildingBody"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/households/{id}/guardians": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["GuardianDto"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["GuardianInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["GuardianDto"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/guardians/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["GuardianInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["GuardianDto"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/buildings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    lat?: number | string;
+                    lng?: number | string;
+                    radiusM?: number | string;
+                    q?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["BuildingDto"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["CreateBuildingDto"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["BuildingDto"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/buildings/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["BuildingDetail"];
+                    };
+                };
+            };
+        };
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["UpdateBuildingDto"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["BuildingDto"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/buildings/{id}/merge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["MergeBuildingBody"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["MergeResult"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/buildings/{id}/location": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["PinBody"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PinResult"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/buildings/{id}/photos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PhotoDto"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["PhotoBody"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PhotoUploadInfo"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/buildings/{id}/photos/order": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["PhotoOrderBody"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/photos/{id}/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/photos/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["UpdatePhotoDto"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PhotoDto"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/children/{id}/family": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["RelativeCard"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/children/{id}/relationships": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["LinkBody"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["LinkResult"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/children/{id}/relationships/{relId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                    relId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/children/{id}/suggestions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["SuggestionDto"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/suggestions/{id}/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["LinkResult"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/suggestions/{id}/dismiss": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/links/recent": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    from?: string;
+                    to?: string;
+                    createdBy?: string;
+                    page?: number | string;
+                    pageSize?: number | string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PagedOfRecentLinkDto"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/classes/{classId}/attendance/sessions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    from?: string;
+                    to?: string;
+                    page?: number | string;
+                    pageSize?: number | string;
+                };
+                header?: never;
+                path: {
+                    classId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PagedOfSessionSummary"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    classId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["CreateSessionBody"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["SessionCreated"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/attendance/sessions/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["SessionDetail"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/attendance/sessions/{id}/records": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["RecordDto"][];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["UpsertResult"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/attendance/sessions/{id}/close": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/classes/{classId}/attendance/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query: {
+                    from: string;
+                    to: string;
+                };
+                header?: never;
+                path: {
+                    classId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AttendanceSummaryRow"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/classes/{classId}/attendance/quick": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    classId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["QuickAttendanceBody"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AnonymousTypeOfGuidAndintAndintAndListOfGuidAndSessionDetail"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/radar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query: {
+                    lat: number | string;
+                    lng: number | string;
+                    radiusM?: number | string;
+                    classId?: string;
+                    sort?: string;
+                    onlyMine?: boolean;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["RadarBuilding"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/radar/needs-pinning": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["NeedsPinningBuilding"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/visits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    childId?: string;
+                    householdId?: string;
+                    visitedBy?: string;
+                    from?: string;
+                    to?: string;
+                    page?: number | string;
+                    pageSize?: number | string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PagedOfVisitDto"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["CreateVisitDto"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["VisitDto"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/visits/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["VisitDto"];
+                    };
+                };
+            };
+        };
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["UpdateVisitDto"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["VisitDto"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/visits/{id}/children": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["SiblingBody"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["VisitDto"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/visits/{id}/photo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: {
+                    contentType?: string;
+                };
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["VisitPhotoUpload"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/contacts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ContactLogDto"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ContactLogDto"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/assignments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    mineOnly?: boolean;
+                    status?: components["schemas"]["AssignmentStatus"];
+                    page?: number | string;
+                    pageSize?: number | string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PagedOfAssignmentDto"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["SaveAssignmentDto"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AssignmentDto"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/assignments/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["UpdateAssignmentDto"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AssignmentDto"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/plans/day": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    date?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PlanDto"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/plans/{planId}/stops": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    planId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["AddPlanStopDto"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PlanStopDto"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/plan-stops/{stopId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    stopId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["PlanStopStatusBody"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PlanStopDto"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    stopId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/plans/{planId}/optimize": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: {
+                    lat?: number | string;
+                    lng?: number | string;
+                };
+                header?: never;
+                path: {
+                    planId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PlanDto"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/dashboard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DashboardDto"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/school": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["SchoolDto"];
+                    };
+                };
+            };
+        };
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["UpdateSchoolDto"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["SchoolDto"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/school/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reports/attendance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query: {
+                    classId: string;
+                    from: string;
+                    to: string;
+                    format?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reports/roster": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query: {
+                    classId: string;
+                    format?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reports/follow-up": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    format?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reports/child/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    format?: string;
+                };
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/imports/children": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/imports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    page?: number | string;
+                    pageSize?: number | string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PagedOfImportJobDto"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/imports/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ImportJobDto"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/imports/{id}/map": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ImportMappingDto"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ImportJobDto"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sync/pull": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    since?: number | string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PullResponse"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sync/push": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["PushRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PushResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    unread?: boolean;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["NotificationDto"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications/unread-count": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AnonymousTypeOfint"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications/read-all": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications/{id}/read": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/media/sign": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query: {
+                    key: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/iftiqad-seasons": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    classId?: string;
+                    includeEnded?: boolean;
+                    activeOnly?: boolean;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["IftiqadSeasonDto"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["CreateIftiqadSeasonDto"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["IftiqadSeasonDto"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/iftiqad-seasons/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["IftiqadSeasonDetailDto"];
+                    };
+                };
+            };
+        };
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["UpdateIftiqadSeasonDto"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["IftiqadSeasonDto"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/iftiqad-seasons/{id}/close": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["IftiqadSeasonDto"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/iftiqad-seasons/{id}/reopen": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["IftiqadSeasonDto"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/iftiqad-seasons/{id}/children/{childId}/visited": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                    childId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
-  schemas: {
-    AcceptInviteRequest: {
-      token: string;
-      newPassword: string;
-      fullName: null | string;
-    };
-    AddChildToHouseholdDto: {
-      /** Format: uuid */
-      existingChildId: null | string;
-      fullName: null | string;
-      gender?: components["schemas"]["Gender"];
-      /** Format: date */
-      dateOfBirth?: null | string;
-      /** Format: uuid */
-      classId?: null | string;
-      nickname?: null | string;
-      notes?: null | string;
-    };
-    AddPlanStopDto: {
-      /** Format: uuid */
-      buildingId: string;
-      /** Format: uuid */
-      householdId?: null | string;
-    };
-    AnonymousTypeOfGuidAndintAndintAndListOfGuidAndSessionDetail: {
-      /** Format: uuid */
-      sessionId: string;
-      /** Format: int32 */
-      accepted: number | string;
-      /** Format: int32 */
-      skipped: number | string;
-      skippedChildIds: null | string[];
-      detail: components["schemas"]["SessionDetail"];
-    };
-    AnonymousTypeOfint: {
-      /** Format: int32 */
-      count: number | string;
-    };
-    AssignmentDto: {
-      /** Format: uuid */
-      id: string;
-      /** Format: uuid */
-      householdId: string;
-      familyName: null | string;
-      /** Format: uuid */
-      childId: null | string;
-      childName: null | string;
-      /** Format: uuid */
-      assignedTo: string;
-      assigneeName: null | string;
-      /** Format: uuid */
-      assignedBy: string;
-      /** Format: date */
-      dueDate: string;
-      status: components["schemas"]["AssignmentStatus"];
-      note: null | string;
-      isOverdue: boolean;
-      /** Format: uint32 */
-      rowVersion: number | string;
-    };
-    /** @enum {unknown} */
-    AssignmentStatus: "Open" | "Done" | "Cancelled";
-    /** @enum {unknown} */
-    AttendanceStatus: "Present" | "Absent" | "Late" | "Excused";
-    AttendanceSummaryRow: {
-      /** Format: uuid */
-      childId: string;
-      fullName: string;
-      /** Format: int32 */
-      present: number | string;
-      /** Format: int32 */
-      absent: number | string;
-      /** Format: int32 */
-      late: number | string;
-      /** Format: int32 */
-      excused: number | string;
-    };
-    AuditLogPage: {
-      items: components["schemas"]["AuditLogRow"][];
-      /** Format: int32 */
-      total: number | string;
-    };
-    AuditLogRow: {
-      /** Format: uuid */
-      id: string;
-      /** Format: uuid */
-      userId: string;
-      userName: null | string;
-      action: string;
-      entityType: string;
-      /** Format: uuid */
-      entityId: null | string;
-      ipAddress: null | string;
-      device: null | string;
-      metadataJson: null | string;
-      /** Format: date-time */
-      createdAt: string;
-    };
-    AuthResponse: {
-      accessToken: string;
-      refreshToken: string;
-      /** Format: int32 */
-      expiresInSeconds: number | string;
-      user: components["schemas"]["UserDto"];
-    };
-    BuildingChildDto: {
-      /** Format: uuid */
-      id: string;
-      fullName: string;
-      photoKey: null | string;
-      photoUrl: null | string;
-      /** Format: uuid */
-      classId: null | string;
-      className: null | string;
-      /** Format: int32 */
-      consecutiveAbsences: number | string;
-      /** Format: double */
-      priorityScore: number | string;
-      /** Format: date-time */
-      lastVisitAt: null | string;
-      isMine: boolean;
-    };
-    BuildingDetail: {
-      /** Format: uuid */
-      id: string;
-      name: null | string;
-      addressLine: null | string;
-      area: null | string;
-      city: null | string;
-      entranceNotes: null | string;
-      /** Format: double */
-      lat: null | number | string;
-      /** Format: double */
-      lng: null | number | string;
-      locationSource: components["schemas"]["LocationSource"];
-      /** Format: double */
-      locationAccuracyM: null | number | string;
-      /** Format: date-time */
-      locationCapturedAt: null | string;
-      /** Format: int32 */
-      photoCount: number | string;
-      /** Format: int32 */
-      childrenCount: number | string;
-      households: components["schemas"]["BuildingHouseholdDto"][];
-    };
-    BuildingDto: {
-      /** Format: uuid */
-      id: string;
-      name: null | string;
-      addressLine: null | string;
-      area: null | string;
-      city: null | string;
-      entranceNotes: null | string;
-      /** Format: double */
-      lat: null | number | string;
-      /** Format: double */
-      lng: null | number | string;
-      locationSource: components["schemas"]["LocationSource"];
-      /** Format: double */
-      locationAccuracyM: null | number | string;
-      /** Format: date-time */
-      locationCapturedAt: null | string;
-      /** Format: double */
-      meters: null | number | string;
-    };
-    BuildingHouseholdDto: {
-      /** Format: uuid */
-      id: string;
-      familyName: null | string;
-      unitLabel: null | string;
-      floor: null | string;
-      primaryPhone: null | string;
-      children: components["schemas"]["BuildingChildDto"][];
-    };
-    ChangeClassBody: {
-      /** Format: uuid */
-      classId: string;
-    };
-    ChildAttendanceRow: {
-      /** Format: uuid */
-      sessionId: string;
-      /** Format: date */
-      sessionDate: string;
-      title: null | string;
-      type: components["schemas"]["SessionType"];
-      isCounted: boolean;
-      status: components["schemas"]["AttendanceStatus"];
-      reason: null | string;
-      note: null | string;
-      /** Format: date-time */
-      markedAt: string;
-    };
-    ChildAttendanceSummary: {
-      /** Format: int32 */
-      present: number | string;
-      /** Format: int32 */
-      absent: number | string;
-      /** Format: int32 */
-      late: number | string;
-      /** Format: int32 */
-      excused: number | string;
-      /** Format: int32 */
-      total: number | string;
-      /** Format: double */
-      rate: number | string;
-      /** Format: int32 */
-      consecutiveAbsences: number | string;
-      /** Format: date */
-      lastSessionDate: null | string;
-      /** Format: date */
-      lastPresentDate: null | string;
-    };
-    ChildDetail: {
-      /** Format: uuid */
-      id: string;
-      fullName: string;
-      nickname: null | string;
-      gender: components["schemas"]["Gender"];
-      /** Format: date */
-      dateOfBirth: null | string;
-      photoKey: null | string;
-      photoUrl: null | string;
-      status: components["schemas"]["ChildStatus"];
-      notes: null | string;
-      customDataJson: null | string;
-      /** Format: uint32 */
-      rowVersion: number | string;
-      /** Format: uuid */
-      classId: null | string;
-      className: null | string;
-      household: components["schemas"]["HouseholdBrief"];
-      guardians: components["schemas"]["GuardianDto"][];
-      stats: null | components["schemas"]["ChildStatsDto"];
-    };
-    ChildListItem: {
-      /** Format: uuid */
-      id: string;
-      fullName: string;
-      photoKey: null | string;
-      photoUrl: null | string;
-      status: components["schemas"]["ChildStatus"];
-      /** Format: uuid */
-      householdId: string;
-      /** Format: uuid */
-      classId: null | string;
-      className: null | string;
-      /** Format: uuid */
-      buildingId: string;
-      hasLocation: boolean;
-      /** Format: int32 */
-      consecutiveAbsences: number | string;
-      /** Format: double */
-      attendanceRate90d: null | number | string;
-      /** Format: date-time */
-      lastVisitAt: null | string;
-      /** Format: double */
-      priorityScore: null | number | string;
-    };
-    ChildLookupItem: {
-      /** Format: uuid */
-      id: string;
-      fullName: string;
-      photoKey: null | string;
-      photoUrl: null | string;
-      /** Format: uuid */
-      classId: null | string;
-      className: null | string;
-    };
-    ChildStatsDto: {
-      /** Format: int32 */
-      consecutiveAbsences: number | string;
-      /** Format: double */
-      attendanceRate90d: number | string;
-      /** Format: date-time */
-      lastVisitAt: null | string;
-      /** Format: date-time */
-      lastContactAt: null | string;
-      /** Format: double */
-      priorityScore: number | string;
-      highRisk: boolean;
-      /** Format: date */
-      lastSessionDate: null | string;
-      /** Format: date */
-      lastPresentDate: null | string;
-    };
-    /** @enum {unknown} */
-    ChildStatus: "Active" | "Inactive" | "Moved" | "Graduated";
-    ClassDto: {
-      /** Format: uuid */
-      id: string;
-      name: string;
-      gradeLevel: null | string;
-      /** Format: int32 */
-      sortOrder: number | string;
-      /** Format: uuid */
-      academicYearId: string;
-      isActive: boolean;
-      /**
-       * Format: int32
-       * @default 0
-       */
-      childrenCount: number | string;
-      leaderName?: null | string;
-      /** Format: date */
-      lastSessionDate?: null | string;
-    };
-    ClassStaffDto: {
-      /** Format: uuid */
-      userId: string;
-      fullName: string;
-      email: string;
-      phone: null | string;
-      role: components["schemas"]["ClassStaffRole"];
-    };
-    /** @enum {unknown} */
-    ClassStaffRole: "Teacher" | "Leader";
-    ContactBody: {
-      /** Format: uuid */
-      id: null | string;
-      /** Format: uuid */
-      guardianId: null | string;
-      channel: components["schemas"]["ContactChannel"];
-      /** Format: date-time */
-      occurredAt: null | string;
-      note: null | string;
-    };
-    /** @enum {unknown} */
-    ContactChannel: "Call" | "WhatsApp" | "Sms";
-    ContactLogDto: {
-      /** Format: uuid */
-      id: string;
-      /** Format: uuid */
-      childId: string;
-      /** Format: uuid */
-      guardianId: null | string;
-      channel: components["schemas"]["ContactChannel"];
-      /** Format: date-time */
-      occurredAt: string;
-      note: null | string;
-    };
-    ContactLogRow: {
-      /** Format: uuid */
-      id: string;
-      /** Format: uuid */
-      childId: string;
-      /** Format: uuid */
-      guardianId: null | string;
-      guardianName: null | string;
-      /** Format: uuid */
-      userId: string;
-      userName: null | string;
-      channel: components["schemas"]["ContactChannel"];
-      /** Format: date-time */
-      occurredAt: string;
-      note: null | string;
-    };
-    CreateBuildingDto: {
-      /** Format: uuid */
-      id: null | string;
-      name: null | string;
-      addressLine: null | string;
-      area: null | string;
-      city: null | string;
-      entranceNotes: null | string;
-      /** Format: double */
-      lat: null | number | string;
-      /** Format: double */
-      lng: null | number | string;
-    };
-    CreateChildDto: {
-      /** Format: uuid */
-      id: null | string;
-      fullName: string;
-      nickname: null | string;
-      gender: components["schemas"]["Gender"];
-      /** Format: date */
-      dateOfBirth: null | string;
-      /** Format: uuid */
-      classId: string;
-      /** Format: uuid */
-      householdId: null | string;
-      newHousehold: null | components["schemas"]["NewHouseholdDto"];
-      guardians: null | components["schemas"]["GuardianInput"][];
-      notes: null | string;
-      customDataJson?: null | string;
-    };
-    CreateClassDto: {
-      /** Format: uuid */
-      id: null | string;
-      /** Format: uuid */
-      academicYearId: string;
-      name: string;
-      gradeLevel: null | string;
-      /** Format: int32 */
-      sortOrder: number | string;
-    };
-    CreateSessionBody: {
-      /** Format: uuid */
-      id: null | string;
-      /** Format: date */
-      date: string;
-      title: null | string;
-      type?: components["schemas"]["SessionType"];
-      /** @default true */
-      isCounted: boolean;
-    };
-    CreateVisitDto: {
-      /** Format: uuid */
-      id: string;
-      /** Format: uuid */
-      householdId: string;
-      childIds: string[];
-      siblings: null | components["schemas"]["SiblingInput"][];
-      outcome: components["schemas"]["VisitOutcome"];
-      notes: null | string;
-      /** Format: double */
-      lat: null | number | string;
-      /** Format: double */
-      lng: null | number | string;
-      /** Format: date-time */
-      visitedAt: string;
-      /** Format: double */
-      accuracyM?: null | number | string;
-    };
-    CustomFieldDto: {
-      /** Format: uuid */
-      id: string;
-      entity: components["schemas"]["CustomFieldEntity"];
-      key: string;
-      labelAr: string;
-      labelEn: string;
-      type: components["schemas"]["CustomFieldType"];
-      options: null | string[];
-      isRequired: boolean;
-      /** Format: int32 */
-      sortOrder: number | string;
-    };
-    /** @enum {unknown} */
-    CustomFieldEntity: "Child" | "Household";
-    /** @enum {unknown} */
-    CustomFieldType: "Text" | "Number" | "Date" | "Dropdown" | "Boolean";
-    DashboardChild: {
-      /** Format: uuid */
-      childId: string;
-      fullName: string;
-      photoKey: null | string;
-      photoUrl: null | string;
-      /** Format: uuid */
-      classId: null | string;
-      className: null | string;
-      /** Format: double */
-      priorityScore: number | string;
-      /** Format: int32 */
-      consecutiveAbsences: number | string;
-      /** Format: date-time */
-      lastVisitAt: null | string;
-    };
-    DashboardCounts: {
-      /** Format: int32 */
-      children: number | string;
-      /** Format: int32 */
-      classes: number | string;
-      /** Format: int32 */
-      needsPinningBuildings: number | string;
-      /** Format: int32 */
-      highRisk: number | string;
-      /** Format: int32 */
-      absentToday: number | string;
-      /** Format: int32 */
-      visits30d: number | string;
-      /** Format: int32 */
-      openSuggestions: number | string;
-      /** Format: int32 */
-      openAssignments: number | string;
-    };
-    DashboardDto: {
-      counts: components["schemas"]["DashboardCounts"];
-      recentVisits: components["schemas"]["DashboardVisit"][];
-      topPriority: components["schemas"]["DashboardChild"][];
-      needsPinning: components["schemas"]["NeedsPinningBuilding"][];
-      /** Format: date-time */
-      generatedAt: string;
-    };
-    DashboardVisit: {
-      /** Format: uuid */
-      visitId: string;
-      /** Format: uuid */
-      householdId: string;
-      familyName: null | string;
-      buildingName: null | string;
-      visitedByName: null | string;
-      /** Format: date-time */
-      visitedAt: string;
-      outcome: components["schemas"]["VisitOutcome"];
-    };
-    DeviceDto: {
-      platform: string;
-      pushToken: string;
-    };
-    ForgotPasswordRequest: {
-      email: string;
-    };
-    /** @enum {unknown} */
-    Gender: "Unknown" | "Male" | "Female";
-    GuardianContact: {
-      fullName: string;
-      relation: string;
-      phone: null | string;
-      whatsapp: null | string;
-    };
-    GuardianDto: {
-      /** Format: uuid */
-      id: string;
-      fullName: string;
-      relation: string;
-      phone: null | string;
-      whatsapp: null | string;
-      isPrimary: boolean;
-    };
-    GuardianInput: {
-      fullName: string;
-      relation: string;
-      phone: null | string;
-      whatsapp: null | string;
-      isPrimary: boolean;
-    };
-    HouseholdBrief: {
-      /** Format: uuid */
-      id: string;
-      /** Format: uuid */
-      buildingId: string;
-      buildingName: null | string;
-      addressLine: null | string;
-      area: null | string;
-      city: null | string;
-      familyName: null | string;
-      unitLabel: null | string;
-      floor: null | string;
-      notes: null | string;
-      primaryPhone: null | string;
-      /** Format: double */
-      lat: null | number | string;
-      /** Format: double */
-      lng: null | number | string;
-      locationSource: components["schemas"]["LocationSource"];
-      /** Format: uint32 */
-      rowVersion: number | string;
-    };
-    HouseholdChildDto: {
-      /** Format: uuid */
-      id: string;
-      fullName: string;
-      photoKey: null | string;
-      photoUrl: null | string;
-      status: components["schemas"]["ChildStatus"];
-      /** Format: uuid */
-      classId: null | string;
-      className: null | string;
-      isAccessible: boolean;
-    };
-    HouseholdDto: {
-      /** Format: uuid */
-      id: string;
-      /** Format: uuid */
-      buildingId: string;
-      buildingName: null | string;
-      addressLine: null | string;
-      area: null | string;
-      city: null | string;
-      /** Format: double */
-      lat: null | number | string;
-      /** Format: double */
-      lng: null | number | string;
-      locationSource: components["schemas"]["LocationSource"];
-      entranceNotes: null | string;
-      familyName: null | string;
-      unitLabel: null | string;
-      floor: null | string;
-      notes: null | string;
-      primaryPhone: null | string;
-      customDataJson: null | string;
-      /** Format: uint32 */
-      rowVersion: number | string;
-      guardians: components["schemas"]["GuardianDto"][];
-      children: components["schemas"]["HouseholdChildDto"][];
-    };
-    ImportJobDto: {
-      /** Format: uuid */
-      id: string;
-      fileName: string;
-      status: components["schemas"]["ImportStatus"];
-      /** Format: int32 */
-      totalRows: number | string;
-      columns: string[];
-      mappingJson: null | string;
-      summaryJson: null | string;
-      /** Format: date-time */
-      createdAt: string;
-    };
-    ImportMappingDto: {
-      /** Format: uuid */
-      classId: string;
-      fullNameColumn: string;
-      birthDateColumn?: null | string;
-      genderColumn?: null | string;
-      guardianNameColumn?: null | string;
-      guardianPhoneColumn?: null | string;
-      guardianRelationColumn?: null | string;
-      familyNameColumn?: null | string;
-      addressColumn?: null | string;
-      areaColumn?: null | string;
-      buildingNameColumn?: null | string;
-      notesColumn?: null | string;
-      /** Format: double */
-      lat?: null | number | string;
-      /** Format: double */
-      lng?: null | number | string;
-    };
-    /** @enum {unknown} */
-    ImportStatus: "Uploaded" | "Mapped" | "Completed" | "Failed";
-    InviteResult: {
-      /** Format: uuid */
-      userId: string;
-      inviteToken: null | string;
-      created: boolean;
-    };
-    InviteStaffDto: {
-      email: string;
-      fullName: string;
-      phone: null | string;
-      tempPassword: null | string;
-      role: components["schemas"]["Role"];
-    };
-    ItemResult: {
-      kind: string;
-      /** Format: uuid */
-      id: string;
-      status: string;
-      message: null | string;
-    };
-    LinkBody: {
-      /** Format: uuid */
-      relatedChildId: string;
-      type?: components["schemas"]["RelationType"];
-    };
-    LinkResult: {
-      /** Format: uuid */
-      relationshipId: string;
-      created: boolean;
-      householdsDiffer: boolean;
-    };
-    /** @enum {unknown} */
-    LinkSource: "Manual" | "Suggestion" | "Visit";
-    /** @enum {unknown} */
-    LocationSource: "None" | "Geocoded" | "VisitCaptured" | "ManualPin";
-    LoginRequest: {
-      email: string;
-      password: string;
-      deviceId: null | string;
-    };
-    MembershipDto: {
-      /** Format: uuid */
-      schoolId: string;
-      schoolName: string;
-      role: components["schemas"]["Role"];
-    };
-    MergeBuildingBody: {
-      /** Format: uuid */
-      sourceBuildingId: string;
-    };
-    MergeHouseholdBody: {
-      /** Format: uuid */
-      sourceHouseholdId: string;
-    };
-    MergeHouseholdsResult: {
-      /** Format: uuid */
-      targetHouseholdId: string;
-      /** Format: int32 */
-      movedChildren: number | string;
-      /** Format: int32 */
-      movedGuardians: number | string;
-      /** Format: int32 */
-      movedVisits: number | string;
-      /** Format: int32 */
-      movedAssignments: number | string;
-    };
-    MergeResult: {
-      /** Format: uuid */
-      targetId: string;
-      /** Format: int32 */
-      movedHouseholds: number | string;
-      /** Format: int32 */
-      movedPhotos: number | string;
-    };
-    MoveBuildingBody: {
-      /** Format: uuid */
-      buildingId: string;
-    };
-    MoveHouseholdBody: {
-      /** Format: uuid */
-      householdId: string;
-    };
-    NeedsPinningBuilding: {
-      /** Format: uuid */
-      buildingId: string;
-      name: null | string;
-      addressLine: null | string;
-      area: null | string;
-      entranceNotes: null | string;
-      children: components["schemas"]["NeedsPinningChild"][];
-    };
-    NeedsPinningChild: {
-      /** Format: uuid */
-      childId: string;
-      fullName: string;
-      /** Format: uuid */
-      householdId: string;
-      unitLabel: null | string;
-      floor: null | string;
-    };
-    NewHouseholdDto: {
-      /** Format: uuid */
-      buildingId: null | string;
-      newBuilding: null | components["schemas"]["CreateBuildingDto"];
-      familyName: null | string;
-      unitLabel: null | string;
-      floor: null | string;
-      primaryPhone: null | string;
-      notes?: null | string;
-    };
-    NotificationDto: {
-      /** Format: uuid */
-      id: string;
-      type: string;
-      title: string;
-      body: string;
-      dataJson: null | string;
-      /** Format: date-time */
-      createdAt: string;
-      /** Format: date-time */
-      readAt: null | string;
-    };
-    PagedOfAssignmentDto: {
-      items: components["schemas"]["AssignmentDto"][];
-      /** Format: int32 */
-      total: number | string;
-    };
-    PagedOfChildListItem: {
-      items: components["schemas"]["ChildListItem"][];
-      /** Format: int32 */
-      total: number | string;
-    };
-    PagedOfContactLogRow: {
-      items: components["schemas"]["ContactLogRow"][];
-      /** Format: int32 */
-      total: number | string;
-    };
-    PagedOfImportJobDto: {
-      items: components["schemas"]["ImportJobDto"][];
-      /** Format: int32 */
-      total: number | string;
-    };
-    PagedOfRecentLinkDto: {
-      items: components["schemas"]["RecentLinkDto"][];
-      /** Format: int32 */
-      total: number | string;
-    };
-    PagedOfSessionSummary: {
-      items: components["schemas"]["SessionSummary"][];
-      /** Format: int32 */
-      total: number | string;
-    };
-    PagedOfStaffDto: {
-      items: components["schemas"]["StaffDto"][];
-      /** Format: int32 */
-      total: number | string;
-    };
-    PagedOfVisitDto: {
-      items: components["schemas"]["VisitDto"][];
-      /** Format: int32 */
-      total: number | string;
-    };
-    PhotoBody: {
-      /** Format: uuid */
-      id: null | string;
-      kind: components["schemas"]["PhotoKind"];
-      caption?: null | string;
-      /** Format: uuid */
-      householdId?: null | string;
-      /** Format: double */
-      lat?: null | number | string;
-      /** Format: double */
-      lng?: null | number | string;
-      /** Format: date-time */
-      takenAt?: null | string;
-      contentType?: null | string;
-    };
-    PhotoDto: {
-      /** Format: uuid */
-      id: string;
-      /** Format: uuid */
-      buildingId: string;
-      /** Format: uuid */
-      householdId: null | string;
-      kind: components["schemas"]["PhotoKind"];
-      caption: null | string;
-      /** Format: date-time */
-      takenAt: string;
-      url: string;
-      /** Format: int32 */
-      sortOrder: number | string;
-      /** Format: double */
-      lat: null | number | string;
-      /** Format: double */
-      lng: null | number | string;
-      /** Format: uuid */
-      takenBy: string;
-    };
-    /** @enum {unknown} */
-    PhotoKind:
-      | "BuildingFront"
-      | "Entrance"
-      | "Landmark"
-      | "DoorOrNameplate"
-      | "Other";
-    PhotoOrderBody: {
-      photoIds: string[];
-    };
-    PhotoUploadInfo: {
-      /** Format: uuid */
-      photoId: string;
-      uploadUrl: string;
-      photoKey: string;
-    };
-    PhotoUploadUrl: {
-      uploadUrl: string;
-      photoKey: string;
-    };
-    PinBody: {
-      /** Format: double */
-      lat: number | string;
-      /** Format: double */
-      lng: number | string;
-      /** Format: double */
-      accuracyM: null | number | string;
-      /** Format: date-time */
-      capturedAt: null | string;
-      /** @default false */
-      force: boolean;
-    };
-    PinDto: {
-      /** Format: uuid */
-      buildingId: string;
-      /** Format: double */
-      lat: number | string;
-      /** Format: double */
-      lng: number | string;
-      /** Format: double */
-      accuracyM: null | number | string;
-      /** Format: date-time */
-      capturedAt: string;
-    };
-    PinResult: {
-      status: string;
-      /** Format: uuid */
-      buildingId: string;
-      /** Format: double */
-      lat: null | number | string;
-      /** Format: double */
-      lng: null | number | string;
-      locationSource: components["schemas"]["LocationSource"];
-      /** Format: date-time */
-      capturedAt: null | string;
-    };
-    PlanDto: {
-      /** Format: uuid */
-      id: string;
-      /** Format: date */
-      planDate: string;
-      stops: components["schemas"]["PlanStopDto"][];
-    };
-    PlanStopDto: {
-      /** Format: uuid */
-      id: string;
-      /** Format: uuid */
-      buildingId: string;
-      buildingName: null | string;
-      addressLine: null | string;
-      /** Format: double */
-      lat: null | number | string;
-      /** Format: double */
-      lng: null | number | string;
-      /** Format: int32 */
-      sortOrder: number | string;
-      status: components["schemas"]["VisitPlanStopStatus"];
-      /** Format: uuid */
-      householdId: null | string;
-    };
-    PlanStopStatusBody: {
-      status: components["schemas"]["VisitPlanStopStatus"];
-    };
-    PromoteDto: {
-      /** Format: uuid */
-      targetClassId: string;
-      /** Format: uuid */
-      academicYearId?: null | string;
-    };
-    PromoteResult: {
-      /** Format: int32 */
-      moved: number | string;
-      /** Format: uuid */
-      sourceClassId: string;
-      /** Format: uuid */
-      targetClassId: string;
-    };
-    PullResponse: {
-      reset: boolean;
-      /** Format: int64 */
-      timestamp: number | string;
-      changes: {
-        [key: string]: components["schemas"]["TableChanges"];
-      };
-    };
-    PushRecord: {
-      /** Format: uuid */
-      sessionId: string;
-      record: components["schemas"]["RecordDto"];
-    };
-    PushRequest: {
-      sessions: null | components["schemas"]["SessionDto"][];
-      attendanceRecords: null | components["schemas"]["PushRecord"][];
-      visits: null | components["schemas"]["CreateVisitDto"][];
-      pins: null | components["schemas"]["PinDto"][];
-      contacts: null | components["schemas"]["ContactLogDto"][];
-      relationships: null | components["schemas"]["RelationshipPush"][];
-    };
-    PushResponse: {
-      results: components["schemas"]["ItemResult"][];
-    };
-    QuickAttendanceBody: {
-      /** Format: uuid */
-      sessionId: null | string;
-      /** Format: date */
-      date: null | string;
-      title: null | string;
-      records: components["schemas"]["QuickRecord"][];
-    };
-    QuickRecord: {
-      /** Format: uuid */
-      childId: string;
-      status: components["schemas"]["AttendanceStatus"];
-      reason?: null | string;
-      note?: null | string;
-    };
-    RadarBuilding: {
-      /** Format: uuid */
-      buildingId: string;
-      name: null | string;
-      addressLine: null | string;
-      area: null | string;
-      /** Format: double */
-      meters: number | string;
-      /** Format: int32 */
-      photoCount: number | string;
-      /** Format: int32 */
-      childrenCount: number | string;
-      /** Format: double */
-      maxPriority: number | string;
-      households: components["schemas"]["RadarHousehold"][];
-    };
-    RadarChild: {
-      /** Format: uuid */
-      childId: string;
-      fullName: string;
-      photoKey: null | string;
-      /** Format: double */
-      priorityScore: number | string;
-      /** Format: date-time */
-      lastVisitAt: null | string;
-      /** Format: int32 */
-      consecutiveAbsences: number | string;
-      isMine: boolean;
-    };
-    RadarHousehold: {
-      /** Format: uuid */
-      householdId: string;
-      familyName: null | string;
-      unitLabel: null | string;
-      floor: null | string;
-      children: components["schemas"]["RadarChild"][];
-    };
-    RecentLinkDto: {
-      /** Format: uuid */
-      id: string;
-      /** Format: uuid */
-      childId: string;
-      /** Format: uuid */
-      relatedChildId: string;
-      relationType: components["schemas"]["RelationType"];
-      source: components["schemas"]["LinkSource"];
-      /** Format: uuid */
-      createdBy: string;
-      /** Format: uuid */
-      removedBy: null | string;
-      removed: boolean;
-      /** Format: date-time */
-      createdAt: string;
-      /** Format: date-time */
-      removedAt: null | string;
-      /** Format: date-time */
-      updatedAt: string;
-    };
-    RecordDto: {
-      /** Format: uuid */
-      id: string;
-      /** Format: uuid */
-      childId: string;
-      status: components["schemas"]["AttendanceStatus"];
-      reason: null | string;
-      note: null | string;
-      /** Format: date-time */
-      markedAt: string;
-    };
-    RefreshRequest: {
-      refreshToken: string;
-      deviceId: null | string;
-    };
-    RelationshipPush: {
-      /** Format: uuid */
-      childId: string;
-      /** Format: uuid */
-      relatedChildId: string;
-      type: components["schemas"]["RelationType"];
-    };
-    /**
-     * @default Sibling
-     * @enum {unknown}
-     */
-    RelationType: "Sibling" | "HalfSibling" | "Cousin" | "Relative" | "Other";
-    RelativeCard: {
-      /** Format: uuid */
-      childId: string;
-      fullName: string;
-      photoKey: null | string;
-      photoUrl: null | string;
-      /** Format: uuid */
-      classId: null | string;
-      className: null | string;
-      classTeacherName: null | string;
-      classTeacherPhone: null | string;
-      relation: string;
-      isLimited: boolean;
-      /** Format: uuid */
-      relationshipId: null | string;
-      guardians: components["schemas"]["GuardianContact"][];
-    };
-    ResetPasswordRequest: {
-      token: string;
-      newPassword: string;
-    };
-    /** @enum {unknown} */
-    Role: "Viewer" | "Teacher" | "ClassLeader" | "SchoolAdmin" | "OrgAdmin";
-    RosterChild: {
-      /** Format: uuid */
-      childId: string;
-      fullName: string;
-      photoKey: null | string;
-      photoUrl: null | string;
-    };
-    RosterItem: {
-      /** Format: uuid */
-      childId: string;
-      fullName: string;
-      photoKey: null | string;
-      status: null | components["schemas"]["AttendanceStatus"];
-      reason: null | string;
-      note: null | string;
-    };
-    SaveAssignmentDto: {
-      /** Format: uuid */
-      householdId: string;
-      /** Format: uuid */
-      assignedTo: string;
-      /** Format: date */
-      dueDate: string;
-      /** Format: uuid */
-      childId?: null | string;
-      note?: null | string;
-    };
-    SaveCustomFieldDto: {
-      entity: components["schemas"]["CustomFieldEntity"];
-      key: string;
-      labelAr: string;
-      labelEn: string;
-      type: components["schemas"]["CustomFieldType"];
-      options: null | string[];
-      isRequired: boolean;
-      /** Format: int32 */
-      sortOrder: number | string;
-    };
-    SchoolDto: {
-      /** Format: uuid */
-      id: string;
-      name: string;
-      address: null | string;
-      timezone: string;
-      defaultLanguage: string;
-      settingsJson: null | string;
-    };
-    SessionCreated: {
-      /** Format: uuid */
-      id: string;
-      /** Format: uuid */
-      classId: string;
-      /** Format: date */
-      date: string;
-      title: null | string;
-      type: components["schemas"]["SessionType"];
-      isCounted: boolean;
-      /** Format: date-time */
-      closedAt: null | string;
-    };
-    SessionDetail: {
-      /** Format: uuid */
-      id: string;
-      /** Format: uuid */
-      classId: string;
-      /** Format: date */
-      date: string;
-      title: null | string;
-      type: components["schemas"]["SessionType"];
-      isCounted: boolean;
-      /** Format: date-time */
-      closedAt: null | string;
-      roster: components["schemas"]["RosterItem"][];
-    };
-    SessionDto: {
-      /** Format: uuid */
-      id: null | string;
-      /** Format: uuid */
-      classId: string;
-      /** Format: date */
-      date: string;
-      title: null | string;
-      type?: components["schemas"]["SessionType"];
-      /** @default true */
-      isCounted: boolean;
-    };
-    SessionSummary: {
-      /** Format: uuid */
-      id: string;
-      /** Format: uuid */
-      classId: string;
-      /** Format: date */
-      date: string;
-      title: null | string;
-      type: components["schemas"]["SessionType"];
-      isCounted: boolean;
-      /** Format: date-time */
-      closedAt: null | string;
-      /** Format: int32 */
-      present: number | string;
-      /** Format: int32 */
-      absent: number | string;
-      /** Format: int32 */
-      late: number | string;
-      /** Format: int32 */
-      excused: number | string;
-      /** Format: int32 */
-      recorded: number | string;
-      /** Format: int32 */
-      total: number | string;
-    };
-    /** @enum {unknown} */
-    SessionType: "Regular" | "Event" | "Holiday";
-    SiblingBody: {
-      /** Format: uuid */
-      childId: string;
-      sameHome: boolean;
-      relation?: components["schemas"]["RelationType"];
-    };
-    SiblingInput: {
-      /** Format: uuid */
-      childId: string;
-      sameHome: boolean;
-      relation?: components["schemas"]["RelationType"];
-    };
-    StaffAssignment: {
-      /** Format: uuid */
-      userId: string;
-      role: components["schemas"]["ClassStaffRole"];
-    };
-    StaffDto: {
-      /** Format: uuid */
-      userId: string;
-      fullName: string;
-      email: string;
-      phone: null | string;
-      role: components["schemas"]["Role"];
-      isActive: boolean;
-      classes?: null | components["schemas"]["ClassStaffDto"][];
-    };
-    SuggestionDto: {
-      /** Format: uuid */
-      id: string;
-      /** Format: uuid */
-      childId: string;
-      /** Format: uuid */
-      suggestedChildId: string;
-      fullName: string;
-      photoKey: null | string;
-      photoUrl: null | string;
-      /** Format: uuid */
-      classId: null | string;
-      className: null | string;
-      reason: components["schemas"]["SuggestionReason"];
-    };
-    /** @enum {unknown} */
-    SuggestionReason:
-      | "SameGuardianPhone"
-      | "SameFamilyNameAndBuilding"
-      | "SameHouseholdNotLinked";
-    TableChanges: {
-      created: unknown[];
-      updated: unknown[];
-      deleted: string[];
-    };
-    UpdateAssignmentDto: {
-      status: components["schemas"]["AssignmentStatus"];
-      /** Format: date */
-      dueDate?: null | string;
-      note?: null | string;
-      /** Format: uuid */
-      assignedTo?: null | string;
-    };
-    UpdateBuildingDto: {
-      name: null | string;
-      addressLine: null | string;
-      area: null | string;
-      city: null | string;
-      entranceNotes: null | string;
-    };
-    UpdateChildDto: {
-      fullName: string;
-      nickname: null | string;
-      gender: components["schemas"]["Gender"];
-      /** Format: date */
-      dateOfBirth: null | string;
-      status: components["schemas"]["ChildStatus"];
-      notes: null | string;
-      /** Format: uint32 */
-      rowVersion: null | number | string;
-      customDataJson?: null | string;
-    };
-    UpdateClassDto: {
-      /** Format: uuid */
-      academicYearId: string;
-      name: string;
-      gradeLevel: null | string;
-      /** Format: int32 */
-      sortOrder: number | string;
-      isActive: boolean;
-    };
-    UpdateHouseholdDto: {
-      familyName: null | string;
-      unitLabel: null | string;
-      floor: null | string;
-      notes: null | string;
-      primaryPhone: null | string;
-      /** Format: uint32 */
-      rowVersion: null | number | string;
-      customDataJson?: null | string;
-    };
-    UpdateMeDto: {
-      fullName: string;
-      phone: null | string;
-      preferredLanguage: string;
-    };
-    UpdatePhotoDto: {
-      caption: null | string;
-      kind: null | components["schemas"]["PhotoKind"];
-      /** Format: uuid */
-      householdId: null | string;
-    };
-    UpdateSchoolDto: {
-      name: string;
-      address: null | string;
-      timezone: string;
-      defaultLanguage: string;
-      settingsJson?: null | string;
-    };
-    UpdateStaffDto: {
-      role: components["schemas"]["Role"];
-      isActive: boolean;
-    };
-    UpdateVisitDto: {
-      outcome: components["schemas"]["VisitOutcome"];
-      notes: null | string;
-      /** Format: date-time */
-      visitedAt: string;
-      /** Format: uint32 */
-      rowVersion: null | number | string;
-    };
-    UpsertResult: {
-      /** Format: int32 */
-      accepted: number | string;
-      /** Format: int32 */
-      skipped: number | string;
-      skippedChildIds: string[];
-    };
-    UserDto: {
-      /** Format: uuid */
-      id: string;
-      email: string;
-      fullName: string;
-      phone: null | string;
-      preferredLanguage: string;
-      memberships: components["schemas"]["MembershipDto"][];
-    };
-    VisitChildDto: {
-      /** Format: uuid */
-      childId: string;
-      fullName: string;
-      addedDuringVisit: boolean;
-    };
-    VisitDto: {
-      /** Format: uuid */
-      id: string;
-      /** Format: uuid */
-      householdId: string;
-      familyName: null | string;
-      unitLabel: null | string;
-      buildingName: null | string;
-      /** Format: uuid */
-      visitedBy: string;
-      visitedByName: null | string;
-      /** Format: date-time */
-      visitedAt: string;
-      outcome: components["schemas"]["VisitOutcome"];
-      notes: null | string;
-      /** Format: double */
-      lat: null | number | string;
-      /** Format: double */
-      lng: null | number | string;
-      photoKey: null | string;
-      photoUrl: null | string;
-      children: components["schemas"]["VisitChildDto"][];
-      /** Format: uint32 */
-      rowVersion: number | string;
-      /** Format: date-time */
-      createdAt: string;
-    };
-    /** @enum {unknown} */
-    VisitOutcome: "Visited" | "NotHome" | "Phoned" | "Refused" | "MovedAway";
-    VisitPhotoUpload: {
-      uploadUrl: string;
-      photoKey: string;
-    };
-    /** @enum {unknown} */
-    VisitPlanStopStatus: "Pending" | "Visited" | "Skipped";
-    YearDto: {
-      /** Format: uuid */
-      id: null | string;
-      name: string;
-      /** Format: date */
-      startDate: string;
-      /** Format: date */
-      endDate: string;
-      isCurrent: boolean;
-    };
-  };
-  responses: never;
-  parameters: never;
-  requestBodies: never;
-  headers: never;
-  pathItems: never;
+    schemas: {
+        AcceptInviteRequest: {
+            token: string;
+            newPassword: string;
+            fullName: null | string;
+        };
+        AddChildToHouseholdDto: {
+            /** Format: uuid */
+            existingChildId: null | string;
+            fullName: null | string;
+            gender?: components["schemas"]["Gender"];
+            /** Format: date */
+            dateOfBirth?: null | string;
+            /** Format: uuid */
+            classId?: null | string;
+            nickname?: null | string;
+            notes?: null | string;
+        };
+        AddPlanStopDto: {
+            /** Format: uuid */
+            buildingId: string;
+            /** Format: uuid */
+            householdId?: null | string;
+        };
+        AnonymousTypeOfGuidAndintAndintAndListOfGuidAndSessionDetail: {
+            /** Format: uuid */
+            sessionId: string;
+            /** Format: int32 */
+            accepted: number | string;
+            /** Format: int32 */
+            skipped: number | string;
+            skippedChildIds: null | string[];
+            detail: components["schemas"]["SessionDetail"];
+        };
+        AnonymousTypeOfint: {
+            /** Format: int32 */
+            count: number | string;
+        };
+        AssignmentDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            householdId: string;
+            familyName: null | string;
+            /** Format: uuid */
+            childId: null | string;
+            childName: null | string;
+            /** Format: uuid */
+            assignedTo: string;
+            assigneeName: null | string;
+            /** Format: uuid */
+            assignedBy: string;
+            /** Format: date */
+            dueDate: string;
+            status: components["schemas"]["AssignmentStatus"];
+            note: null | string;
+            isOverdue: boolean;
+            /** Format: uint32 */
+            rowVersion: number | string;
+        };
+        /** @enum {unknown} */
+        AssignmentStatus: "Open" | "Done" | "Cancelled";
+        /** @enum {unknown} */
+        AttendanceStatus: "Present" | "Absent" | "Late" | "Excused";
+        AttendanceSummaryRow: {
+            /** Format: uuid */
+            childId: string;
+            fullName: string;
+            /** Format: int32 */
+            present: number | string;
+            /** Format: int32 */
+            absent: number | string;
+            /** Format: int32 */
+            late: number | string;
+            /** Format: int32 */
+            excused: number | string;
+        };
+        AuditLogPage: {
+            items: components["schemas"]["AuditLogRow"][];
+            /** Format: int32 */
+            total: number | string;
+        };
+        AuditLogRow: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            userId: string;
+            userName: null | string;
+            action: string;
+            entityType: string;
+            /** Format: uuid */
+            entityId: null | string;
+            ipAddress: null | string;
+            device: null | string;
+            metadataJson: null | string;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        AuthResponse: {
+            accessToken: string;
+            refreshToken: string;
+            /** Format: int32 */
+            expiresInSeconds: number | string;
+            user: components["schemas"]["UserDto"];
+        };
+        BuildingChildDto: {
+            /** Format: uuid */
+            id: string;
+            fullName: string;
+            photoKey: null | string;
+            photoUrl: null | string;
+            /** Format: uuid */
+            classId: null | string;
+            className: null | string;
+            /** Format: int32 */
+            consecutiveAbsences: number | string;
+            /** Format: double */
+            priorityScore: number | string;
+            /** Format: date-time */
+            lastVisitAt: null | string;
+            isMine: boolean;
+        };
+        BuildingDetail: {
+            /** Format: uuid */
+            id: string;
+            name: null | string;
+            addressLine: null | string;
+            area: null | string;
+            city: null | string;
+            entranceNotes: null | string;
+            /** Format: double */
+            lat: null | number | string;
+            /** Format: double */
+            lng: null | number | string;
+            locationSource: components["schemas"]["LocationSource"];
+            /** Format: double */
+            locationAccuracyM: null | number | string;
+            /** Format: date-time */
+            locationCapturedAt: null | string;
+            /** Format: int32 */
+            photoCount: number | string;
+            /** Format: int32 */
+            childrenCount: number | string;
+            households: components["schemas"]["BuildingHouseholdDto"][];
+        };
+        BuildingDto: {
+            /** Format: uuid */
+            id: string;
+            name: null | string;
+            addressLine: null | string;
+            area: null | string;
+            city: null | string;
+            entranceNotes: null | string;
+            /** Format: double */
+            lat: null | number | string;
+            /** Format: double */
+            lng: null | number | string;
+            locationSource: components["schemas"]["LocationSource"];
+            /** Format: double */
+            locationAccuracyM: null | number | string;
+            /** Format: date-time */
+            locationCapturedAt: null | string;
+            /** Format: double */
+            meters: null | number | string;
+        };
+        BuildingHouseholdDto: {
+            /** Format: uuid */
+            id: string;
+            familyName: null | string;
+            unitLabel: null | string;
+            floor: null | string;
+            primaryPhone: null | string;
+            children: components["schemas"]["BuildingChildDto"][];
+        };
+        ChangeClassBody: {
+            /** Format: uuid */
+            classId: string;
+        };
+        ChangePasswordRequest: {
+            currentPassword: string;
+            newPassword: string;
+        };
+        ChildAttendanceRow: {
+            /** Format: uuid */
+            sessionId: string;
+            /** Format: date */
+            sessionDate: string;
+            title: null | string;
+            type: components["schemas"]["SessionType"];
+            isCounted: boolean;
+            status: components["schemas"]["AttendanceStatus"];
+            reason: null | string;
+            note: null | string;
+            /** Format: date-time */
+            markedAt: string;
+        };
+        ChildAttendanceSummary: {
+            /** Format: int32 */
+            present: number | string;
+            /** Format: int32 */
+            absent: number | string;
+            /** Format: int32 */
+            late: number | string;
+            /** Format: int32 */
+            excused: number | string;
+            /** Format: int32 */
+            total: number | string;
+            /** Format: double */
+            rate: number | string;
+            /** Format: int32 */
+            consecutiveAbsences: number | string;
+            /** Format: date */
+            lastSessionDate: null | string;
+            /** Format: date */
+            lastPresentDate: null | string;
+        };
+        ChildDetail: {
+            /** Format: uuid */
+            id: string;
+            fullName: string;
+            nickname: null | string;
+            gender: components["schemas"]["Gender"];
+            /** Format: date */
+            dateOfBirth: null | string;
+            photoKey: null | string;
+            photoUrl: null | string;
+            status: components["schemas"]["ChildStatus"];
+            notes: null | string;
+            customDataJson: null | string;
+            /** Format: uint32 */
+            rowVersion: number | string;
+            /** Format: uuid */
+            classId: null | string;
+            className: null | string;
+            household: components["schemas"]["HouseholdBrief"];
+            guardians: components["schemas"]["GuardianDto"][];
+            stats: null | components["schemas"]["ChildStatsDto"];
+        };
+        ChildListItem: {
+            /** Format: uuid */
+            id: string;
+            fullName: string;
+            photoKey: null | string;
+            photoUrl: null | string;
+            status: components["schemas"]["ChildStatus"];
+            /** Format: uuid */
+            householdId: string;
+            /** Format: uuid */
+            classId: null | string;
+            className: null | string;
+            /** Format: uuid */
+            buildingId: string;
+            hasLocation: boolean;
+            /** Format: int32 */
+            consecutiveAbsences: number | string;
+            /** Format: double */
+            attendanceRate90d: null | number | string;
+            /** Format: date-time */
+            lastVisitAt: null | string;
+            /** Format: double */
+            priorityScore: null | number | string;
+        };
+        ChildLookupItem: {
+            /** Format: uuid */
+            id: string;
+            fullName: string;
+            photoKey: null | string;
+            photoUrl: null | string;
+            /** Format: uuid */
+            classId: null | string;
+            className: null | string;
+        };
+        ChildStatsDto: {
+            /** Format: int32 */
+            consecutiveAbsences: number | string;
+            /** Format: double */
+            attendanceRate90d: number | string;
+            /** Format: date-time */
+            lastVisitAt: null | string;
+            /** Format: date-time */
+            lastContactAt: null | string;
+            /** Format: double */
+            priorityScore: number | string;
+            highRisk: boolean;
+            /** Format: date */
+            lastSessionDate: null | string;
+            /** Format: date */
+            lastPresentDate: null | string;
+        };
+        /** @enum {unknown} */
+        ChildStatus: "Active" | "Inactive" | "Moved" | "Graduated";
+        ClassDto: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            gradeLevel: null | string;
+            /** Format: int32 */
+            sortOrder: number | string;
+            /** Format: uuid */
+            academicYearId: string;
+            isActive: boolean;
+            /**
+             * Format: int32
+             * @default 0
+             */
+            childrenCount: number | string;
+            leaderName?: null | string;
+            /** Format: date */
+            lastSessionDate?: null | string;
+        };
+        ClassStaffDto: {
+            /** Format: uuid */
+            userId: string;
+            fullName: string;
+            email: string;
+            phone: null | string;
+            role: components["schemas"]["ClassStaffRole"];
+        };
+        /** @enum {unknown} */
+        ClassStaffRole: "Teacher" | "Leader";
+        ContactBody: {
+            /** Format: uuid */
+            id: null | string;
+            /** Format: uuid */
+            guardianId: null | string;
+            channel: components["schemas"]["ContactChannel"];
+            /** Format: date-time */
+            occurredAt: null | string;
+            note: null | string;
+        };
+        /** @enum {unknown} */
+        ContactChannel: "Call" | "WhatsApp" | "Sms";
+        ContactLogDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            childId: string;
+            /** Format: uuid */
+            guardianId: null | string;
+            channel: components["schemas"]["ContactChannel"];
+            /** Format: date-time */
+            occurredAt: string;
+            note: null | string;
+        };
+        ContactLogRow: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            childId: string;
+            /** Format: uuid */
+            guardianId: null | string;
+            guardianName: null | string;
+            /** Format: uuid */
+            userId: string;
+            userName: null | string;
+            channel: components["schemas"]["ContactChannel"];
+            /** Format: date-time */
+            occurredAt: string;
+            note: null | string;
+        };
+        CreateBuildingDto: {
+            /** Format: uuid */
+            id: null | string;
+            name: null | string;
+            addressLine: null | string;
+            area: null | string;
+            city: null | string;
+            entranceNotes: null | string;
+            /** Format: double */
+            lat: null | number | string;
+            /** Format: double */
+            lng: null | number | string;
+        };
+        CreateChildDto: {
+            /** Format: uuid */
+            id: null | string;
+            fullName: string;
+            nickname: null | string;
+            gender: components["schemas"]["Gender"];
+            /** Format: date */
+            dateOfBirth: null | string;
+            /** Format: uuid */
+            classId: string;
+            /** Format: uuid */
+            householdId: null | string;
+            newHousehold: null | components["schemas"]["NewHouseholdDto"];
+            guardians: null | components["schemas"]["GuardianInput"][];
+            notes: null | string;
+            customDataJson?: null | string;
+        };
+        CreateClassDto: {
+            /** Format: uuid */
+            id: null | string;
+            /** Format: uuid */
+            academicYearId: string;
+            name: string;
+            gradeLevel: null | string;
+            /** Format: int32 */
+            sortOrder: number | string;
+        };
+        CreateIftiqadSeasonDto: {
+            name: string;
+            /** Format: uuid */
+            classId: null | string;
+            /** Format: date */
+            startDate: string;
+            /** Format: date */
+            endDate: string;
+        };
+        CreateSessionBody: {
+            /** Format: uuid */
+            id: null | string;
+            /** Format: date */
+            date: string;
+            title: null | string;
+            type?: components["schemas"]["SessionType"];
+            /** @default true */
+            isCounted: boolean;
+        };
+        CreateVisitDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            householdId: string;
+            childIds: string[];
+            siblings: null | components["schemas"]["SiblingInput"][];
+            outcome: components["schemas"]["VisitOutcome"];
+            notes: null | string;
+            /** Format: double */
+            lat: null | number | string;
+            /** Format: double */
+            lng: null | number | string;
+            /** Format: date-time */
+            visitedAt: string;
+            /** Format: double */
+            accuracyM?: null | number | string;
+        };
+        CustomFieldDto: {
+            /** Format: uuid */
+            id: string;
+            entity: components["schemas"]["CustomFieldEntity"];
+            key: string;
+            labelAr: string;
+            labelEn: string;
+            type: components["schemas"]["CustomFieldType"];
+            options: null | string[];
+            isRequired: boolean;
+            /** Format: int32 */
+            sortOrder: number | string;
+        };
+        /** @enum {unknown} */
+        CustomFieldEntity: "Child" | "Household";
+        /** @enum {unknown} */
+        CustomFieldType: "Text" | "Number" | "Date" | "Dropdown" | "Boolean";
+        DashboardChild: {
+            /** Format: uuid */
+            childId: string;
+            fullName: string;
+            photoKey: null | string;
+            photoUrl: null | string;
+            /** Format: uuid */
+            classId: null | string;
+            className: null | string;
+            /** Format: double */
+            priorityScore: number | string;
+            /** Format: int32 */
+            consecutiveAbsences: number | string;
+            /** Format: date-time */
+            lastVisitAt: null | string;
+        };
+        DashboardCounts: {
+            /** Format: int32 */
+            children: number | string;
+            /** Format: int32 */
+            classes: number | string;
+            /** Format: int32 */
+            needsPinningBuildings: number | string;
+            /** Format: int32 */
+            highRisk: number | string;
+            /** Format: int32 */
+            absentToday: number | string;
+            /** Format: int32 */
+            visits30d: number | string;
+            /** Format: int32 */
+            openSuggestions: number | string;
+            /** Format: int32 */
+            openAssignments: number | string;
+        };
+        DashboardDto: {
+            counts: components["schemas"]["DashboardCounts"];
+            recentVisits: components["schemas"]["DashboardVisit"][];
+            topPriority: components["schemas"]["DashboardChild"][];
+            needsPinning: components["schemas"]["NeedsPinningBuilding"][];
+            /** Format: date-time */
+            generatedAt: string;
+        };
+        DashboardVisit: {
+            /** Format: uuid */
+            visitId: string;
+            /** Format: uuid */
+            householdId: string;
+            familyName: null | string;
+            buildingName: null | string;
+            visitedByName: null | string;
+            /** Format: date-time */
+            visitedAt: string;
+            outcome: components["schemas"]["VisitOutcome"];
+        };
+        DeviceDto: {
+            platform: string;
+            pushToken: string;
+        };
+        ForgotPasswordRequest: {
+            email: string;
+        };
+        /** @enum {unknown} */
+        Gender: "Unknown" | "Male" | "Female";
+        GuardianContact: {
+            fullName: string;
+            relation: string;
+            phone: null | string;
+            whatsapp: null | string;
+        };
+        GuardianDto: {
+            /** Format: uuid */
+            id: string;
+            fullName: string;
+            relation: string;
+            phone: null | string;
+            whatsapp: null | string;
+            isPrimary: boolean;
+        };
+        GuardianInput: {
+            fullName: string;
+            relation: string;
+            phone: null | string;
+            whatsapp: null | string;
+            isPrimary: boolean;
+        };
+        HouseholdBrief: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            buildingId: string;
+            buildingName: null | string;
+            addressLine: null | string;
+            area: null | string;
+            city: null | string;
+            familyName: null | string;
+            unitLabel: null | string;
+            floor: null | string;
+            notes: null | string;
+            primaryPhone: null | string;
+            /** Format: double */
+            lat: null | number | string;
+            /** Format: double */
+            lng: null | number | string;
+            locationSource: components["schemas"]["LocationSource"];
+            /** Format: uint32 */
+            rowVersion: number | string;
+        };
+        HouseholdChildDto: {
+            /** Format: uuid */
+            id: string;
+            fullName: string;
+            photoKey: null | string;
+            photoUrl: null | string;
+            status: components["schemas"]["ChildStatus"];
+            /** Format: uuid */
+            classId: null | string;
+            className: null | string;
+            isAccessible: boolean;
+        };
+        HouseholdDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            buildingId: string;
+            buildingName: null | string;
+            addressLine: null | string;
+            area: null | string;
+            city: null | string;
+            /** Format: double */
+            lat: null | number | string;
+            /** Format: double */
+            lng: null | number | string;
+            locationSource: components["schemas"]["LocationSource"];
+            entranceNotes: null | string;
+            familyName: null | string;
+            unitLabel: null | string;
+            floor: null | string;
+            notes: null | string;
+            primaryPhone: null | string;
+            customDataJson: null | string;
+            /** Format: uint32 */
+            rowVersion: number | string;
+            guardians: components["schemas"]["GuardianDto"][];
+            children: components["schemas"]["HouseholdChildDto"][];
+        };
+        IftiqadSeasonChildDto: {
+            /** Format: uuid */
+            childId: string;
+            fullName: string;
+            /** Format: uuid */
+            classId: null | string;
+            className: null | string;
+            visited: boolean;
+            /** Format: date-time */
+            visitedAt: null | string;
+            /** Format: uuid */
+            visitId: null | string;
+        };
+        IftiqadSeasonDetailDto: {
+            season: components["schemas"]["IftiqadSeasonDto"];
+            children: components["schemas"]["IftiqadSeasonChildDto"][];
+        };
+        IftiqadSeasonDto: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            /** Format: uuid */
+            classId: null | string;
+            className: null | string;
+            scope: string;
+            /** Format: date */
+            startDate: string;
+            /** Format: date */
+            endDate: string;
+            isActive: boolean;
+            isClosed: boolean;
+            /** Format: date-time */
+            closedAt: null | string;
+            /** Format: uuid */
+            createdByUserId: string;
+            createdByName: null | string;
+            /** Format: int32 */
+            totalChildren: number | string;
+            /** Format: int32 */
+            visitedCount: number | string;
+            /** Format: int32 */
+            remainingCount: number | string;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        ImportJobDto: {
+            /** Format: uuid */
+            id: string;
+            fileName: string;
+            status: components["schemas"]["ImportStatus"];
+            /** Format: int32 */
+            totalRows: number | string;
+            columns: string[];
+            mappingJson: null | string;
+            summaryJson: null | string;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        ImportMappingDto: {
+            /** Format: uuid */
+            classId: string;
+            fullNameColumn: string;
+            birthDateColumn?: null | string;
+            genderColumn?: null | string;
+            guardianNameColumn?: null | string;
+            guardianPhoneColumn?: null | string;
+            guardianRelationColumn?: null | string;
+            familyNameColumn?: null | string;
+            addressColumn?: null | string;
+            areaColumn?: null | string;
+            buildingNameColumn?: null | string;
+            notesColumn?: null | string;
+            /** Format: double */
+            lat?: null | number | string;
+            /** Format: double */
+            lng?: null | number | string;
+        };
+        /** @enum {unknown} */
+        ImportStatus: "Uploaded" | "Mapped" | "Completed" | "Failed";
+        InviteResult: {
+            /** Format: uuid */
+            userId: string;
+            inviteToken: null | string;
+            created: boolean;
+        };
+        InviteStaffDto: {
+            email: string;
+            fullName: string;
+            phone: null | string;
+            tempPassword: null | string;
+            role: components["schemas"]["Role"];
+            preferredLanguage?: null | string;
+        };
+        ItemResult: {
+            kind: string;
+            /** Format: uuid */
+            id: string;
+            status: string;
+            message: null | string;
+        };
+        LinkBody: {
+            /** Format: uuid */
+            relatedChildId: string;
+            type?: components["schemas"]["RelationType"];
+        };
+        LinkResult: {
+            /** Format: uuid */
+            relationshipId: string;
+            created: boolean;
+            householdsDiffer: boolean;
+        };
+        /** @enum {unknown} */
+        LinkSource: "Manual" | "Suggestion" | "Visit";
+        /** @enum {unknown} */
+        LocationSource: "None" | "Geocoded" | "VisitCaptured" | "ManualPin";
+        LoginRequest: {
+            email: string;
+            password: string;
+            deviceId: null | string;
+        };
+        MembershipDto: {
+            /** Format: uuid */
+            schoolId: string;
+            schoolName: string;
+            role: components["schemas"]["Role"];
+        };
+        MergeBuildingBody: {
+            /** Format: uuid */
+            sourceBuildingId: string;
+        };
+        MergeHouseholdBody: {
+            /** Format: uuid */
+            sourceHouseholdId: string;
+        };
+        MergeHouseholdsResult: {
+            /** Format: uuid */
+            targetHouseholdId: string;
+            /** Format: int32 */
+            movedChildren: number | string;
+            /** Format: int32 */
+            movedGuardians: number | string;
+            /** Format: int32 */
+            movedVisits: number | string;
+            /** Format: int32 */
+            movedAssignments: number | string;
+        };
+        MergeResult: {
+            /** Format: uuid */
+            targetId: string;
+            /** Format: int32 */
+            movedHouseholds: number | string;
+            /** Format: int32 */
+            movedPhotos: number | string;
+        };
+        MoveBuildingBody: {
+            /** Format: uuid */
+            buildingId: string;
+        };
+        MoveHouseholdBody: {
+            /** Format: uuid */
+            householdId: string;
+        };
+        NeedsPinningBuilding: {
+            /** Format: uuid */
+            buildingId: string;
+            name: null | string;
+            addressLine: null | string;
+            area: null | string;
+            entranceNotes: null | string;
+            children: components["schemas"]["NeedsPinningChild"][];
+        };
+        NeedsPinningChild: {
+            /** Format: uuid */
+            childId: string;
+            fullName: string;
+            /** Format: uuid */
+            householdId: string;
+            unitLabel: null | string;
+            floor: null | string;
+        };
+        NewHouseholdDto: {
+            /** Format: uuid */
+            buildingId: null | string;
+            newBuilding: null | components["schemas"]["CreateBuildingDto"];
+            familyName: null | string;
+            unitLabel: null | string;
+            floor: null | string;
+            primaryPhone: null | string;
+            notes?: null | string;
+        };
+        NotificationDto: {
+            /** Format: uuid */
+            id: string;
+            type: string;
+            title: string;
+            body: string;
+            dataJson: null | string;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            readAt: null | string;
+        };
+        PagedOfAssignmentDto: {
+            items: components["schemas"]["AssignmentDto"][];
+            /** Format: int32 */
+            total: number | string;
+        };
+        PagedOfChildListItem: {
+            items: components["schemas"]["ChildListItem"][];
+            /** Format: int32 */
+            total: number | string;
+        };
+        PagedOfContactLogRow: {
+            items: components["schemas"]["ContactLogRow"][];
+            /** Format: int32 */
+            total: number | string;
+        };
+        PagedOfImportJobDto: {
+            items: components["schemas"]["ImportJobDto"][];
+            /** Format: int32 */
+            total: number | string;
+        };
+        PagedOfRecentLinkDto: {
+            items: components["schemas"]["RecentLinkDto"][];
+            /** Format: int32 */
+            total: number | string;
+        };
+        PagedOfSessionSummary: {
+            items: components["schemas"]["SessionSummary"][];
+            /** Format: int32 */
+            total: number | string;
+        };
+        PagedOfStaffDto: {
+            items: components["schemas"]["StaffDto"][];
+            /** Format: int32 */
+            total: number | string;
+        };
+        PagedOfVisitDto: {
+            items: components["schemas"]["VisitDto"][];
+            /** Format: int32 */
+            total: number | string;
+        };
+        PhotoBody: {
+            /** Format: uuid */
+            id: null | string;
+            kind: components["schemas"]["PhotoKind"];
+            caption?: null | string;
+            /** Format: uuid */
+            householdId?: null | string;
+            /** Format: double */
+            lat?: null | number | string;
+            /** Format: double */
+            lng?: null | number | string;
+            /** Format: date-time */
+            takenAt?: null | string;
+            contentType?: null | string;
+        };
+        PhotoDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            buildingId: string;
+            /** Format: uuid */
+            householdId: null | string;
+            kind: components["schemas"]["PhotoKind"];
+            caption: null | string;
+            /** Format: date-time */
+            takenAt: string;
+            url: string;
+            /** Format: int32 */
+            sortOrder: number | string;
+            /** Format: double */
+            lat: null | number | string;
+            /** Format: double */
+            lng: null | number | string;
+            /** Format: uuid */
+            takenBy: string;
+        };
+        /** @enum {unknown} */
+        PhotoKind: "BuildingFront" | "Entrance" | "Landmark" | "DoorOrNameplate" | "Other";
+        PhotoOrderBody: {
+            photoIds: string[];
+        };
+        PhotoUploadInfo: {
+            /** Format: uuid */
+            photoId: string;
+            uploadUrl: string;
+            photoKey: string;
+        };
+        PhotoUploadUrl: {
+            uploadUrl: string;
+            photoKey: string;
+        };
+        PinBody: {
+            /** Format: double */
+            lat: number | string;
+            /** Format: double */
+            lng: number | string;
+            /** Format: double */
+            accuracyM: null | number | string;
+            /** Format: date-time */
+            capturedAt: null | string;
+            /** @default false */
+            force: boolean;
+        };
+        PinDto: {
+            /** Format: uuid */
+            buildingId: string;
+            /** Format: double */
+            lat: number | string;
+            /** Format: double */
+            lng: number | string;
+            /** Format: double */
+            accuracyM: null | number | string;
+            /** Format: date-time */
+            capturedAt: string;
+        };
+        PinResult: {
+            status: string;
+            /** Format: uuid */
+            buildingId: string;
+            /** Format: double */
+            lat: null | number | string;
+            /** Format: double */
+            lng: null | number | string;
+            locationSource: components["schemas"]["LocationSource"];
+            /** Format: date-time */
+            capturedAt: null | string;
+        };
+        PlanDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: date */
+            planDate: string;
+            stops: components["schemas"]["PlanStopDto"][];
+        };
+        PlanStopDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            buildingId: string;
+            buildingName: null | string;
+            addressLine: null | string;
+            /** Format: double */
+            lat: null | number | string;
+            /** Format: double */
+            lng: null | number | string;
+            /** Format: int32 */
+            sortOrder: number | string;
+            status: components["schemas"]["VisitPlanStopStatus"];
+            /** Format: uuid */
+            householdId: null | string;
+        };
+        PlanStopStatusBody: {
+            status: components["schemas"]["VisitPlanStopStatus"];
+        };
+        PromoteDto: {
+            /** Format: uuid */
+            targetClassId: string;
+            /** Format: uuid */
+            academicYearId?: null | string;
+        };
+        PromoteResult: {
+            /** Format: int32 */
+            moved: number | string;
+            /** Format: uuid */
+            sourceClassId: string;
+            /** Format: uuid */
+            targetClassId: string;
+        };
+        PullResponse: {
+            reset: boolean;
+            /** Format: int64 */
+            timestamp: number | string;
+            changes: {
+                [key: string]: components["schemas"]["TableChanges"];
+            };
+        };
+        PushRecord: {
+            /** Format: uuid */
+            sessionId: string;
+            record: components["schemas"]["RecordDto"];
+        };
+        PushRequest: {
+            sessions: null | components["schemas"]["SessionDto"][];
+            attendanceRecords: null | components["schemas"]["PushRecord"][];
+            visits: null | components["schemas"]["CreateVisitDto"][];
+            pins: null | components["schemas"]["PinDto"][];
+            contacts: null | components["schemas"]["ContactLogDto"][];
+            relationships: null | components["schemas"]["RelationshipPush"][];
+            visitUpdates?: null | components["schemas"]["VisitUpdatePush"][];
+            visitDeletes?: null | string[];
+        };
+        PushResponse: {
+            results: components["schemas"]["ItemResult"][];
+        };
+        QuickAttendanceBody: {
+            /** Format: uuid */
+            sessionId: null | string;
+            /** Format: date */
+            date: null | string;
+            title: null | string;
+            records: components["schemas"]["QuickRecord"][];
+        };
+        QuickRecord: {
+            /** Format: uuid */
+            childId: string;
+            status: components["schemas"]["AttendanceStatus"];
+            reason?: null | string;
+            note?: null | string;
+        };
+        RadarBuilding: {
+            /** Format: uuid */
+            buildingId: string;
+            name: null | string;
+            addressLine: null | string;
+            area: null | string;
+            /** Format: double */
+            meters: number | string;
+            /** Format: int32 */
+            photoCount: number | string;
+            /** Format: int32 */
+            childrenCount: number | string;
+            /** Format: double */
+            maxPriority: number | string;
+            households: components["schemas"]["RadarHousehold"][];
+        };
+        RadarChild: {
+            /** Format: uuid */
+            childId: string;
+            fullName: string;
+            photoKey: null | string;
+            /** Format: double */
+            priorityScore: number | string;
+            /** Format: date-time */
+            lastVisitAt: null | string;
+            /** Format: int32 */
+            consecutiveAbsences: number | string;
+            isMine: boolean;
+        };
+        RadarHousehold: {
+            /** Format: uuid */
+            householdId: string;
+            familyName: null | string;
+            unitLabel: null | string;
+            floor: null | string;
+            children: components["schemas"]["RadarChild"][];
+        };
+        RecentLinkDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            childId: string;
+            /** Format: uuid */
+            relatedChildId: string;
+            relationType: components["schemas"]["RelationType"];
+            source: components["schemas"]["LinkSource"];
+            /** Format: uuid */
+            createdBy: string;
+            /** Format: uuid */
+            removedBy: null | string;
+            removed: boolean;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            removedAt: null | string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        RecordDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            childId: string;
+            status: components["schemas"]["AttendanceStatus"];
+            reason: null | string;
+            note: null | string;
+            /** Format: date-time */
+            markedAt: string;
+        };
+        RefreshRequest: {
+            refreshToken: string;
+            deviceId: null | string;
+        };
+        RelationshipPush: {
+            /** Format: uuid */
+            childId: string;
+            /** Format: uuid */
+            relatedChildId: string;
+            type: components["schemas"]["RelationType"];
+        };
+        /**
+         * @default Sibling
+         * @enum {unknown}
+         */
+        RelationType: "Sibling" | "HalfSibling" | "Cousin" | "Relative" | "Other";
+        RelativeCard: {
+            /** Format: uuid */
+            childId: string;
+            fullName: string;
+            photoKey: null | string;
+            photoUrl: null | string;
+            /** Format: uuid */
+            classId: null | string;
+            className: null | string;
+            classTeacherName: null | string;
+            classTeacherPhone: null | string;
+            relation: string;
+            isLimited: boolean;
+            /** Format: uuid */
+            relationshipId: null | string;
+            guardians: components["schemas"]["GuardianContact"][];
+        };
+        ResetPasswordRequest: {
+            token: string;
+            newPassword: string;
+        };
+        /** @enum {unknown} */
+        Role: "Viewer" | "Teacher" | "ClassLeader" | "SchoolAdmin" | "OrgAdmin";
+        RosterChild: {
+            /** Format: uuid */
+            childId: string;
+            fullName: string;
+            photoKey: null | string;
+            photoUrl: null | string;
+        };
+        RosterItem: {
+            /** Format: uuid */
+            childId: string;
+            fullName: string;
+            photoKey: null | string;
+            status: null | components["schemas"]["AttendanceStatus"];
+            reason: null | string;
+            note: null | string;
+        };
+        SaveAssignmentDto: {
+            /** Format: uuid */
+            householdId: string;
+            /** Format: uuid */
+            assignedTo: string;
+            /** Format: date */
+            dueDate: string;
+            /** Format: uuid */
+            childId?: null | string;
+            note?: null | string;
+        };
+        SaveCustomFieldDto: {
+            entity: components["schemas"]["CustomFieldEntity"];
+            key: string;
+            labelAr: string;
+            labelEn: string;
+            type: components["schemas"]["CustomFieldType"];
+            options: null | string[];
+            isRequired: boolean;
+            /** Format: int32 */
+            sortOrder: number | string;
+        };
+        SchoolDto: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            address: null | string;
+            timezone: string;
+            defaultLanguage: string;
+            settingsJson: null | string;
+        };
+        SessionCreated: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            classId: string;
+            /** Format: date */
+            date: string;
+            title: null | string;
+            type: components["schemas"]["SessionType"];
+            isCounted: boolean;
+            /** Format: date-time */
+            closedAt: null | string;
+        };
+        SessionDetail: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            classId: string;
+            /** Format: date */
+            date: string;
+            title: null | string;
+            type: components["schemas"]["SessionType"];
+            isCounted: boolean;
+            /** Format: date-time */
+            closedAt: null | string;
+            roster: components["schemas"]["RosterItem"][];
+        };
+        SessionDto: {
+            /** Format: uuid */
+            id: null | string;
+            /** Format: uuid */
+            classId: string;
+            /** Format: date */
+            date: string;
+            title: null | string;
+            type?: components["schemas"]["SessionType"];
+            /** @default true */
+            isCounted: boolean;
+        };
+        SessionSummary: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            classId: string;
+            /** Format: date */
+            date: string;
+            title: null | string;
+            type: components["schemas"]["SessionType"];
+            isCounted: boolean;
+            /** Format: date-time */
+            closedAt: null | string;
+            /** Format: int32 */
+            present: number | string;
+            /** Format: int32 */
+            absent: number | string;
+            /** Format: int32 */
+            late: number | string;
+            /** Format: int32 */
+            excused: number | string;
+            /** Format: int32 */
+            recorded: number | string;
+            /** Format: int32 */
+            total: number | string;
+        };
+        /** @enum {unknown} */
+        SessionType: "Regular" | "Event" | "Holiday";
+        SiblingBody: {
+            /** Format: uuid */
+            childId: string;
+            sameHome: boolean;
+            relation?: components["schemas"]["RelationType"];
+        };
+        SiblingInput: {
+            /** Format: uuid */
+            childId: string;
+            sameHome: boolean;
+            relation?: components["schemas"]["RelationType"];
+        };
+        StaffAssignment: {
+            /** Format: uuid */
+            userId: string;
+            role: components["schemas"]["ClassStaffRole"];
+        };
+        StaffDto: {
+            /** Format: uuid */
+            userId: string;
+            fullName: string;
+            email: string;
+            phone: null | string;
+            role: components["schemas"]["Role"];
+            isActive: boolean;
+            classes?: null | components["schemas"]["ClassStaffDto"][];
+        };
+        SuggestionDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            childId: string;
+            /** Format: uuid */
+            suggestedChildId: string;
+            fullName: string;
+            photoKey: null | string;
+            photoUrl: null | string;
+            /** Format: uuid */
+            classId: null | string;
+            className: null | string;
+            reason: components["schemas"]["SuggestionReason"];
+        };
+        /** @enum {unknown} */
+        SuggestionReason: "SameGuardianPhone" | "SameFamilyNameAndBuilding" | "SameHouseholdNotLinked";
+        TableChanges: {
+            created: unknown[];
+            updated: unknown[];
+            deleted: string[];
+        };
+        TimelineItem: {
+            /** Format: uuid */
+            id: string;
+            kind: string;
+            /** Format: date-time */
+            at: string;
+            title: string;
+            detail: null | string;
+            actorName: null | string;
+            /** Format: uuid */
+            refId: null | string;
+        };
+        UpdateAssignmentDto: {
+            status: components["schemas"]["AssignmentStatus"];
+            /** Format: date */
+            dueDate?: null | string;
+            note?: null | string;
+            /** Format: uuid */
+            assignedTo?: null | string;
+        };
+        UpdateBuildingDto: {
+            name: null | string;
+            addressLine: null | string;
+            area: null | string;
+            city: null | string;
+            entranceNotes: null | string;
+        };
+        UpdateChildDto: {
+            fullName: string;
+            nickname: null | string;
+            gender: components["schemas"]["Gender"];
+            /** Format: date */
+            dateOfBirth: null | string;
+            status: components["schemas"]["ChildStatus"];
+            notes: null | string;
+            /** Format: uint32 */
+            rowVersion: null | number | string;
+            customDataJson?: null | string;
+        };
+        UpdateClassDto: {
+            /** Format: uuid */
+            academicYearId: string;
+            name: string;
+            gradeLevel: null | string;
+            /** Format: int32 */
+            sortOrder: number | string;
+            isActive: boolean;
+        };
+        UpdateHouseholdDto: {
+            familyName: null | string;
+            unitLabel: null | string;
+            floor: null | string;
+            notes: null | string;
+            primaryPhone: null | string;
+            /** Format: uint32 */
+            rowVersion: null | number | string;
+            customDataJson?: null | string;
+        };
+        UpdateIftiqadSeasonDto: {
+            name: string;
+            /** Format: uuid */
+            classId: null | string;
+            /** Format: date */
+            startDate: string;
+            /** Format: date */
+            endDate: string;
+        };
+        UpdateMeDto: {
+            fullName: string;
+            phone: null | string;
+            preferredLanguage: string;
+        };
+        UpdatePhotoDto: {
+            caption: null | string;
+            kind: null | components["schemas"]["PhotoKind"];
+            /** Format: uuid */
+            householdId: null | string;
+        };
+        UpdateSchoolDto: {
+            name: string;
+            address: null | string;
+            timezone: string;
+            defaultLanguage: string;
+            settingsJson?: null | string;
+        };
+        UpdateStaffDto: {
+            role: components["schemas"]["Role"];
+            isActive: boolean;
+        };
+        UpdateVisitDto: {
+            outcome: components["schemas"]["VisitOutcome"];
+            notes: null | string;
+            /** Format: date-time */
+            visitedAt: string;
+            /** Format: uint32 */
+            rowVersion: null | number | string;
+        };
+        UpsertResult: {
+            /** Format: int32 */
+            accepted: number | string;
+            /** Format: int32 */
+            skipped: number | string;
+            skippedChildIds: string[];
+        };
+        UserDto: {
+            /** Format: uuid */
+            id: string;
+            email: string;
+            fullName: string;
+            phone: null | string;
+            preferredLanguage: string;
+            memberships: components["schemas"]["MembershipDto"][];
+        };
+        VisitChildDto: {
+            /** Format: uuid */
+            childId: string;
+            fullName: string;
+            addedDuringVisit: boolean;
+        };
+        VisitDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            householdId: string;
+            familyName: null | string;
+            unitLabel: null | string;
+            buildingName: null | string;
+            /** Format: uuid */
+            visitedBy: string;
+            visitedByName: null | string;
+            /** Format: date-time */
+            visitedAt: string;
+            outcome: components["schemas"]["VisitOutcome"];
+            notes: null | string;
+            /** Format: double */
+            lat: null | number | string;
+            /** Format: double */
+            lng: null | number | string;
+            photoKey: null | string;
+            photoUrl: null | string;
+            children: components["schemas"]["VisitChildDto"][];
+            /** Format: uint32 */
+            rowVersion: number | string;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        /** @enum {unknown} */
+        VisitOutcome: "Visited" | "NotHome" | "Phoned" | "Refused" | "MovedAway";
+        VisitPhotoUpload: {
+            uploadUrl: string;
+            photoKey: string;
+        };
+        /** @enum {unknown} */
+        VisitPlanStopStatus: "Pending" | "Visited" | "Skipped";
+        VisitUpdatePush: {
+            /** Format: uuid */
+            id: string;
+            outcome: components["schemas"]["VisitOutcome"];
+            notes: null | string;
+            /** Format: date-time */
+            visitedAt: string;
+        };
+        YearDto: {
+            /** Format: uuid */
+            id: null | string;
+            name: string;
+            /** Format: date */
+            startDate: string;
+            /** Format: date */
+            endDate: string;
+            isCurrent: boolean;
+        };
+    };
+    responses: never;
+    parameters: never;
+    requestBodies: never;
+    headers: never;
+    pathItems: never;
 }
 export type $defs = Record<string, never>;
 export type operations = Record<string, never>;

@@ -100,7 +100,7 @@ Hangfire uses PostgreSQL storage from the same connection string; no Redis requi
 ## Observability & operations
 
 - Structured request logging (Serilog when enabled), `/health` endpoint, RFC 7807 error handler, startup config validation.
-- Optional OTLP metrics/traces and Sentry via `Observability:*` settings (see `.env.example`).
+- Optional OpenTelemetry metrics/traces via `Observability__OtlpEndpoint` (see `.env.example`).
 - Production containers run as non-root, with healthchecks, persistent volumes for SQLite/blob/uploads/logs, and automatic DB migration opt-in via `Database:MigrateOnStartup=true` with a documented backup-before-migrate runbook.
 
 ## Testing strategy

@@ -26,6 +26,7 @@ public static class DependencyInjection
         services.AddScoped<ReportsService>();
         services.AddScoped<ImportService>();
         services.AddScoped<PlanningService>();
+        services.AddScoped<IftiqadSeasonService>();
         return services;
     }
 }

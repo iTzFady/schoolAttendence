@@ -19,7 +19,8 @@
 
 **Iftiqad (الافتقاد)** is a follow-up (home-visit / pastoral care) platform for schools and classes. It gives class leaders, teachers and school admins a reliable list of children and households, a **radar** that surfaces nearby homes that need a visit, and an **offline-first mobile app** that keeps working when the network does not.
 
-- **Arabic-first RTL**, fully bilingual **English / العربية**, with an in-app language switch.
+- **Arabic-first RTL**, fully bilingual **English / العربية**, with an in-app language switch, first-launch onboarding, and **light / dark / system themes**.
+- **Full account lifecycle** — login, forgot/reset password, invite acceptance, change password, and a unified child activity timeline.
 - **Multi-tenant by design** — one database, every tenant row scoped by `school_id` with EF Core global query filters and an explicit `X-School-Id` header.
 - **Offline-first sync** — client UUIDs and idempotent server writes, a local WatermelonDB mirror, outbox for visits and photos, and explicit 409 conflict handling.
 - **Location-aware radar** — PostGIS distance queries, priority scoring, pinned building entrances, and >100 m pin corrections that require a fresh GPS reading online.
@@ -159,8 +160,8 @@ All backend settings can be supplied as environment variables (`__` maps to `:` 
 - `Jwt__Key`, `Jwt__Issuer`, `Jwt__Audience` — JWT signing config. **Production refuses to start with a missing/short/dev key.**
 - `Storage__Provider` (`Local` or `S3`), `Storage__RootPath` / S3 credentials, `Storage__SigningKey`.
 - `Jobs__Mode` (`Hangfire` or `Inline`), `Email__Mode` (`Log` or `Smtp`).
-- `Cors__Origins__0..n`, `App__ResetPasswordUrl` (invite/reset deep links).
-- `Observability__OtlpEndpoint`, `Observability__SentryDsn` (optional).
+- `Cors__Origins__0..n`, `App__ResetPasswordUrl` and `App__InviteUrl` (deep links in reset/invite emails).
+- `Observability__OtlpEndpoint` (optional OpenTelemetry traces/metrics).
 
 Mobile configuration is read from `mobile/.env` (`EXPO_PUBLIC_API_URL`, optional Sentry DSN). See [`mobile/.env.example`](mobile/.env.example).
 
@@ -195,8 +196,8 @@ Then trigger **Actions → Mobile signed build → Run workflow** (or push a `v*
 
 ```bash
 pnpm test            # both suites
-pnpm test:api        # 27+ xUnit integration tests (PostGIS required)
-pnpm test:mobile     # Jest unit tests (offline sync, geo, priority, i18n, photo queue)
+pnpm test:api        # 30 xUnit integration tests (PostGIS required)
+pnpm test:mobile     # Jest unit tests (offline sync, seasons, visit edit/delete queue, geo, priority, i18n, photo queue)
 pnpm typecheck       # TS strict
 pnpm build           # Release API + web export
 ```

@@ -15,7 +15,7 @@ public record ContactLogDto(Guid Id, Guid ChildId, Guid? GuardianId, ContactChan
 public record ContactLogRow(Guid Id, Guid ChildId, Guid? GuardianId, string? GuardianName, Guid UserId, string? UserName, ContactChannel Channel, DateTime OccurredAt, string? Note);
 public record VisitPhotoUpload(string UploadUrl, string PhotoKey);
 
-public class VisitService(IAppDbContext db, ICurrentUser user, ChildAccess access, FamilyService family, IJobs jobs, Audit audit, IFileStorage storage)
+public class VisitService(IAppDbContext db, ICurrentUser user, ChildAccess access, FamilyService family, IJobs jobs, Audit audit, IFileStorage storage, IftiqadSeasonService seasons)
 {
     private string? Sign(string? key) => string.IsNullOrEmpty(key) ? null : storage.DownloadUrl(key, TimeSpan.FromMinutes(30));
 
@@ -58,6 +58,8 @@ public class VisitService(IAppDbContext db, ICurrentUser user, ChildAccess acces
             await AddSiblingCoreAsync(visit, household, present, sib, touched, newSiblingIds, ct);
         }
         audit.Record("CreateVisit", nameof(Visit), visit.Id, new { dto.HouseholdId, dto.Outcome, children = present.Count, siblings = newSiblingIds.Count });
+        if (visit.Outcome == VisitOutcome.Visited)
+            await seasons.MarkVisitedAsync(present.Concat(newSiblingIds).ToList(), visit.Id, user.UserId, ct);
         await db.SaveChangesAsync(ct);
         await NotifyVisitAsync(visit, household, present.Concat(newSiblingIds).ToList(), ct);
         jobs.RefreshStats(user.SchoolId, touched);
@@ -115,6 +117,8 @@ public class VisitService(IAppDbContext db, ICurrentUser user, ChildAccess acces
         var touched = new List<Guid>(); var added = new List<Guid>();
         await AddSiblingCoreAsync(visit, household, present, sib, touched, added, ct);
         audit.Record("UpdateVisit", nameof(Visit), visitId, new { addedSibling = sib.ChildId });
+        if (visit.Outcome == VisitOutcome.Visited)
+            await seasons.MarkVisitedAsync([sib.ChildId], visitId, user.UserId, ct);
         await db.SaveChangesAsync(ct);
         await NotifyVisitAsync(visit, household, added, ct);
         if (touched.Count > 0) jobs.RefreshStats(user.SchoolId, touched);
@@ -161,6 +165,15 @@ public class VisitService(IAppDbContext db, ICurrentUser user, ChildAccess acces
         if (dto.RowVersion is uint expected && expected != visit.RowVersion)
             throw AppException.Conflict("stale_version", "This visit was changed by someone else", (await ToDtosAsync([visit], ct))[0]);
         visit.Outcome = dto.Outcome; visit.Notes = dto.Notes; visit.VisitedAt = NormalizeVisitedAt(dto.VisitedAt);
+        if (dto.Outcome == VisitOutcome.Visited)
+        {
+            var childIds = await db.Set<VisitChild>().Where(x => x.VisitId == id).Select(x => x.ChildId).ToListAsync(ct);
+            await seasons.MarkVisitedAsync(childIds, id, user.UserId, ct);
+        }
+        else
+        {
+            await seasons.UnmarkVisitAsync(id, ct);
+        }
         audit.Record("UpdateVisit", nameof(Visit), id);
         await db.SaveChangesAsync(ct);
         return (await ToDtosAsync([visit], ct))[0];
@@ -170,6 +183,7 @@ public class VisitService(IAppDbContext db, ICurrentUser user, ChildAccess acces
     {
         var visit = await db.Set<Visit>().FirstOrDefaultAsync(x => x.Id == id, ct) ?? throw AppException.NotFound("Visit");
         if (!user.IsSchoolAdmin && visit.VisitedBy != user.UserId) throw AppException.Forbidden("Only the visitor or an admin can delete a visit");
+        await seasons.UnmarkVisitAsync(id, ct);
         db.Set<Visit>().Remove(visit);
         foreach (var vc in await db.Set<VisitChild>().Where(x => x.VisitId == id).ToListAsync(ct)) db.Set<VisitChild>().Remove(vc);
         audit.Record("DeleteVisit", nameof(Visit), id);
@@ -247,16 +261,20 @@ public class VisitService(IAppDbContext db, ICurrentUser user, ChildAccess acces
         var staff = await db.Set<ClassStaff>().Where(x => classIds.Contains(x.ClassId) && x.UserId != user.UserId).Select(x => x.UserId).Distinct().ToListAsync(ct);
         if (staff.Count == 0) return;
         var actor = await db.Set<User>().Where(x => x.Id == user.UserId).Select(x => x.FullName).FirstOrDefaultAsync(ct) ?? "";
-        var label = household.FamilyName ?? household.UnitLabel ?? "أسرة";
-        foreach (var uid in staff)
+        var label = household.FamilyName ?? household.UnitLabel ?? "Family";
+        var languages = await db.Set<User>().Where(x => staff.Contains(x.Id)).Select(x => new { x.Id, x.PreferredLanguage }).ToListAsync(ct);
+        foreach (var target in languages)
+        {
+            var (title, body) = ServerText.VisitNotification(target.PreferredLanguage, actor, label);
             db.Set<Notification>().Add(new Notification
             {
-                UserId = uid,
+                UserId = target.Id,
                 Type = "visit",
-                Title = "تمت زيارة أسرة",
-                Body = $"سجّل {actor} زيارة لأسرة {label}.",
+                Title = title,
+                Body = body,
                 DataJson = System.Text.Json.JsonSerializer.Serialize(new { visitId = visit.Id, householdId = household.Id })
             });
+        }
         await db.SaveChangesAsync(ct);
     }
 

@@ -284,6 +284,29 @@ public class VisitPlanStop : TenantEntity
     public VisitPlanStopStatus Status { get; set; } = VisitPlanStopStatus.Pending;
 }
 
+// ---------- Iftiqad seasons ----------
+/// <summary>A follow-up campaign window. ClassId = null means school-wide; otherwise class-scoped.</summary>
+public class IftiqadSeason : TenantEntity
+{
+    public string Name { get; set; } = "";
+    public Guid? ClassId { get; set; }
+    public DateOnly StartDate { get; set; }
+    public DateOnly EndDate { get; set; }
+    public bool IsClosed { get; set; }
+    public DateTime? ClosedAt { get; set; }
+    public Guid CreatedByUserId { get; set; }
+}
+
+/// <summary>Marks a child as visited during a season (created automatically for Visit outcome = Visited).</summary>
+public class IftiqadSeasonVisit : TenantEntity
+{
+    public Guid SeasonId { get; set; }
+    public Guid ChildId { get; set; }
+    public Guid? VisitId { get; set; }
+    public Guid MarkedByUserId { get; set; }
+    public DateTime MarkedAt { get; set; }
+}
+
 // ---------- Derived and system ----------
 public class ChildStats : TenantEntity
 {

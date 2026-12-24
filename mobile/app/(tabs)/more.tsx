@@ -103,6 +103,13 @@ export default function MoreScreen() {
         />
         <Divider />
         <ListRow
+          icon="flag-outline"
+          iconBackground={colors.primarySoft}
+          title={t("more.seasons")}
+          onPress={() => nav.seasons()}
+        />
+        <Divider />
+        <ListRow
           icon="location-outline"
           iconBackground={colors.amberSoft}
           iconColor="#B45309"
@@ -178,7 +185,9 @@ export default function MoreScreen() {
 }
 
 function Divider() {
-  return <View style={styles.divider} />;
+  return (
+    <View style={[styles.divider, { backgroundColor: colors.border }]} />
+  );
 }
 
 const styles = StyleSheet.create({

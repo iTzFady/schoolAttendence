@@ -8,7 +8,7 @@ namespace Iftiqad.Infrastructure.Jobs;
 /// <summary>Keeps child_stats up to date. Runs after attendance and visit changes and fully every night.</summary>
 public class StatsUpdater(AppDbContext db, TenantContext tenant, IPushSender push)
 {
-    private record Alert(IReadOnlyCollection<Guid> Users, string Title, string Body);
+    private record Alert(IReadOnlyCollection<Guid> Users, string Title, string Body, object? Data = null);
 
     public async Task RefreshAsync(Guid schoolId, List<Guid> childIds, bool sendAlerts = true)
     {
@@ -17,7 +17,7 @@ public class StatsUpdater(AppDbContext db, TenantContext tenant, IPushSender pus
         foreach (var id in childIds.Distinct()) alerts.AddRange(await RefreshOneAsync(id));
         await db.SaveChangesAsync();
         if (sendAlerts)
-            foreach (var a in alerts) await push.SendAsync(a.Users, a.Title, a.Body);
+            foreach (var a in alerts) await push.SendAsync(a.Users, a.Title, a.Body, a.Data);
     }
 
     public async Task RecomputeAllAsync()
@@ -91,10 +91,20 @@ public class StatsUpdater(AppDbContext db, TenantContext tenant, IPushSender pus
                            join s in db.Set<ClassStaff>() on e.ClassId equals s.ClassId
                            select s.UserId).Distinct().ToListAsync();
         }
-        const string title = "تنبيه غياب";
-        var body = $"{name} غاب {count} مرات متتالية";
-        foreach (var uid in users)
-            db.Set<Notification>().Add(new Notification { UserId = uid, Type = "absence", Title = title, Body = body, DataJson = $"{{\"childId\":\"{childId}\"}}" });
-        return users.Count == 0 ? [] : [new Alert(users, title, body)];
+        if (users.Count == 0) return [];
+        var data = $"{{\"childId\":\"{childId}\"}}";
+        var userLanguages = await db.Set<User>().Where(x => users.Contains(x.Id))
+            .Select(x => new { x.Id, x.PreferredLanguage }).ToListAsync();
+        var grouped = userLanguages.GroupBy(x => ServerText.Normalize(x.PreferredLanguage));
+        var alerts = new List<Alert>();
+        foreach (var group in grouped)
+        {
+            var (title, body) = ServerText.AbsenceAlert(group.Key, name, count, admins);
+            var ids = group.Select(x => x.Id).ToList();
+            foreach (var uid in ids)
+                db.Set<Notification>().Add(new Notification { UserId = uid, Type = "absence", Title = title, Body = body, DataJson = data });
+            alerts.Add(new Alert(ids, title, body, new { childId }));
+        }
+        return alerts;
     }
 }
