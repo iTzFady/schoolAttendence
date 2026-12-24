@@ -1,0 +1,16 @@
+{
+  "ConnectionStrings": {
+    "Default": "Host=localhost;Port=5432;Database=iftiqad;Username=iftiqad;Password=iftiqad"
+  },
+  "Jwt": {
+    "Key": "development-only-signing-key-change-me-48-bytes-long",
+    "Issuer": "iftiqad",
+    "Audience": "iftiqad-app"
+  },
+  "Storage": {
+    "Provider": "Local",
+    "RootPath": "App_Data/blob",
+    "PublicBaseUrl": "http://localhost:5080",
+    "SigningKey": "development-only-blob-signing-key-48-bytes-long"
+  }
+}

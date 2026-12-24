@@ -1,0 +1,99 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Backend (.NET + PostGIS)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgis/postgis:16-3.4
+        env:
+          POSTGRES_USER: iftiqad
+          POSTGRES_PASSWORD: iftiqad
+          POSTGRES_DB: iftiqad_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U iftiqad -d iftiqad_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      IFTIQAD_TEST_DB: Host=localhost;Port=5432;Database=iftiqad_test;Username=iftiqad;Password=iftiqad
+      ConnectionStrings__Default: Host=localhost;Port=5432;Database=iftiqad_test;Username=iftiqad;Password=iftiqad
+      Jwt__Key: ci-only-signing-key-that-is-at-least-32-bytes-long
+      Storage__SigningKey: ci-only-blob-signing-key-at-least-32-bytes-long
+      Jobs__Mode: Inline
+      DOTNET_NOLOGO: "true"
+      DOTNET_CLI_TELEMETRY_OPTOUT: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('**/*.csproj', 'Directory.Build.props') }}
+          restore-keys: nuget-${{ runner.os }}-
+      - name: Restore
+        run: dotnet restore Iftiqad.slnx
+      - name: Build (warnings as errors)
+        run: dotnet build Iftiqad.slnx -c Release --no-restore -warnaserror
+      - name: Test
+        run: dotnet test tests/Iftiqad.Tests/Iftiqad.Tests.csproj -c Release --no-build --logger "console;verbosity=normal"
+
+  docker:
+    name: API Docker image
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Build production image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: false
+          load: true
+          tags: iftiqad-api:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  mobile:
+    name: Mobile (Expo)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.4.2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Typecheck
+        run: pnpm typecheck
+      - name: Unit tests
+        run: pnpm test:mobile
+      - name: Build web export
+        run: pnpm build:web
+        env:
+          EXPO_PUBLIC_API_URL: https://api.example.com/api/v1

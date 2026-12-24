@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1024" y2="1024" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#118078"/>
+      <stop offset="1" stop-color="#0B645D"/>
+    </linearGradient>
+    <clipPath id="tile"><rect width="1024" height="1024" rx="232"/></clipPath>
+  </defs>
+  <g transform="translate(256 110) scale(0.5)">
+    <g clip-path="url(#tile)">
+      <rect width="1024" height="1024" fill="url(#bg)"/>
+      <g fill="none" stroke="#FFFFFF">
+        <circle cx="512" cy="412" r="286" stroke-opacity="0.13" stroke-width="10"/>
+        <circle cx="512" cy="412" r="406" stroke-opacity="0.09" stroke-width="8"/>
+        <circle cx="512" cy="412" r="536" stroke-opacity="0.06" stroke-width="8"/>
+      </g>
+      <path d="M512 214 C402 214 314 302 314 412 C314 554 512 812 512 812 C512 812 710 554 710 412 C710 302 622 214 512 214 Z M624 412 A112 112 0 1 0 400 412 A112 112 0 1 0 624 412 Z" fill="#FFFFFF" fill-rule="evenodd"/>
+      <circle cx="512" cy="412" r="50" fill="#F59E0B"/>
+    </g>
+  </g>
+  <text x="512" y="760" text-anchor="middle" font-family="'Cairo', 'Geeza Pro', 'Damascus', sans-serif" font-size="116" font-weight="700" fill="#0B2A4A">الافتقاد</text>
+  <text x="512" y="852" text-anchor="middle" font-family="'Avenir Next', 'Helvetica Neue', Arial, sans-serif" font-size="46" font-weight="600" letter-spacing="14" fill="#64748B">IFTIQAD</text>
+</svg>

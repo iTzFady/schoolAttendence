@@ -1,0 +1,30 @@
+{
+  "name": "iftiqad",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Iftiqad (الافتقاد) — offline-first school attendance, household records and home-visit follow-up.",
+  "packageManager": "pnpm@12.4.2",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:api": "dotnet run --project src/Iftiqad.Api --urls http://localhost:5080",
+    "dev:web": "pnpm --dir mobile web",
+    "build": "pnpm build:api && pnpm build:web",
+    "build:api": "dotnet build Iftiqad.slnx -c Release",
+    "build:web": "pnpm --dir mobile web:export",
+    "test": "pnpm test:api && pnpm test:mobile",
+    "test:api": "dotnet test tests/Iftiqad.Tests/Iftiqad.Tests.csproj",
+    "test:mobile": "pnpm --dir mobile test --ci",
+    "typecheck": "pnpm --dir mobile typecheck",
+    "lint": "pnpm typecheck",
+    "api:types": "pnpm --dir mobile api:types",
+    "mobile:start": "pnpm --dir mobile start",
+    "mobile:ios": "pnpm --dir mobile ios",
+    "mobile:android": "pnpm --dir mobile android",
+    "db:reset": "psql \"postgresql://iftiqad:iftiqad@localhost:5432/iftiqad\" -q -c \"DROP SCHEMA public CASCADE; CREATE SCHEMA public;\"",
+    "db:up": "docker compose up -d postgres minio minio-init",
+    "db:down": "docker compose down"
+  }
+}

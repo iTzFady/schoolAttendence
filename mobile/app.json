@@ -1,0 +1,82 @@
+{
+  "expo": {
+    "name": "الافتقاد — Iftiqad",
+    "slug": "iftiqad",
+    "scheme": "iftiqad",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#F7FAFC"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.iftiqad.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "نستخدم الكاميرا لتصوير واجهة العمارة وتسجيل الزيارات.",
+        "NSLocationWhenInUseUsageDescription": "نستخدم موقعك لتثبيت مكان البيوت وتقريب الأطفال منك في الافتقاد.",
+        "NSPhotoLibraryUsageDescription": "نستخدم الصور المختارة كصور للعناوين."
+      }
+    },
+    "android": {
+      "package": "com.iftiqad.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#0F766E",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": [
+        "CAMERA",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "POST_NOTIFICATIONS"
+      ],
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-image",
+      "expo-secure-store",
+      "expo-localization",
+      "expo-font",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "نستخدم الكاميرا لتصوير واجهة العمارة."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "نستخدم موقعك لتثبيت مكان البيوت في الافتقاد."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "نستخدم الصور المختارة كصور للعناوين."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#0F766E"
+        }
+      ],
+      "@sentry/react-native"
+    ],
+    "experiments": {
+      "reactCompiler": false
+    }
+  }
+}

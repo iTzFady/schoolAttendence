@@ -1,0 +1,10 @@
+# Only needed for a locally-managed Cloudflare Tunnel.
+# With a dashboard-managed token tunnel, Cloudflare stores this routing for you
+# and the container runs `cloudflared tunnel --no-autoupdate run` with TUNNEL_TOKEN.
+tunnel: iftiqad-home
+credentials-file: /etc/cloudflared/credentials.json
+
+ingress:
+  - hostname: api.yourdomain.com
+    service: http://api:8080
+  - service: http_status:404

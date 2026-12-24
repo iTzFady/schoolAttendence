@@ -1,0 +1,177 @@
+# Iftiqad API examples (VS Code REST Client / JetBrains HTTP client)
+# Start the API with: dotnet run --project src/Iftiqad.Api --urls http://localhost:5080
+# Then run "Login (teacher)", copy accessToken and the schoolId from memberships into @token and @school.
+@base = http://localhost:5080
+@token = PASTE_ACCESS_TOKEN
+@school = PASTE_SCHOOL_ID
+
+### Health
+GET {{base}}/health
+
+### OpenAPI document
+GET {{base}}/openapi/v1.json
+
+### Login (teacher, class 1) — ChangeMe123!
+POST {{base}}/api/v1/auth/login
+Content-Type: application/json
+
+{ "email": "teacher@iftiqad.local", "password": "ChangeMe123!" }
+
+### Login (leader, classes 1 & 2)
+POST {{base}}/api/v1/auth/login
+Content-Type: application/json
+
+{ "email": "leader@iftiqad.local", "password": "ChangeMe123!" }
+
+### Login (school admin)
+POST {{base}}/api/v1/auth/login
+Content-Type: application/json
+
+{ "email": "admin@iftiqad.local", "password": "ChangeMe123!" }
+
+### Current user
+GET {{base}}/api/v1/me
+Authorization: Bearer {{token}}
+
+### My classes
+GET {{base}}/api/v1/classes
+Authorization: Bearer {{token}}
+X-School-Id: {{school}}
+
+### Dashboard
+GET {{base}}/api/v1/dashboard
+Authorization: Bearer {{token}}
+X-School-Id: {{school}}
+
+### Children in my classes (paged list envelope)
+GET {{base}}/api/v1/children?page=1&pageSize=20
+Authorization: Bearer {{token}}
+X-School-Id: {{school}}
+
+### Radar around Alexandria (lat/lng/radiusM required)
+GET {{base}}/api/v1/radar?lat=31.2001&lng=29.9187&radiusM=1500
+Authorization: Bearer {{token}}
+X-School-Id: {{school}}
+
+### Children/buildings still needing a pinned location
+GET {{base}}/api/v1/radar/needs-pinning
+Authorization: Bearer {{token}}
+X-School-Id: {{school}}
+
+### Sync pull (since = 0 for a full first pull; use the returned server timestamp afterwards)
+GET {{base}}/api/v1/sync/pull?since=0
+Authorization: Bearer {{token}}
+X-School-Id: {{school}}
+
+### Sync push (offline outbox replay; results are accepted | conflict | rejected per item)
+POST {{base}}/api/v1/sync/push
+Authorization: Bearer {{token}}
+X-School-Id: {{school}}
+Content-Type: application/json
+
+{
+  "sessions": [
+    { "id": "44444444-4444-4444-4444-444444444444", "classId": "PASTE_CLASS_ID", "date": "2026-12-24", "title": "جلسة أوفلاين", "type": "Event", "isCounted": false }
+  ],
+  "attendanceRecords": [
+    {
+      "sessionId": "44444444-4444-4444-4444-444444444444",
+      "record": { "id": "55555555-5555-5555-5555-555555555555", "childId": "PASTE_CHILD_ID", "status": "Present", "reason": null, "note": "أوفلاين", "markedAt": "2026-12-24T10:00:00.000Z" }
+    }
+  ],
+  "contacts": [
+    { "id": "11111111-1111-1111-1111-111111111111", "childId": "PASTE_CHILD_ID", "guardianId": null, "channel": "Call", "occurredAt": "2026-12-24T10:00:00.000Z", "note": "مكالمة" }
+  ]
+}
+
+### Pin a building (>=100 m from the stored pin returns 409 LocationDiffers unless force=true)
+PUT {{base}}/api/v1/buildings/PASTE_BUILDING_ID/location
+Authorization: Bearer {{token}}
+X-School-Id: {{school}}
+Content-Type: application/json
+
+{ "lat": 31.2055, "lng": 29.9200, "accuracyM": 8, "capturedAt": "2026-12-24T10:05:00.000Z" }
+
+### Forced location update after explicit user confirmation (online-only path)
+PUT {{base}}/api/v1/buildings/PASTE_BUILDING_ID/location
+Authorization: Bearer {{token}}
+X-School-Id: {{school}}
+Content-Type: application/json
+
+{ "lat": 31.2100, "lng": 29.9300, "accuracyM": 10, "capturedAt": "2026-12-24T10:06:00.000Z", "force": true }
+
+### Create a visit (client-generated UUID, offline-safe/idempotent)
+POST {{base}}/api/v1/visits
+Authorization: Bearer {{token}}
+X-School-Id: {{school}}
+Content-Type: application/json
+
+{
+  "id": "22222222-2222-2222-2222-222222222222",
+  "householdId": "PASTE_HOUSEHOLD_ID",
+  "childIds": ["PASTE_CHILD_ID"],
+  "outcome": "Visited",
+  "notes": "زيارة تجريبية",
+  "lat": 31.2050,
+  "lng": 29.9120,
+  "visitedAt": "2026-12-24T10:10:00.000Z"
+}
+
+### Child family (relative cards; guardian contact access is audited with ViewFamilyContact)
+GET {{base}}/api/v1/children/PASTE_CHILD_ID/family
+Authorization: Bearer {{token}}
+X-School-Id: {{school}}
+
+### Link a relative
+POST {{base}}/api/v1/children/PASTE_CHILD_ID/relationships
+Authorization: Bearer {{token}}
+X-School-Id: {{school}}
+Content-Type: application/json
+
+{ "relatedChildId": "PASTE_OTHER_CHILD_ID", "type": "Cousin" }
+
+### Log a contact (mobile visits/contacts)
+POST {{base}}/api/v1/visits/contacts
+Authorization: Bearer {{token}}
+X-School-Id: {{school}}
+Content-Type: application/json
+
+{
+  "id": "33333333-3333-3333-3333-333333333333",
+  "childId": "PASTE_CHILD_ID",
+  "guardianId": null,
+  "channel": "Call",
+  "occurredAt": "2026-12-24T10:15:00.000Z",
+  "note": "Example contact log"
+}
+
+### Notifications (unread)
+GET {{base}}/api/v1/notifications?unread=true
+Authorization: Bearer {{token}}
+X-School-Id: {{school}}
+
+### Mark all notifications read
+POST {{base}}/api/v1/notifications/read-all
+Authorization: Bearer {{token}}
+X-School-Id: {{school}}
+
+### School export
+GET {{base}}/api/v1/school/export
+Authorization: Bearer {{token}}
+X-School-Id: {{school}}
+
+### Attendance report as PDF (format=pdf|xlsx; classId/from/to required for attendance)
+GET {{base}}/api/v1/reports/attendance?classId=PASTE_CLASS_ID&from=2026-12-01&to=2026-12-31&format=pdf
+Authorization: Bearer {{token}}
+X-School-Id: {{school}}
+
+### Signed download URL for a synced photo key (only keys under your school)
+GET {{base}}/api/v1/media/sign?key=schools/PASTE_SCHOOL_ID/PASTE_KEY
+Authorization: Bearer {{token}}
+X-School-Id: {{school}}
+
+### Forgot password (Development: email is written to App_Data/mail/*.eml)
+POST {{base}}/api/v1/auth/forgot-password
+Content-Type: application/json
+
+{ "email": "teacher@iftiqad.local", "resetUrl": "iftiqad://reset-password?token={token}" }

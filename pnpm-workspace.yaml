@@ -1,0 +1,12 @@
+packages:
+  - mobile
+
+nodeLinker: hoisted
+autoInstallPeers: true
+strictPeerDependencies: false
+
+allowBuilds:
+  '@parcel/watcher': true
+  '@sentry/cli': true
+  dtrace-provider: false
+  protobufjs: false

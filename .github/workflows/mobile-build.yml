@@ -1,0 +1,88 @@
+name: Mobile signed build
+
+on:
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: Platform to build
+        type: choice
+        default: all
+        options: [all, android, ios]
+      profile:
+        description: EAS build profile
+        type: choice
+        default: production
+        options: [production, preview, development]
+  push:
+    tags:
+      - "v*"
+
+concurrency:
+  group: mobile-build-${{ github.ref }}-${{ inputs.platform || 'all' }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: EAS build & sign (${{ inputs.platform || 'all' }} / ${{ inputs.profile || 'production' }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.4.2
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck & unit tests
+        run: |
+          pnpm typecheck
+          pnpm test:mobile
+
+      - name: Verify Expo token
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          if [ -z "$EXPO_TOKEN" ]; then
+            echo "::error::EXPO_TOKEN secret is missing. Create it at https://expo.dev/settings/access-tokens and add it to repository secrets."
+            exit 1
+          fi
+
+      - name: Setup EAS
+        uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+          packager: pnpm
+
+      - name: Ensure EAS project is linked
+        working-directory: mobile
+        run: |
+          if ! grep -q '"projectId"' app.json; then
+            echo "No EAS projectId found in mobile/app.json; running eas init (creates/links the Expo project)."
+            eas init --non-interactive --force
+          fi
+
+      - name: Build and sign with EAS
+        working-directory: mobile
+        env:
+          EXPO_PUBLIC_API_URL: ${{ vars.EXPO_PUBLIC_API_URL || 'https://api.example.com/api/v1' }}
+        run: |
+          eas build \
+            --platform ${{ inputs.platform || 'all' }} \
+            --profile ${{ inputs.profile || 'production' }} \
+            --non-interactive \
+            --no-wait \
+            --message "GitHub Actions ${GITHUB_SHA::7} (${GITHUB_REF_NAME})"
+          echo "### Signed build queued" >> "$GITHUB_STEP_SUMMARY"
+          echo "Track progress at https://expo.dev/accounts/[your-account]/projects/iftiqad/builds" >> "$GITHUB_STEP_SUMMARY"

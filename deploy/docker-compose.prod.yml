@@ -1,0 +1,124 @@
+# Iftiqad production stack for a Linux home server behind Cloudflare Tunnel.
+# Usage:
+#   cp .env.example .env   # fill in strong secrets + TUNNEL_TOKEN
+#   docker compose -f deploy/docker-compose.prod.yml --env-file .env up -d --build
+# No application ports are published to the host; cloudflared makes outbound
+# connections only. Postgres is reachable only on the internal compose network.
+
+name: iftiqad
+
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-iftiqad}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-iftiqad}
+    command:
+      - postgres
+      - -c
+      - shared_buffers=512MB
+      - -c
+      - effective_cache_size=1536MB
+      - -c
+      - max_connections=150
+    volumes:
+      - iftiqad_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-iftiqad} -d ${POSTGRES_DB:-iftiqad}"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    networks: [iftiqad]
+
+  api:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    image: iftiqad-api:latest
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__Default: Host=postgres;Port=5432;Database=${POSTGRES_DB:-iftiqad};Username=${POSTGRES_USER:-iftiqad};Password=${POSTGRES_PASSWORD};Maximum Pool Size=100
+      Jwt__Key: ${Jwt__Key:?set Jwt__Key in .env}
+      Jwt__Issuer: ${Jwt__Issuer:-iftiqad}
+      Jwt__Audience: ${Jwt__Audience:-iftiqad-app}
+      Storage__Provider: ${Storage__Provider:-Local}
+      Storage__RootPath: /app/App_Data/blob
+      Storage__SigningKey: ${Storage__SigningKey:?set Storage__SigningKey in .env}
+      Storage__PublicBaseUrl: ${Storage__PublicBaseUrl:-https://api.example.com}
+      Storage__ServiceUrl: ${Storage__ServiceUrl:-}
+      Storage__Bucket: ${Storage__Bucket:-iftiqad}
+      Storage__AccessKey: ${Storage__AccessKey:-}
+      Storage__SecretKey: ${Storage__SecretKey:-}
+      Jobs__Mode: Hangfire
+      Email__Mode: ${Email__Mode:-Smtp}
+      Email__From: ${Email__From:-no-reply@example.com}
+      Email__FromName: ${Email__FromName:-Iftiqad — الافتقاد}
+      Email__Host: ${Email__Host:-}
+      Email__Port: ${Email__Port:-587}
+      Email__User: ${Email__User:-}
+      Email__Password: ${Email__Password:-}
+      Email__UseStartTls: ${Email__UseStartTls:-true}
+      App__ResetPasswordUrl: ${App__ResetPasswordUrl:-iftiqad://reset-password?token={token}}
+      Database__MigrateOnStartup: ${Database__MigrateOnStartup:-true}
+      Cors__Origins__0: ${Cors__Origins__0:-http://localhost:8081}
+      Cors__Origins__1: ${Cors__Origins__1:-}
+      RateLimits__AuthPerMinute: ${RateLimits__AuthPerMinute:-20}
+      RateLimits__SyncPerMinute: ${RateLimits__SyncPerMinute:-120}
+      Observability__OtlpEndpoint: ${Observability__OtlpEndpoint:-}
+      Observability__SentryDsn: ${Observability__SentryDsn:-}
+      Seed__AdminEmail: ${Seed__AdminEmail:-}
+      Seed__AdminPassword: ${Seed__AdminPassword:-}
+      Seed__AdminSchoolName: ${Seed__AdminSchoolName:-}
+      Seed__DemoData: "false"
+    volumes:
+      - iftiqad_blobs:/app/App_Data/blob
+      - iftiqad_logs:/app/logs
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8080/health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 4
+    networks: [iftiqad]
+
+  # Optional S3-compatible private object storage. Enable with: --profile s3
+  # Then set Storage__Provider=S3, Storage__ServiceUrl=http://minio:9000, Storage__AccessKey / SecretKey.
+  minio:
+    profiles: [s3]
+    image: minio/minio:latest
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-iftiqad}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?set MINIO_ROOT_PASSWORD in .env when using profile s3}
+    volumes:
+      - iftiqad_minio:/data
+    networks: [iftiqad]
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?set TUNNEL_TOKEN from Cloudflare Zero Trust dashboard}
+    networks: [iftiqad]
+
+volumes:
+  iftiqad_pgdata:
+  iftiqad_blobs:
+  iftiqad_logs:
+  iftiqad_minio:
+
+networks:
+  iftiqad:
+    driver: bridge

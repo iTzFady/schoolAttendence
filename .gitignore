@@ -1,0 +1,50 @@
+# .NET build output
+bin/
+obj/
+artifacts/
+publish/
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+
+# IDE / editor
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+appsettings.Development.json
+appsettings.Local.json
+*.pfx
+*.pem
+
+# Runtime data and logs
+App_Data/
+logs/
+*.log
+*.db
+*.sqlite
+*.sqlite3
+
+# Local design references, Stitch exports and internal verification notes (kept out of the product repo)
+design/
+docs/
+opencode.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node / pnpm
+node_modules/
+.pnpm-store/
+*.tsbuildinfo
+coverage/

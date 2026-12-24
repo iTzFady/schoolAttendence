@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Iftiqad.Domain/Iftiqad.Domain.csproj" />
+    <Project Path="src/Iftiqad.Application/Iftiqad.Application.csproj" />
+    <Project Path="src/Iftiqad.Infrastructure/Iftiqad.Infrastructure.csproj" />
+    <Project Path="src/Iftiqad.Api/Iftiqad.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Iftiqad.Tests/Iftiqad.Tests.csproj" />
+  </Folder>
+</Solution>
